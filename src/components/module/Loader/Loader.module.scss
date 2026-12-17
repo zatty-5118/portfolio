@@ -1,0 +1,6 @@
+.loader{position:fixed;inset:0;z-index:200;background:var(--loader-bg);color:#fff;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px}
+.loader .lword{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(52px,11vw,110px);letter-spacing:-.02em;overflow:hidden;display:flex}
+.loader .lword span{display:inline-block;transform:translateY(110%) rotate(6deg);animation:lup .8s var(--ease) forwards}
+.loader .lsub{font-size:12px;letter-spacing:.42em;font-weight:700;opacity:0;animation:lfade .6s .55s forwards}
+@keyframes lup{to{transform:none}}
+@keyframes lfade{to{opacity:.75}}

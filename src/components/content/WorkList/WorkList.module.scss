@@ -1,71 +1,57 @@
-@import '../../../styles/mixin/mixin';
-
-.workList{
-    padding: 4rem 0;
-    position: relative;
-    background-color: cl(cl-primary-light);
-
-    .wrapper{
-        ul{
-            display: grid;
-            grid-template-columns: repeat(1,1fr);
-            gap: 2rem;
-    
-            @include md {
-                grid-template-columns: repeat(2,1fr);
-            }
-    
-            @include lg {
-                grid-template-columns: repeat(3,1fr);
-            }
-    
-    
-            li{
-                button{
-                    opacity: 1;
-                    h2{
-                        font-size: 18px;
-                        margin-top: 0.5rem;
-                    }
-                    
-                    div{
-                        overflow: hidden;
-                        border-radius: 5px;
-                        box-shadow: 0 0 6px cl(cl-shadow);
-                        img{
-                            aspect-ratio: 16/9;
-                            transition: 0.3s all;
-                        }    
-                    }
-
-                    @include hover{
-                        opacity: 0.3;
-                        div{
-                            img{
-                                transform: scale(1.1);
-                                transition: 0.3s all;
-                            }    
-                        }    
-                    }
-                }
-            }
-        }
-    }
-
-    .wave {
-        width: 100%;
-        position: absolute;
-        z-index: 2;
-        &::before {
-            content: "";
-            display: inline-block;
-            width: 100%;
-            // height: 35vw;
-            height: 270px;
-            background: url(https://raw.githubusercontent.com/zatty-5118/portfolio/f3161b05abdb8b5819f3501b7c9c263a2cfeaa81/public/images/workList/decoration/wave-animation.svg) no-repeat center center / cover;
-            @include md {
-                height: 22vw;
-            }    
-        }
-    }
+.work .card img{filter:saturate(calc(1 + var(--deep)*.34)) contrast(calc(1 + var(--deep)*.06))}
+.worksWrap{padding-top:10px}
+.workRow{position:relative;min-height:92vh;display:flex;align-items:center;perspective:1400px;padding:40px 0}
+.rowOrb{z-index:1}
+.work{rotate:calc(var(--vel)*.55deg);position:relative;z-index:3;display:block;width:min(660px,80vw);text-align:left;transform-style:preserve-3d;will-change:transform}
+.workRow:nth-child(odd) .work{margin-left:9%}
+.workRow:nth-child(even) .work{margin-left:auto;margin-right:9%}
+.work .card{position:relative;display:block;border-radius:26px;overflow:hidden;aspect-ratio:16/11.5;background:var(--placeholder);box-shadow:0 50px 90px rgba(20,28,60,.30),0 12px 28px rgba(20,28,60,.18)}
+.work .card img{width:100%;height:100%;object-fit:cover;transform:scale(1.1);will-change:transform}
+.work .glare{position:absolute;inset:0;background:radial-gradient(520px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.34),transparent 46%);opacity:0;transition:opacity .35s;pointer-events:none}
+/* ホバー演出はクリックできる箇所（作品カード・ボタン・リンク）とモーダルだけに残す */
+.work:hover .glare{opacity:1}
+.work .wlabel{position:absolute;top:-16px;left:22px;z-index:5;background:var(--surface-solid);border-radius:999px;padding:8px 16px;font-family:Archivo,sans-serif;font-weight:900;font-size:13px;box-shadow:0 12px 26px rgba(20,28,60,.18);display:flex;gap:10px;align-items:center;transform:translateZ(46px)}
+.work .wlabel .wcat{color:var(--sub);font-weight:700;font-size:12px}
+/* 作品名: 太いピルをやめ、作品色のリング＋縦書きタイトル＋淡く消えるグラデーション線の細身キャプションに */
+.work .meta{--wc-ink:color-mix(in srgb,var(--wc,var(--accent)) 68%,var(--ink));
+  position:absolute;top:50%;z-index:5;transform:translateY(-50%) translateZ(60px);
+  display:flex;flex-direction:column;align-items:center;gap:15px}
+.workRow:nth-child(odd) .meta{right:-60px}
+.workRow:nth-child(even) .meta{left:-60px}
+.work .meta .mDot{position:relative;flex:none;width:11px;height:11px;border-radius:50%;
+  border:2px solid var(--wc-ink);box-shadow:0 0 0 5px color-mix(in srgb,var(--wc,var(--accent)) 16%,transparent);
+  transition:box-shadow .5s var(--ease)}
+.work .meta .mDot::after{content:"";position:absolute;inset:2px;border-radius:50%;background:var(--wc-ink)}
+.work .meta h3{writing-mode:vertical-rl;white-space:nowrap;font-size:clamp(18px,1.9vw,21px);font-weight:900;
+  letter-spacing:.16em;line-height:1.2;text-shadow:2.5px 2.5px 0 color-mix(in srgb,var(--wc,var(--accent)) 20%,transparent)}
+.work .meta .mLine{flex:none;width:2px;height:clamp(42px,7vh,66px);border-radius:2px;transform-origin:top;transform:scaleY(.68);
+  background:linear-gradient(180deg,var(--wc-ink) 0%,color-mix(in srgb,var(--wc,var(--accent)) 45%,transparent) 55%,transparent 100%);
+  transition:transform .55s var(--ease)}
+.work:hover .meta .mLine{transform:scaleY(1)}
+.work:focus-visible .meta .mLine{transform:scaleY(1)}
+.work:hover .meta .mDot{box-shadow:0 0 0 9px color-mix(in srgb,var(--wc,var(--accent)) 20%,transparent)}
+.work:focus-visible .meta .mDot{box-shadow:0 0 0 9px color-mix(in srgb,var(--wc,var(--accent)) 20%,transparent)}
+.work .arrow{transition:transform .45s var(--ease),translate .35s var(--ease);position:absolute;bottom:-34px;z-index:6;width:78px;height:78px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;box-shadow:0 22px 40px rgba(20,28,60,.32);transform:translateZ(80px)}
+.workRow:nth-child(odd) .arrow{right:36px}
+.workRow:nth-child(even) .arrow{left:36px}
+.work:hover .arrow{transform:translateZ(80px) scale(1.14) rotate(-8deg)}
+.workDots{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:80;display:none;flex-direction:column;gap:6px}
+.workDots.isShown{display:flex}
+.workDots button{width:36px;height:36px;display:flex;align-items:center;justify-content:center}
+.workDots i{display:block;width:9px;height:9px;border-radius:50%;background:var(--dot);transition:all .4s var(--ease)}
+.workDots button.isOn i{background:var(--ink);transform:scale(1.7)}
+@media (max-width:860px){
+  .worksWrap{padding-top:0}
+  .workRow{min-height:78vh}
+  .work{width:min(430px,72vw)}
+  .workRow:nth-child(odd) .work{margin-left:2%}
+  .workRow:nth-child(even) .work{margin-right:2%}
+  .work .meta{right:-48px!important;left:auto!important;gap:11px}
+  .workRow:nth-child(even) .meta{right:auto!important;left:-48px!important}
+  .work .meta h3{font-size:16.5px;letter-spacing:.14em}
+  .work .meta .mLine{height:38px}
+  .work .arrow{width:60px;height:60px;font-size:23px}
+  .workRow:nth-child(odd) .arrow{right:22px}
+  .workRow:nth-child(even) .arrow{left:22px}
+  .workDots{display:none!important}
 }

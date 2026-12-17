@@ -1,0 +1,7 @@
+.main{position:relative;z-index:1}
+.page{display:none}
+.page.isActive{display:block}
+.wrap{max-width:1380px;margin:0 auto;padding:88px 34px 154px}
+@media (max-width:860px){
+  .wrap{padding:76px 20px 132px}
+}

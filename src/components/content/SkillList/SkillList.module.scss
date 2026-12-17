@@ -1,226 +1,29 @@
-@import '../../../styles/mixin/mixin';
-
-.skillList{
-    background-color: cl(cl-base);
-    // background-color: #edf9ff;
-    position: relative;
-
-    .wave_top{
-        width: 100%;
-        position: absolute;
-        top: -100px;
-        z-index: 2;
-        @include md {
-            top: -200px;
-        }    
-
-        &::before {
-            content: "";
-            display: inline-block;
-            width: 100%;
-            height: 100px;
-            background: url(https://raw.githubusercontent.com/zatty-5118/portfolio/f3161b05abdb8b5819f3501b7c9c263a2cfeaa81/public/images/skillList/decoration/wave-top-white.svg) no-repeat center center / cover;
-            @include md {
-                height: 200px;
-            }    
-        }
-    }
-
-    .wave_bottom{
-        width: 100%;
-        position: absolute;
-        bottom: -100px;
-        z-index: 2;
-        @include md {
-            bottom: -200px;
-        }    
-        &::before {
-            content: "";
-            display: inline-block;
-            width: 100%;
-            height: 100px;
-            background: url(https://raw.githubusercontent.com/zatty-5118/portfolio/f3161b05abdb8b5819f3501b7c9c263a2cfeaa81/public/images/skillList/decoration/wave-bottom-white.svg) no-repeat center center / cover;
-            @include md {
-                height: 200px;
-            }    
-        }
-    }
-    
-    .wrapper{
-        display: grid;
-        grid-template-columns: repeat(1,1fr);
-        gap: 2rem;
-    
-        @include xxl {
-            gap: 3rem;    
-        }
-    
-    }
-    
-    .rate{
-        &_list {
-            & > p {
-                font-size: 14px;
-                margin-bottom: 0.5rem;
-            }
-            & > div {
-                display: grid;
-                grid-template-columns: repeat(2, 1fr);
-                gap: 0.5rem;
-
-                @include md {
-                    grid-template-columns: repeat(4,1fr);
-                }
-            }
-            dl {
-                dd {
-                    margin-top: 0.25rem;
-                    font-size: 12px;
-                }
-            }
-        }
-        &_star{
-            position: relative;
-            display: inline-block;
-
-            &::before,
-            &::after{
-                content: "★★★";
-            }
-
-            &::before{
-                color: cl(cl-gray-bg);
-            }
-
-            &::after{
-                position: absolute;
-                left:0;
-                top:0;
-                color: cl(cl-star);
-                overflow: hidden;  
-            }    
-        }
-        &_0{
-            &::after{
-                width: 0;
-            }
-        }
-
-        &_1{
-            &::after{
-                width: 1em;
-            }
-        }
-
-        &_1-5{
-            &::after{
-                width: 1.5em;
-            }
-        }
-
-        &_2{
-            &::after{
-                width: 2em;
-            }
-        }
-
-        &_2-5{
-            &::after{
-                width: 2.5em;
-            }
-        }
-
-        &_3{
-            &::after{
-                width: 3em;
-            }
-        }
-    }
-    
-    .skill{
-        &_list{
-            display: grid;
-            grid-template-columns: repeat(1,1fr);
-            gap: 1rem;
-            margin-top: 1rem;
-    
-            @include md {
-                grid-template-columns: repeat(2,1fr);
-                gap: 2rem;
-            }
-    
-            @include xxl {
-                grid-template-columns: repeat(3,1fr);
-                gap: 3rem;    
-            }
-        
-        }
-    
-        &_item{
-            display: flex;
-            gap: 0.75rem;
-            padding-bottom: 1rem;
-            border-bottom: 1px solid cl(cl-base-border);
-    
-            .details{
-                width: 100%;
-            }
-    
-            .header{
-                display: flex;
-                justify-content: space-between;
-    
-                h3{
-                    font-size: 1em;
-                }
-            }
-            
-            .image{
-                width: 40%;
-                max-width: 70px;
-                
-                img{
-                    width: 100%;
-                    height: 100%;
-                }
-            }
-        
-            .description{
-                font-size: 12px;
-            }
-        }
-
-        &_chart {
-            width: 100%;
-            @include md {
-                display: grid;
-                grid-template-columns: repeat(2, 1fr);
-            }
-            
-            .radar {
-                height: 300px;
-            }
-
-            .bar {
-                height: 150px;
-
-                @include md {
-                    height: 300px;
-                }    
-            }
-
-            .radar,
-            .bar {
-                width: 100%;
-                max-width: 100%;
-                display: flex;
-                justify-content: center;
-                align-items: center;
-                max-width: 500px;
-                @include lg {
-                    height: 400px;
-                }
-            }
-        }
-    }    
+.legend{display:flex;gap:14px 30px;flex-wrap:wrap;margin:-22px 0 34px;font-size:13.5px;color:var(--sub);font-weight:700}
+.legend b{color:var(--amber);letter-spacing:2px;margin-right:7px}
+/* スキルは画面幅768px以上で2列、それ未満で1列 */
+.skillGrid{display:grid;grid-template-columns:1fr;gap:20px;perspective:1300px;align-items:stretch}
+.skill{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:26px;box-shadow:0 20px 42px rgba(20,28,60,.10);overflow:hidden}
+.skill::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,var(--sc,#999) 0%,var(--sc,#999) 42%,color-mix(in srgb,var(--sc,#999) 30%,transparent) 100%)}
+.skill.isHidden{display:none}
+.skill .snum{position:absolute;top:18px;right:20px;font-family:Archivo,sans-serif;font-weight:900;font-size:13px;color:var(--muted-num)}
+.skill .catg{align-self:flex-start;font-size:11.5px;font-weight:900;letter-spacing:.12em;color:color-mix(in srgb,var(--sc,#666) var(--cat-pct),var(--ink));background:color-mix(in srgb,var(--sc,#999) 12%,var(--surface-solid));padding:5px 12px;border-radius:999px;margin-bottom:18px}
+.skill .top{display:flex;gap:16px;align-items:center;margin-bottom:14px;min-width:0}
+.skill .top>div{min-width:0}
+.skill .ic{width:60px;height:60px;border-radius:18px;background:color-mix(in srgb,var(--sc,#999) 9%,var(--icon-base));display:flex;align-items:center;justify-content:center;flex:none;box-shadow:inset 0 0 0 1px var(--line)}
+.skill .ic img{width:36px;height:36px;object-fit:contain}
+.skill h3{font-size:18.5px;font-weight:900;line-height:1.35;overflow-wrap:break-word}
+.skill p{font-size:13.5px;line-height:1.85;color:var(--skill-text);flex:1}
+@media (min-width:768px){
+  .skillGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+  .skillGrid .skill{padding:28px 30px}
+  .skillGrid .skill p{font-size:14px;line-height:1.9}
+}
+@media (max-width:860px){
+  .skill{padding:22px 20px}
+  .skill .ic{width:52px;height:52px;border-radius:15px}
+  .skill h3{font-size:17px}
+  .legend{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;font-size:12px}
+}
+@media (max-width:767px){
+  .skillGrid{grid-template-columns:1fr;grid-auto-rows:auto;gap:14px}
 }
