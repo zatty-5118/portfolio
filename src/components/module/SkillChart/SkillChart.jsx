@@ -1,5 +1,5 @@
 import style from './SkillChart.module.scss';
-import { skillData, skillCategoryColors } from '../../content/SkillList/data/skillData.js';
+import { skillData } from '../../content/SkillList/data/skillData.js';
 
 // レーダーチャート用のグループ。開発まわりからバックエンドだけ独立させる
 const radarGroupList = [
@@ -14,8 +14,7 @@ const radarGroupList = [
   { label: 'その他', categories: ['OS', 'プロジェクト管理', 'チャットツール'] },
 ];
 
-// 左はグループ別の平均習熟度レーダーチャート（項目名と平均を表示）、
-// 右はカテゴリ別のスキル数バー
+// グループ別の平均習熟度レーダーチャート（項目名のみ表示）
 export default function SkillChart() {
   const groupList = radarGroupList.map((group) => {
     const skillList = skillData.filter((skill) => group.categories.includes(skill.category));
@@ -24,18 +23,7 @@ export default function SkillChart() {
     return { ...group, average, count: skillList.length };
   });
 
-  const categoryList = Object.keys(skillCategoryColors)
-    .map((category) => {
-      const skillList = skillData.filter((skill) => skill.category === category);
-      if (skillList.length === 0) return null;
-      const average =
-        skillList.reduce((sum, skill) => sum + (skill.level - 1), 0) / skillList.length;
-      return { category, average, count: skillList.length, color: skillCategoryColors[category] };
-    })
-    .filter(Boolean)
-    .sort((a, b) => b.count - a.count || b.average - a.average);
 
-  const maxCategoryCount = Math.max(...categoryList.map((item) => item.count));
   const center = 150;
   const radius = 82;
   const pointAt = (index, value) => {
@@ -56,7 +44,7 @@ export default function SkillChart() {
     <div className={`${style.chartCard} rise`} data-anim>
       <div className={style.chartHead}>
         <span className={style.chartChip}>SKILL CHART</span>
-        <span className={style.chartNote}>グループ別の平均習熟度とカテゴリ別のスキル数</span>
+        <span className={style.chartNote}>グループ別の平均習熟度（★3満点）</span>
       </div>
       <div className={style.chartGrid}>
         <div className={style.radarWrap}>
@@ -92,20 +80,6 @@ export default function SkillChart() {
             })}
           </svg>
         </div>
-        <ul className={style.barList}>
-          {categoryList.map((item) => (
-            <li key={item.category} style={{ '--bc': item.color }}>
-              <span className={style.barLabel}>{item.category}</span>
-              <span className={style.barTrack}>
-                <span
-                  className={style.barFill}
-                  style={{ width: `${(item.count / maxCategoryCount) * 100}%` }}
-                />
-              </span>
-              <b className={style.barValue}>{item.count}種</b>
-            </li>
-          ))}
-        </ul>
       </div>
     </div>
   );
