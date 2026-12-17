@@ -1,6 +1,5 @@
 import DepthPage from '../components/content/DepthPage/DepthPage.jsx';
 import array__allNewsData from '../components/api/notion/route.jsx';
-import "../styles/global.scss";
 import "../styles/depth.scss";
 
 const siteName = "zatty's Portfolio";
