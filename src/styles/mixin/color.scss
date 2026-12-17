@@ -12,7 +12,19 @@ $colors: (
   cl-brand-sb: #B18A8B,
   cl-star: #ffa500,
   cl-overlay: #000000a1,
-  cl-shadow: #0000004d
+  cl-shadow: #0000004d,
+  // リニューアルで使うページごとのテーマ色
+  cl-theme-works: #4a7dd6,
+  cl-theme-profile: #3f9e7a,
+  cl-theme-skills: #8a63d2,
+  cl-theme-numbers: #e08a3c,
+  cl-theme-news: #d65f8e,
+  cl-accent-pink: #ef8fb5,
+  cl-accent-blue: #5b8def,
+  cl-menu-bg: rgba(231, 223, 202, 0.3),
+  cl-dark-bg: #101623,
+  cl-dark-card: #1b2436,
+  cl-dark-text: #eef1f8
 );
 
 @function cl($key) {

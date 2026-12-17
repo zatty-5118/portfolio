@@ -1,10 +1,5 @@
-import Header from '../components/base/Header/Header.jsx';
-import Footer from '../components/base/Footer/Footer.jsx';
-import MainView from '../components/content/MainView/MainView.jsx';
-import WorkList from '../components/content/WorkList/WorkList.jsx';
-import AboutMe from '../components/content/AboutMe/AboutMe.jsx';
-import SkillList from '../components/content/SkillList/SkillList.jsx';
-import NewsList from '../components/content/NewsList/NewsList.jsx';
+import PortfolioApp from '../components/content/PortfolioApp/PortfolioApp.jsx';
+import array__allNewsData from '../components/api/notion/route.jsx';
 import "../styles/global.scss";
 
 const siteName = "zatty's Portfolio";
@@ -25,19 +20,6 @@ export const metadata = {
 };
 
 export default async function Home() {
-
-  return (
-    <>
-      <Header />
-      <main>
-        <div className="bg"></div>
-        <MainView />
-        <WorkList />
-        <AboutMe />
-        <SkillList />
-        <NewsList />
-      </main> 
-      <Footer />
-    </>
-  );
+  // News は Notion から取得した配列をそのまま渡す
+  return <PortfolioApp newsList={array__allNewsData} />;
 }

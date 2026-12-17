@@ -1,226 +1,185 @@
 @import '../../../styles/mixin/mixin';
 
-.skillList{
-    background-color: cl(cl-base);
-    // background-color: #edf9ff;
-    position: relative;
+.skillList {
+  position: relative;
+  padding: 130px 0 40px;
+}
 
-    .wave_top{
-        width: 100%;
-        position: absolute;
-        top: -100px;
-        z-index: 2;
-        @include md {
-            top: -200px;
-        }    
+.heading {
+  margin-bottom: 40px;
 
-        &::before {
-            content: "";
-            display: inline-block;
-            width: 100%;
-            height: 100px;
-            background: url(https://raw.githubusercontent.com/zatty-5118/portfolio/f3161b05abdb8b5819f3501b7c9c263a2cfeaa81/public/images/skillList/decoration/wave-top-white.svg) no-repeat center center / cover;
-            @include md {
-                height: 200px;
-            }    
-        }
+  .headingChip {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--theme-color);
+    color: var(--theme-color);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.24em;
+    margin-bottom: 18px;
+  }
+
+  h2 {
+    font-size: 40px;
+    font-weight: 900;
+    color: var(--text-color);
+
+    @include md {
+      font-size: 54px;
     }
+  }
+}
 
-    .wave_bottom{
-        width: 100%;
-        position: absolute;
-        bottom: -100px;
-        z-index: 2;
-        @include md {
-            bottom: -200px;
-        }    
-        &::before {
-            content: "";
-            display: inline-block;
-            width: 100%;
-            height: 100px;
-            background: url(https://raw.githubusercontent.com/zatty-5118/portfolio/f3161b05abdb8b5819f3501b7c9c263a2cfeaa81/public/images/skillList/decoration/wave-bottom-white.svg) no-repeat center center / cover;
-            @include md {
-                height: 200px;
-            }    
-        }
-    }
-    
-    .wrapper{
-        display: grid;
-        grid-template-columns: repeat(1,1fr);
-        gap: 2rem;
-    
-        @include xxl {
-            gap: 3rem;    
-        }
-    
-    }
-    
-    .rate{
-        &_list {
-            & > p {
-                font-size: 14px;
-                margin-bottom: 0.5rem;
-            }
-            & > div {
-                display: grid;
-                grid-template-columns: repeat(2, 1fr);
-                gap: 0.5rem;
+.rateGuide {
+  display: grid;
+  gap: 10px;
+  padding: 24px;
+  border-radius: 24px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  margin-bottom: 34px;
 
-                @include md {
-                    grid-template-columns: repeat(4,1fr);
-                }
-            }
-            dl {
-                dd {
-                    margin-top: 0.25rem;
-                    font-size: 12px;
-                }
-            }
-        }
-        &_star{
-            position: relative;
-            display: inline-block;
+  @include md {
+    grid-template-columns: repeat(2, 1fr);
+  }
 
-            &::before,
-            &::after{
-                content: "★★★";
-            }
+  li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 13px;
+    color: var(--muted-text);
+  }
+}
 
-            &::before{
-                color: cl(cl-gray-bg);
-            }
+.stars {
+  color: cl(cl-star);
+  letter-spacing: 0.14em;
+  white-space: nowrap;
 
-            &::after{
-                position: absolute;
-                left:0;
-                top:0;
-                color: cl(cl-star);
-                overflow: hidden;  
-            }    
-        }
-        &_0{
-            &::after{
-                width: 0;
-            }
-        }
+  .emptyStars {
+    color: var(--card-border);
+  }
+}
 
-        &_1{
-            &::after{
-                width: 1em;
-            }
-        }
+.filterList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 48px;
+}
 
-        &_1-5{
-            &::after{
-                width: 1.5em;
-            }
-        }
+.filterButton {
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--theme-color);
+  color: var(--theme-color);
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--card-bg);
 
-        &_2{
-            &::after{
-                width: 2em;
-            }
-        }
+  &.active {
+    background: linear-gradient(120deg, var(--theme-color), var(--theme-sub-color));
+    color: #ffffff;
+  }
 
-        &_2-5{
-            &::after{
-                width: 2.5em;
-            }
-        }
+  @include hover {
+    transform: translateY(-2px);
+  }
+}
 
-        &_3{
-            &::after{
-                width: 3em;
-            }
-        }
-    }
-    
-    .skill{
-        &_list{
-            display: grid;
-            grid-template-columns: repeat(1,1fr);
-            gap: 1rem;
-            margin-top: 1rem;
-    
-            @include md {
-                grid-template-columns: repeat(2,1fr);
-                gap: 2rem;
-            }
-    
-            @include xxl {
-                grid-template-columns: repeat(3,1fr);
-                gap: 3rem;    
-            }
-        
-        }
-    
-        &_item{
-            display: flex;
-            gap: 0.75rem;
-            padding-bottom: 1rem;
-            border-bottom: 1px solid cl(cl-base-border);
-    
-            .details{
-                width: 100%;
-            }
-    
-            .header{
-                display: flex;
-                justify-content: space-between;
-    
-                h3{
-                    font-size: 1em;
-                }
-            }
-            
-            .image{
-                width: 40%;
-                max-width: 70px;
-                
-                img{
-                    width: 100%;
-                    height: 100%;
-                }
-            }
-        
-            .description{
-                font-size: 12px;
-            }
-        }
+.section {
+  margin-bottom: 56px;
+}
 
-        &_chart {
-            width: 100%;
-            @include md {
-                display: grid;
-                grid-template-columns: repeat(2, 1fr);
-            }
-            
-            .radar {
-                height: 300px;
-            }
+.sectionHeading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--text-color);
+  margin-bottom: 24px;
 
-            .bar {
-                height: 150px;
+  &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--theme-color), transparent);
+  }
+}
 
-                @include md {
-                    height: 300px;
-                }    
-            }
+// 画面幅768px以上で2列、未満は1列
+.skillGrid {
+  display: grid;
+  gap: 18px;
 
-            .radar,
-            .bar {
-                width: 100%;
-                max-width: 100%;
-                display: flex;
-                justify-content: center;
-                align-items: center;
-                max-width: 500px;
-                @include lg {
-                    height: 400px;
-                }
-            }
-        }
-    }    
+  @include md {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  > li {
+    display: flex;
+  }
+}
+
+.cardReveal {
+  flex: 1;
+  display: flex;
+}
+
+.skillCard {
+  flex: 1;
+  display: flex;
+  gap: 18px;
+  padding: 22px;
+  border-radius: 24px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-top: 4px solid var(--theme-color);
+  box-shadow: 0 18px 40px rgba(30, 40, 80, 0.1);
+}
+
+.iconFrame {
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  background: var(--theme-soft-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+}
+
+.skillBody {
+  min-width: 0;
+
+  p {
+    font-size: 13.5px;
+    line-height: 1.85;
+    color: var(--muted-text);
+  }
+}
+
+.skillHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+
+  h4 {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--text-color);
+  }
 }

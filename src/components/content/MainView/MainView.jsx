@@ -1,24 +1,26 @@
 "use client";
-import style from './MainView.module.scss';
-import Swiper from '../../module/Swiper/Swiper.jsx';
 import Image from 'next/image';
+import style from './MainView.module.scss';
+import DecorationPhoto from '../../module/Decoration/DecorationPhoto.jsx';
 import mainView_title from '/public/images/mainView/mainView_title.svg';
 
+// Works ページ冒頭のヒーロー。タイトルロゴが装飾写真より一番前に来る
 export default function MainView() {
-    return (
-        <>
-            <section id="mainView" className={style.mainView}>
-                <Swiper></Swiper>
-                <div className={style.pageTitle}>
-                    <h1>
-                        <Image loader={({src}) => src} src={mainView_title} alt="zatty's Portfolio ロゴ" layout={"responsive"}/>
-                    </h1>
-                </div>
-                <div className={style.scrollDown}>
-                    <span>Scroll</span>
-                </div>
-            </section>
-        </>
-    );
+  return (
+    <section className={style.mainView}>
+      <DecorationPhoto photoIndex={8} className={style.orbTopLeft} />
+      <DecorationPhoto photoIndex={0} className={style.orbTopRight} />
+      <DecorationPhoto photoIndex={6} className={style.orbBottomLeft} />
+      <DecorationPhoto photoIndex={7} className={style.orbBottomRight} />
+      <div className={style.titleStage}>
+        <h1 className={style.pageTitle}>
+          <Image loader={({ src }) => src} src={mainView_title} alt="zatty's Portfolio ロゴ" priority />
+        </h1>
+        <p className={style.subTitle}>FRONT-END ENGINEER</p>
+        <p className={style.lead}>
+          制作物・プロフィール・スキル・実績・ニュースをまとめたポートフォリオです。
+        </p>
+      </div>
+    </section>
+  );
 }
-  

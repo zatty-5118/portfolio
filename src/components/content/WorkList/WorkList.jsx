@@ -1,90 +1,79 @@
-import Link from 'next/link';
+"use client";
+import { useState } from 'react';
+import Image from 'next/image';
 import style from './WorkList.module.scss';
-import ScrollReveal from '../../module/ScrollReveal/ScrollReveal.jsx';
+import MainView from '../MainView/MainView.jsx';
 import Modal from '../../module/Modal/Modal.jsx';
-import portfolio from '/public/images/workList/thumbnail/portfolio.jpg';
-import blog from '/public/images/workList/thumbnail/blog.jpg';
-import gptdoc from '/public/images/workList/thumbnail/gptdoc.jpg';
-import storybook from '/public/images/workList/thumbnail/storybook.jpg';
-import sentchat from '/public/images/workList/thumbnail/sentchat.jpg';
+import Reveal from '../../module/Reveal/Reveal.jsx';
+import DecorationPhoto from '../../module/Decoration/DecorationPhoto.jsx';
+import { workData } from './data/workData.js';
+
+// 各作品の横に浮かべる装飾写真の割り当て（ヒーロー4箇所と合わせて15箇所）
+const rowDecorationList = [
+  [{ photoIndex: 4, positionClass: 'orbRightTop' }, { photoIndex: 1, positionClass: 'orbRightBottom' }],
+  [{ photoIndex: 5, positionClass: 'orbLeftTop' }],
+  [{ photoIndex: 2, positionClass: 'orbRightTop' }, { photoIndex: 3, positionClass: 'orbRightBottom' }],
+  [{ photoIndex: 8, positionClass: 'orbLeftTop' }],
+  [{ photoIndex: 6, positionClass: 'orbRightTop' }, { photoIndex: 0, positionClass: 'orbRightBottom' }],
+];
 
 export default function WorkList() {
-    return (
-        <>
-            <section id="workList" className={style.workList}>
-                <div className="inner">
-                    <ScrollReveal move="bottom">
-                        <h2>Work List</h2>
-                    </ ScrollReveal>
-                    <div className={style.wrapper}>
-                        <ul>
-                            <li>
-                                <Modal 
-                                    buttonLabel="ポートフォリオ"
-                                    img={portfolio}
-                                    title="zatty's Portfolio"
-                                    description="ポートフォリオです。業務では使っていないNext.jsをアウトプットするために使用しました。シンプル且つ素早く目的の情報にたどり着けるよう作成しました。SSGでビルドしているため、next/imageの代わりにsquooshを使ってwebpに変換してます。「News List」はNotion APIを使い、表示させています。"
-                                    period="2024/4/3～2024/4/10"
-                                    stack="HTML、Sass(SCSS)、Next.js、Swiper、notion"
-                                    url="https://zatty-5118.github.io/portfolio/"
-                                    status="open"
-                                />
-                            </li>
-                            <li>
-                                <Modal 
-                                    buttonLabel="ブログ"
-                                    img={blog}
-                                    title="zatty's Blog"
-                                    description="日々の出来事を気ままに発信するブログです。ブログの記事はmicroCMSで書いています。フロントエンド周りはAstro.jsを使い、API経由でブログの記事を取得して表示させています。"
-                                    period="2024/4/5～2024/4/15"
-                                    stack="HTML、Sass(SCSS)、JavaScript、Astro.js、microCMS、notion"
-                                    url="https://zatty-5118.github.io/blog/"
-                                    status="open"
-                                />
-                            </li>
-                            <li>
-                                <Modal 
-                                    buttonLabel="GPT出力制御プロジェクト"
-                                    img={gptdoc}
-                                    title="GPT出力制御プロジェクト"
-                                    description="本ページは、ChatGPTを用いた創作出力の制御構造を設計・検証した記録をまとめたものです。出力内容の再現性を高めるため、独自のテンプレート制御・照合ルール・ループ構造を設計し、実際のプロンプト例や比較結果を通じて、構造設計の効果を可視化しています。"
-                                    period="2025/4/1～2025/4/20"
-                                    stack="HTML、CSS、Javascript"
-                                    url="https://zatty-5118.github.io/gpt-doc/"
-                                    status="open"
-                                />
-                            </li>
-                            <li>
-                                <Modal 
-                                    buttonLabel="Storybook"
-                                    img={storybook}
-                                    title="zatty's Storybook"
-                                    description="Vite×React×Storybookで作成したUIコンポーネントのカタログ集です。開発やデザインの効率化を目的として、ViteとReact、Storybookを活用して開発された再利用可能なUIコンポーネントを一覧で紹介しています。各コンポーネントは用途や動作が視覚的に確認できます。"
-                                    period="2025/7/11～2025/7/30"
-                                    stack="HTML Sass(SCSS)、JavaScript、React、Vite、Storybook"
-                                    url="https://zatty-5118.github.io/storybook/"
-                                    status="open"
-                                />
-                            </li>
-                            <li>
-                                <Modal 
-                                    buttonLabel="SentChat"
-                                    img={sentchat}
-                                    title="SentChat"
-                                    description="LINE風UIで選択式のやり取りができるチャットアプリです。Firebase認証（Google/GitHub対応）とFirestoreを活用し、Cloudflareでデプロイしています。マイページでは回答履歴をグラフ化し、自分の傾向を直感的に把握できます。"
-                                    period="2025/8/10～2025/9/12"
-                                    stack="HTML Sass(SCSS)、JavaScript、Next.js、Firebase、Firestore、Cloudflare"
-                                    url="https://sentchat-app.pages.dev/login"
-                                    status="open"
-                                />
-                            </li>
+  const [selectedWork, setSelectedWork] = useState(null);
 
-                        </ul>
-                    </div>
-                </div>
-                <div className={style.wave}></div>
-            </section>
-        </>
-    );
+  return (
+    <section className={style.workList}>
+      <MainView />
+      <div className="inner">
+        <Reveal>
+          <div className={style.heading}>
+            <span className={style.headingChip}>01 — WORKS</span>
+            <h2>制作物</h2>
+          </div>
+        </Reveal>
+        <ul className={style.workRows}>
+          {workData.map((work, index) => (
+            <li
+              key={work.id}
+              className={`${style.workRow} ${index % 2 === 1 ? style.reverse : ''}`}
+              style={{ '--work-color': work.color, '--work-sub-color': work.subColor }}
+            >
+              {rowDecorationList[index].map((decoration) => (
+                <DecorationPhoto
+                  key={decoration.positionClass}
+                  photoIndex={decoration.photoIndex}
+                  className={style[decoration.positionClass]}
+                />
+              ))}
+              <Reveal className={style.cardReveal}>
+                <button
+                  type="button"
+                  className={style.workCard}
+                  onClick={() => setSelectedWork(work)}
+                  aria-label={`${work.buttonLabel}の詳細を開く`}
+                >
+                  <span className={style.thumbnail}>
+                    <Image
+                      loader={({ src }) => src}
+                      src={work.image}
+                      alt={work.title}
+                      fill
+                      sizes="(min-width: 768px) 720px, 90vw"
+                    />
+                  </span>
+                  <span className={style.arrow} aria-hidden="true">↗</span>
+                </button>
+              </Reveal>
+              <div className={style.caption}>
+                <span className={style.captionDot} aria-hidden="true" />
+                <span className={style.captionLine} aria-hidden="true" />
+                <span className={style.captionText}>{work.buttonLabel}</span>
+                <span className={style.captionNumber}>{work.number}</span>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+      {selectedWork && <Modal work={selectedWork} onClose={() => setSelectedWork(null)} />}
+    </section>
+  );
 }
-  

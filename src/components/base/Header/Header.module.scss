@@ -1,134 +1,152 @@
 @import '../../../styles/mixin/mixin';
 
-.header{
-    border-bottom: 3px solid cl(cl-primary-light);
-    padding: 0.5rem;
-    position: fixed;
-    top: 0;
-    width: 100%;
-    background-color: cl(cl-primary);
-    z-index: 3;
-    display: flex;
-    align-items: center;
-
-    @include md {
-        height: 74px;
-    }
-
-    .wrapper{
-        display: flex;
-        justify-content: space-between;    
-        width: 100%;
-        margin: 0 auto; 
-
-        @include md {
-            max-width: 652.8px;
-        }
-    
-        @include lg {
-            max-width: 843.2px;
-        }
-    
-        @include xl {
-            max-width: 1020px;
-        }
-    
-        @include xxl {
-            max-width: 1190px;
-        }    
-    }
-
-    .logo{
-        display: flex;
-        align-items: center;
-
-        a{
-            opacity: 1;
-
-            @include hover {
-                opacity: 0.5;
-            }
-
-            img{
-                width: 100%;
-                min-height: 42px;
-                max-width: 120px;
-            }
-        }
-    }
-
-    .menu{
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-
-        @include md {
-            gap: 1rem;
-            align-items: flex-end;
-        }
-
-        .link{
-
-            a{
-                font-size: 12px;
-                display: flex;
-                flex-direction: column;
-                gap: 0.5rem;
-                align-items: center;
-                color: cl(cl-base);
-                cursor: pointer;
-                line-height: 1;
-                
-                &:before{
-                    content: '';
-                    background: cl(cl-base);
-                    display: inline-block;
-                    width: 25px;
-                    height: 20px;
-                }
-
-                @include hover{
-                    opacity: 0.5;
-                }
-            }
-        }
-
-        .work{
-            a{
-                &::before{
-                    mask: url(https://raw.githubusercontent.com/zatty-5118/portfolio/f3161b05abdb8b5819f3501b7c9c263a2cfeaa81/public/images/other/icon/work_icon.svg) no-repeat center center / contain;
-                    -webkit-mask: url(https://raw.githubusercontent.com/zatty-5118/portfolio/f3161b05abdb8b5819f3501b7c9c263a2cfeaa81/public/images/other/icon/work_icon.svg) no-repeat center center / contain;
-                }    
-            }
-        }
-
-        .about{
-            a{
-                &::before{
-                    mask: url(https://raw.githubusercontent.com/zatty-5118/portfolio/f3161b05abdb8b5819f3501b7c9c263a2cfeaa81/public/images/other/icon/about_icon.svg) no-repeat center center / contain;
-                    -webkit-mask: url(https://raw.githubusercontent.com/zatty-5118/portfolio/f3161b05abdb8b5819f3501b7c9c263a2cfeaa81/public/images/other/icon/about_icon.svg) no-repeat center center / contain;
-                }    
-            }
-        }
-
-        .skill{
-            a{
-                &::before{
-                    mask: url(ahttps://raw.githubusercontent.com/zatty-5118/portfolio/f3161b05abdb8b5819f3501b7c9c263a2cfeaa81/public/images/other/icon/skill_icon.svg) no-repeat center center / contain;
-                    -webkit-mask: url(https://raw.githubusercontent.com/zatty-5118/portfolio/f3161b05abdb8b5819f3501b7c9c263a2cfeaa81/public/images/other/icon/skill_icon.svg) no-repeat center center / contain;
-                }    
-            }
-        }
-
-        .news{
-            a{
-                &::before{
-                    mask: url(https://raw.githubusercontent.com/zatty-5118/portfolio/f3161b05abdb8b5819f3501b7c9c263a2cfeaa81/public/images/other/icon/news_icon.svg) no-repeat center center / contain;
-                    -webkit-mask: url(https://raw.githubusercontent.com/zatty-5118/portfolio/f3161b05abdb8b5819f3501b7c9c263a2cfeaa81/public/images/other/icon/news_icon.svg) no-repeat center center / contain;
-                }    
-            }
-        }
-
-    }
+.header {
+  position: relative;
+  z-index: 50;
 }
 
+.logo {
+  position: fixed;
+  top: 14px;
+  left: 16px;
+  z-index: 60;
+  width: 132px;
+  text-align: left;
+
+  @include md {
+    width: 168px;
+    top: 18px;
+    left: 24px;
+  }
+
+  img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  @include hover {
+    opacity: 0.65;
+  }
+}
+
+// ライト／ダーク切替トグル（広い画面88px・スマホ80px）
+.modeToggle {
+  position: fixed;
+  top: 14px;
+  right: 16px;
+  z-index: 60;
+  width: 80px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  background: var(--card-bg);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  font-size: 17px;
+  line-height: 1;
+
+  @include md {
+    width: 88px;
+    top: 18px;
+    right: 24px;
+  }
+
+  .sunIcon {
+    color: #f59e0b;
+    position: relative;
+    z-index: 1;
+  }
+
+  .moonIcon {
+    color: var(--muted-text);
+    position: relative;
+    z-index: 1;
+  }
+
+  .modeKnob {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #fbbf24, #f97316);
+    transition: transform 0.45s cubic-bezier(0.22, 1.2, 0.36, 1), background 0.3s;
+  }
+
+  &.dark {
+    .modeKnob {
+      transform: translateX(42px);
+      background: linear-gradient(135deg, #6366f1, #312e81);
+
+      @include md {
+        transform: translateX(48px);
+      }
+    }
+
+    .sunIcon {
+      color: var(--muted-text);
+    }
+
+    .moonIcon {
+      color: #e0e7ff;
+    }
+  }
+}
+
+// 下部中央のピル型メニュー（原神管理アプリと同じ半透明＋blur 2px）
+.menu {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  z-index: 60;
+  display: flex;
+  gap: 2px;
+  padding: 6px;
+  border-radius: 999px;
+  background: cl(cl-menu-bg);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 14px 36px rgba(30, 40, 80, 0.18);
+  max-width: calc(100vw - 16px);
+}
+
+.selectedPill {
+  position: absolute;
+  top: 6px;
+  height: calc(100% - 12px);
+  border-radius: 999px;
+  background: linear-gradient(120deg, var(--theme-color), var(--theme-sub-color));
+  transition: left 0.5s cubic-bezier(0.22, 1.2, 0.36, 1), width 0.5s cubic-bezier(0.22, 1.2, 0.36, 1), opacity 0.3s;
+}
+
+.menuButton {
+  position: relative;
+  z-index: 1;
+  padding: 9px 13px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text-color);
+  white-space: nowrap;
+
+  @include md {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+
+  &.active {
+    color: #ffffff;
+  }
+
+  @include hover {
+    opacity: 0.75;
+  }
+}

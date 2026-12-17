@@ -1,0 +1,176 @@
+@import '../../../styles/mixin/mixin';
+
+.portfolioApp {
+  --text-color: #26304a;
+  --muted-text: #5d687f;
+  --card-bg: rgba(255, 255, 255, 0.88);
+  --card-border: rgba(38, 48, 74, 0.1);
+  --theme-soft-bg: rgba(74, 125, 214, 0.1);
+  --background-top: #fdfcff;
+  --background-bottom: #eef3ff;
+  position: relative;
+  min-height: 100vh;
+  color: var(--text-color);
+  transition: color 0.4s;
+}
+
+.dark {
+  --text-color: #{cl(cl-dark-text)};
+  --muted-text: #aab4c8;
+  --card-bg: rgba(27, 36, 54, 0.9);
+  --card-border: rgba(238, 241, 248, 0.14);
+  --theme-soft-bg: rgba(255, 255, 255, 0.08);
+  --background-top: #0d1322;
+  --background-bottom: #182238;
+}
+
+// ページごとに色が移るグラデーション。スクロールするほど濃くなる
+.background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(
+    165deg,
+    var(--background-top) 0%,
+    color-mix(in srgb, var(--theme-color) calc(6% + var(--scroll-depth) * 22%), var(--background-bottom)) 55%,
+    color-mix(in srgb, var(--theme-sub-color) calc(4% + var(--scroll-depth) * 18%), var(--background-bottom)) 100%
+  );
+  transition: background 0.6s;
+}
+
+.colorBleed {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: calc(0.35 + var(--scroll-depth) * 0.45);
+  transition: opacity 0.3s;
+}
+
+.bleedTop {
+  width: 56vw;
+  height: 56vw;
+  top: -24vw;
+  right: -14vw;
+  background: radial-gradient(circle, var(--theme-color), transparent 68%);
+}
+
+.bleedBottom {
+  width: 48vw;
+  height: 48vw;
+  bottom: -22vw;
+  left: -12vw;
+  background: radial-gradient(circle, var(--theme-sub-color), transparent 68%);
+}
+
+.dotPattern {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--theme-color) 1.2px, transparent 1.2px);
+  background-size: 34px 34px;
+  opacity: calc(0.05 + var(--scroll-depth) * 0.08);
+}
+
+.verticalRules {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(to right, var(--theme-color) 1px, transparent 1px);
+  background-size: 25% 100%;
+  opacity: 0.05;
+}
+
+.ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1.5px solid var(--theme-color);
+  opacity: calc(0.14 + var(--scroll-depth) * 0.18);
+}
+
+.ringLarge {
+  width: 520px;
+  height: 520px;
+  top: 12%;
+  right: -210px;
+}
+
+.ringSmall {
+  width: 220px;
+  height: 220px;
+  bottom: 16%;
+  left: -90px;
+  border-color: var(--theme-sub-color);
+}
+
+// 背景の線文字。常時表示で、左右8px空けた画面幅いっぱいのサイズ
+.outlineWord {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max-content;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--theme-color);
+  opacity: 0.16;
+  user-select: none;
+}
+
+.progressBar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  transform-origin: left center;
+  background: linear-gradient(to right, var(--theme-color), transparent);
+}
+
+.pageMain {
+  position: relative;
+  z-index: 2;
+}
+
+// ページ遷移。要素が少し回転・ぼかしで飛び出して入れ替わる
+.pageLeaving {
+  animation: pageLeave 0.36s ease-in both;
+}
+
+.pageEntering {
+  animation: pageEnter 0.65s cubic-bezier(0.22, 1.25, 0.36, 1) both;
+}
+
+@keyframes pageLeave {
+  from {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg) scale(1);
+    filter: blur(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-46px) rotate(-1.4deg) scale(0.97);
+    filter: blur(6px);
+  }
+}
+
+@keyframes pageEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(64px) rotate(1.4deg) scale(0.97);
+    filter: blur(6px);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-8px) rotate(-0.3deg) scale(1.004);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg) scale(1);
+    filter: blur(0);
+  }
+}

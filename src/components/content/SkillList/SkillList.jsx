@@ -1,143 +1,103 @@
 "use client";
-import Image from "next/image";
-import style from "./SkillList.module.scss";
-import ScrollReveal from "../../module/ScrollReveal/ScrollReveal.jsx";
-import ChartRadar from "../../module/Chart/ChartRadar";
-import ChartBar from "../../module/Chart/ChartBar";
-import { skillData } from "./data/skillData";
+import { useMemo, useState } from 'react';
+import Image from 'next/image';
+import style from './SkillList.module.scss';
+import Reveal from '../../module/Reveal/Reveal.jsx';
+import { skillData } from './data/skillData.js';
+
+const rateLabelList = [
+  '学習予定/学習中（実装は限定的）',
+  '基礎理解＋既存改修中心',
+  '実務 or 制作で使える、調べつつでも実装できる',
+  '設計意識＋自走（0→1）＋安定して再現できる',
+];
 
 export default function SkillList() {
-  const data = [
-    {
-      label: "フロントエンド",
-      value: 5.0,
-      description: "HTML/CSS/JavaScriptによるUI基礎力",
-    },
-    {
-      label: "UI・FW実装",
-      value: 4.2,
-      description: "ReactやAstroを用いたコンポーネント実装力",
-    },
-    {
-      label: "バックエンド",
-      value: 1.8,
-      description: "BaaSやサーバーサイドの基礎を理解し、フロントとの連携が可能",
-    },
-    {
-      label: "運用・Jamstack構築",
-      value: 4.1,
-      description: "CMS連携・自動デプロイに加え、Node.jsによる自動化を含む運用構築力",
-    },
-    {
-      label: "チーム開発",
-      value: 3.6,
-      description: "Git運用や業務ツールを活用した開発力",
-    },
-  ];
+  const [selectedCategory, setSelectedCategory] = useState('all');
+
+  const visibleSectionList = useMemo(() => {
+    if (selectedCategory === 'all') return skillData;
+    return skillData.filter((section) => section.id === selectedCategory);
+  }, [selectedCategory]);
 
   return (
-    <section id="skillList" className={style.skillList}>
-      <div className={style.wave_top} />
+    <section className={style.skillList}>
       <div className="inner">
-        <ScrollReveal move="left">
-          <h2>Skill List</h2>
-        </ScrollReveal>
-        <div className={style.wrapper}>
-          <div className={style.skill_chart}>
-            <ScrollReveal move="left">
-              <div className={style.radar}>
-                <ChartRadar data={data} />
-              </div>
-            </ScrollReveal>
-            <ScrollReveal move="left">
-              <div className={style.bar}>
-                <ChartBar data={data} />
-              </div>
-            </ScrollReveal>
+        <Reveal>
+          <div className={style.heading}>
+            <span className={style.headingChip}>03 — SKILLS</span>
+            <h2>スキル</h2>
           </div>
-          <div className={style.rate_list}>
-            <p>各レートの詳細</p>
-            <div>
-              <dl>
-                <dt>
-                  <div className={style.rate}>
-                    <span className={`${style.rate_star} ${style[`rate_0`]}`}/>
-                  </div>
-                </dt>
-                <dd>学習予定/学習中（実装は限定的）</dd>
-              </dl>
-              <dl>
-                <dt>
-                  <div className={style.rate}>
-                    <span className={`${style.rate_star} ${style[`rate_1`]}`}/>
-                  </div>
-                </dt>
-                <dd>基礎理解＋既存改修中心</dd>
-              </dl>
-              <dl>
-                <dt>
-                  <div className={style.rate}>
-                    <span className={`${style.rate_star} ${style[`rate_2`]}`}/>
-                  </div>
-                </dt>
-                <dd>実務 or 制作で使える、調べつつでも実装できる</dd>
-              </dl>
-              <dl>
-                <dt>
-                  <div className={style.rate}>
-                    <span className={`${style.rate_star} ${style[`rate_3`]}`}/>
-                  </div>
-                </dt>
-                <dd>設計意識＋自走（0→1）＋安定して再現できる</dd>
-              </dl>
-            </div>
-          </div>
+        </Reveal>
+
+        <Reveal>
+          <ul className={style.rateGuide}>
+            {rateLabelList.map((label, rate) => (
+              <li key={label}>
+                <span className={style.stars} aria-label={`星${rate}つ`}>
+                  {'★'.repeat(rate)}
+                  <span className={style.emptyStars}>{'★'.repeat(3 - rate)}</span>
+                </span>
+                <span>{label}</span>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+
+        <div className={style.filterList} role="group" aria-label="カテゴリで絞り込む">
+          <button
+            type="button"
+            className={`${style.filterButton} ${selectedCategory === 'all' ? style.active : ''}`}
+            onClick={() => setSelectedCategory('all')}
+          >
+            すべて
+          </button>
           {skillData.map((section) => (
-            <div key={section.id} id={section.id}>
-              <ScrollReveal move="left">
-                <h3>{section.heading}</h3>
-              </ScrollReveal>
-
-              <ul className={style.skill_list}>
-                {section.items.map((item) => {
-                  const rateNum =
-                    typeof item.rate === "string" && item.rate.startsWith("rate_")
-                      ? Number(item.rate.replace("rate_", ""))
-                      : item.rate;
-
-                  return (
-                    <li key={item.key ?? item.title}>
-                      <ScrollReveal move="left">
-                        <div className={style.skill_item}>
-                          <div className={style.image}>
-                            <Image loader={({ src }) => src} src={item.icon} alt={item.alt} priority={false}/>
-                          </div>
-                          <div className={style.details}>
-                            <div className={style.header}>
-                              <div className={style.name}>
-                                <h3>{item.title}</h3>
-                              </div>
-                              <div className={style.rate}>
-                                <span className={`${style.rate_star} ${style[`rate_${rateNum}`]}`}/>
-                              </div>
-                            </div>
-                            {item.description && (
-                              <div className={style.description}>
-                                <p>{item.description}</p>
-                              </div>
-                            )}
-                          </div>
-                        </div>
-                      </ScrollReveal>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
+            <button
+              key={section.id}
+              type="button"
+              className={`${style.filterButton} ${selectedCategory === section.id ? style.active : ''}`}
+              onClick={() => setSelectedCategory(section.id)}
+            >
+              {section.heading}
+            </button>
           ))}
         </div>
+
+        {visibleSectionList.map((section) => (
+          <div key={section.id} className={style.section}>
+            <Reveal>
+              <h3 className={style.sectionHeading}>{section.heading}</h3>
+            </Reveal>
+            <ul className={style.skillGrid}>
+              {section.items.map((item, index) => {
+                const rateNumber = Number(item.rate);
+                return (
+                  <li key={item.key}>
+                    <Reveal delay={(index % 2) * 80} className={style.cardReveal}>
+                      <article className={style.skillCard}>
+                        <span className={style.iconFrame}>
+                          <Image loader={({ src }) => src} src={item.icon} alt={item.alt} />
+                        </span>
+                        <div className={style.skillBody}>
+                          <div className={style.skillHead}>
+                            <h4>{item.title}</h4>
+                            <span className={style.stars} aria-label={`習熟度 星${rateNumber}つ`}>
+                              {'★'.repeat(rateNumber)}
+                              <span className={style.emptyStars}>{'★'.repeat(3 - rateNumber)}</span>
+                            </span>
+                          </div>
+                          {item.description && <p>{item.description}</p>}
+                        </div>
+                      </article>
+                    </Reveal>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
       </div>
-      <div className={style.wave_bottom} />
     </section>
   );
 }

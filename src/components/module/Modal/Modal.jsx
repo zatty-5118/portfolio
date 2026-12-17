@@ -1,67 +1,101 @@
 "use client";
-import { useState } from 'react';
-import style from "./Modal.module.scss";
-import ScrollReveal from '../ScrollReveal/ScrollReveal.jsx';
+import { useEffect, useState } from 'react';
 import Image from 'next/image';
+import style from './Modal.module.scss';
 
-const Modal = ({ buttonLabel,title,description,period,stack,img,url,status }) => {
-    const [isOpen, setIsOpen] = useState(false)
-  
-    const toggleModal = () => {
-      setIsOpen(!isOpen)
-      document.querySelector('body').classList.toggle('hidden');
-    }
-  
-    return (
-        <>
-            <button onClick={toggleModal}>
-                <ScrollReveal move="bottom">
-                    <div>
-                        <Image loader={({src}) => src} src={img} alt={title} layout={"responsive"}/>
-                    </div>
-                </ ScrollReveal>
-                <ScrollReveal move="bottom">
-                    <h2>{buttonLabel}</h2>
-                </ ScrollReveal>
-            </button>
-            {isOpen && (
-                <div className={style.modal}>
-                    <div className={style.modal_overlay} onClick={toggleModal}></div>
-                    <div className={style.modal_wrapper}>
-                        <div className={style.modal_contents}>
-                            <div className={style.modal_image}>
-                                <Image loader={({src}) => src} src={img} alt={title} layout={"responsive"}/>
-                            </div>
-                            <div className={style.modal_text}>
-                                <div className={style.title}>
-                                    <h3>{title}</h3>
-                                </div>
-                                <div className={style.description}>
-                                    <p>{description}</p>
-                                </div>
-                                <div className={style.period}>
-                                    <h4>制作期間</h4>
-                                    <p>{period}</p>
-                                </div>
-                                <div className={style.skill}>
-                                    <div>
-                                        <h4>技術スタック</h4>
-                                        <p>{stack}</p>
-                                    </div>
-                                </div>
-                                <div className={`${status === 'open' ? style.link : style.disabled}`}>
-                                    <a href={url} target="_blank">{`${status === 'open' ? "詳細はこちら" : "Cooming Soon"}`}</a>
-                                </div>
-                            </div>
-                        </div>
-                        <div className={style.modal_close}>
-                            <button onClick={toggleModal}></button>
-                        </div>
-                    </div>
-                </div>
-            )}
-        </>
-    )
+// 作品詳細モーダル。開く時は同心円リングが波紋のように広がり、
+// 画像が弧を描いてヒーローへ滑り込む。閉じる時は逆向きに戻る
+export default function Modal({ work, onClose }) {
+  const [isClosing, setIsClosing] = useState(false);
+
+  useEffect(() => {
+    document.body.classList.add('hidden');
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') handleClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.classList.remove('hidden');
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const handleClose = () => {
+    if (isClosing) return;
+    setIsClosing(true);
+    window.setTimeout(onClose, 380);
+  };
+
+  if (!work) return null;
+
+  return (
+    <div
+      className={`${style.modal} ${isClosing ? style.closing : ''}`}
+      role="dialog"
+      aria-modal="true"
+      aria-label={work.title}
+      style={{ '--work-color': work.color, '--work-sub-color': work.subColor }}
+    >
+      <div className={style.overlay} onClick={handleClose} />
+      <div className={style.rings} aria-hidden="true">
+        <span />
+        <span />
+        <span />
+      </div>
+      <div className={style.sheet}>
+        <button type="button" className={style.closeButton} onClick={handleClose} aria-label="閉じる">
+          ×
+        </button>
+        <div className={style.hero}>
+          <Image loader={({ src }) => src} src={work.image} alt={work.title} fill sizes="900px" />
+        </div>
+        <div className={style.card}>
+          <span className={style.outlineNumber} aria-hidden="true">
+            {work.number.replace('W.', '')}
+          </span>
+          <div className={style.head}>
+            <span className={style.numberChip}>{work.number}</span>
+            <span className={style.category}>{work.category}</span>
+          </div>
+          <h3 className={style.title}>{work.buttonLabel}</h3>
+          <p className={style.lead}>{work.description}</p>
+
+          <h4 className={style.sectionTitle}>制作過程</h4>
+          <ol className={style.stepList}>
+            {work.stepList.map((step, index) => (
+              <li key={step.title} className={style.step}>
+                <span className={style.stepDot} aria-hidden="true" />
+                <p className={style.stepNumber}>STEP {String(index + 1).padStart(2, '0')}</p>
+                <p className={style.stepTitle}>{step.title}</p>
+                <p className={style.stepText}>{step.text}</p>
+              </li>
+            ))}
+          </ol>
+
+          <h4 className={style.sectionTitle}>使った技術</h4>
+          <ul className={style.stackList}>
+            {work.stackList.map((stack) => (
+              <li key={stack}>{stack}</li>
+            ))}
+          </ul>
+          <p className={style.period}>制作期間：{work.period}</p>
+
+          <h4 className={style.sectionTitle}>苦労した点・工夫した点</h4>
+          <div className={style.challenge}>
+            <p>{work.challenge}</p>
+          </div>
+
+          {work.status === 'open' ? (
+            <a className={style.siteLink} href={work.url} target="_blank" rel="noreferrer">
+              サイトを見る
+              <span aria-hidden="true">↗</span>
+            </a>
+          ) : (
+            <span className={style.siteLinkDisabled}>Coming Soon</span>
+          )}
+        </div>
+      </div>
+    </div>
+  );
 }
-    
-export default Modal

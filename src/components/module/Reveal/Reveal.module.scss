@@ -1,0 +1,13 @@
+@import '../../../styles/mixin/mixin';
+
+.reveal {
+  opacity: 0;
+  transform: translateY(36px) rotate(0.6deg);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1.2, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.visible {
+  opacity: 1;
+  transform: translateY(0) rotate(0deg);
+}

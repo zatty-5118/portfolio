@@ -1,304 +1,350 @@
 @import '../../../styles/mixin/mixin';
-@keyframes floating-y {
-    0% {
-      transform: translateY(-15%);
-    }
-    100% {
-      transform: translateY(15%);
-    }
+
+.aboutMe {
+  position: relative;
+  padding: 130px 0 40px;
 }
 
-.aboutMe{
-    padding: 12rem 0 8rem;
-    position: relative;
+.heading {
+  margin-bottom: 48px;
+
+  .headingChip {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--theme-color);
+    color: var(--theme-color);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.24em;
+    margin-bottom: 18px;
+  }
+
+  h2 {
+    font-size: 40px;
+    font-weight: 900;
+    color: var(--text-color);
 
     @include md {
-        padding: 8rem 0 10rem;
+      font-size: 54px;
     }
-    @include lg {
-        padding: 10rem 0 12rem;
+  }
+}
+
+.profileTop {
+  display: grid;
+  gap: 28px;
+  align-items: center;
+  margin-bottom: 44px;
+
+  @include md {
+    grid-template-columns: 300px 1fr;
+    gap: 44px;
+  }
+}
+
+.photoReveal {
+  justify-self: center;
+}
+
+.profilePhoto {
+  position: relative;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  overflow: visible;
+
+  @include md {
+    width: 300px;
+    height: 300px;
+  }
+
+  > img {
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 30px 60px rgba(30, 40, 80, 0.22);
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -16px;
+    border-radius: 50%;
+    border: 2px dashed var(--theme-color);
+    opacity: 0.55;
+    animation: ringSpin 36s linear infinite;
+  }
+}
+
+.smallOrb {
+  width: 84px;
+  height: 84px;
+  right: -18px;
+  bottom: 6px;
+  z-index: 2;
+}
+
+.summaryCard {
+  padding: 32px;
+  border-radius: 28px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 24px 50px rgba(30, 40, 80, 0.12);
+}
+
+.summaryLabel {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.34em;
+  color: var(--theme-color);
+  margin-bottom: 16px;
+}
+
+.summary {
+  line-height: 2.05;
+  color: var(--muted-text);
+}
+
+.profileCardList {
+  display: grid;
+  gap: 18px;
+  margin-bottom: 72px;
+
+  @include md {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include lg {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.profileCard {
+  position: relative;
+  height: 100%;
+  padding: 24px;
+  border-radius: 24px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 18px 40px rgba(30, 40, 80, 0.1);
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -46px;
+    right: -46px;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 18px solid var(--card-color);
+    opacity: 0.14;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 5px;
+    background: linear-gradient(to bottom, var(--card-color), transparent);
+  }
+
+  h3 {
+    position: relative;
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--text-color);
+    margin-bottom: 10px;
+  }
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.numberChip {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--card-color, var(--theme-color));
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.cardLabel {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.26em;
+  color: var(--card-color);
+}
+
+.cardText {
+  position: relative;
+  line-height: 1.9;
+  color: var(--muted-text);
+}
+
+.linkList {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  a {
+    display: inline-block;
+    padding: 7px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--card-color);
+    color: var(--card-color);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+
+    @include hover {
+      background: var(--card-color);
+      color: #ffffff;
     }
-    @include xl {
-        padding: 12rem 0;
-    }
-    @include xxl {
-        padding: 16rem 0 14rem;
-    }
+  }
+}
 
-    .bubble_1 {
-        position: absolute;
-        background: url(https://raw.githubusercontent.com/zatty-5118/portfolio/f3161b05abdb8b5819f3501b7c9c263a2cfeaa81/public/images/aboutMe/decoration/bubble-1.svg) no-repeat center center / cover;
-        width: 60px;
-        height: 115px;
-        top: 200px;
-        right: 5%;
-        animation: floating-y 2400ms steps(2, end) infinite;
-        @include md {
-            top: 130px;
-        }
-        @include xl {
-            top: 200px;
-        }
-        @include xxl {
-            top: 250px;
-        }
-    }
+.hobbyHeading {
+  font-size: 30px;
+  font-weight: 900;
+  color: var(--text-color);
+  margin-bottom: 32px;
+}
 
-    .bubble_2 {
-        position: absolute;
-        background: url(https://raw.githubusercontent.com/zatty-5118/portfolio/f3161b05abdb8b5819f3501b7c9c263a2cfeaa81/public/images/aboutMe/decoration/bubble-2.svg) no-repeat center center / cover;
-        width: 60px;
-        height: 185px;
-        top: 250px;
-        left: 5%;
-        animation: floating-y 2500ms steps(2, end) infinite;
-        @include md {
-            top: 180px;
-        }
-        @include xl {
-            top: 250px;
-        }
-        @include xxl {
-            top: 320px;
-        }
-    }
+.hobbyList {
+  display: grid;
+  gap: 22px;
 
-    .fish_1 {
-        position: absolute;
-        background: url(https://raw.githubusercontent.com/zatty-5118/portfolio/f3161b05abdb8b5819f3501b7c9c263a2cfeaa81/public/images/aboutMe/decoration/fish-1.svg) no-repeat center center / cover;
-        width: 115px;
-        height: 150px;
-        top: 1000px;
-        left: 5%;
-        animation: floating-y 2600ms steps(2, end) infinite;
-        @include md {
-            top: 730px;
-        }
-    }
+  @include md {
+    grid-template-columns: repeat(2, 1fr);
+  }
 
-    .fish_2 {
-        position: absolute;
-        background: url(https://raw.githubusercontent.com/zatty-5118/portfolio/f3161b05abdb8b5819f3501b7c9c263a2cfeaa81/public/images/aboutMe/decoration/fish-2.svg) no-repeat center center / cover;
-        width: 151px;
-        height: 194px;
-        top: 750px;
-        right: 5%;
-        animation: floating-y 2700ms steps(2, end) infinite;
-        @include md {
-            top: 650px;
-        }
-    }
+  @include lg {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
 
-    .fish_3 {
-        position: absolute;
-        background: url(https://raw.githubusercontent.com/zatty-5118/portfolio/f3161b05abdb8b5819f3501b7c9c263a2cfeaa81/public/images/aboutMe/decoration/fish-3.svg) no-repeat center center / cover;
-        width: 61px;
-        height: 72px;
-        top: 1400px;
-        left: 5%;
-        animation: floating-y 2800ms steps(2, end) infinite;
-        @include md {
-            top: 1100px;
-        }
-    }
+.hobbyOffset {
+  @include lg {
+    transform: translateY(26px);
+  }
+}
 
-    .fish_4 {
-        position: absolute;
-        background: url(https://raw.githubusercontent.com/zatty-5118/portfolio/f3161b05abdb8b5819f3501b7c9c263a2cfeaa81/public/images/aboutMe/decoration/fish-4.svg) no-repeat center center / cover;
-        width: 67px;
-        height: 108px;
-        top: 1600px;
-        right: 5%;
-        animation: floating-y 2900ms steps(2, end) infinite;
-        @include md {
-            top: 1270px;
-        }
-    }
+// 非対称チケット風の趣味カード（縦書きタイトル・半券スタブ・バーコード）
+.hobbyCard {
+  position: relative;
+  display: flex;
+  height: 100%;
+  min-height: 196px;
+  border-radius: 24px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 20px 44px rgba(30, 40, 80, 0.12);
+  overflow: hidden;
+  transform: rotate(-0.7deg);
 
+  .hobbyOffset & {
+    transform: rotate(0.7deg);
+  }
+}
 
+.hobbyEnglish {
+  position: absolute;
+  right: 64px;
+  bottom: 8px;
+  font-size: 40px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--card-color);
+  opacity: 0.3;
+  pointer-events: none;
+}
 
-    .profile{
-        display: grid;
-        grid-template-columns: repeat(1,1fr);
-        gap: 1rem;
-        @include md {
-            grid-template-columns: repeat(2,1fr);
-            gap: 2rem;
-        }
+.hobbyMain {
+  flex: 1;
+  display: flex;
+  gap: 16px;
+  padding: 24px 18px 24px 24px;
 
-        div{
-            &:first-child{
-                @include md {
-                    position: relative;
-                }
-            }
-        }
+  h4 {
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--text-color);
+    margin: 10px 0 8px;
+  }
 
-        &_icon{
-            display: flex;
-            justify-content: center;
-            margin-bottom: 2rem;
-            img{
-                max-width:150px;
-                max-height:150px;
-                border-radius:50%;
-            }
-        }
-        
-        .summary{
-            p{
-                font-size: 12px;
-        
-                @include md {
-                    font-size: 14px;
-                }
-            }
-        }
+  p {
+    font-size: 13.5px;
+    line-height: 1.85;
+    color: var(--muted-text);
+  }
+}
 
-        .image_pc{
-            display: none;
+.hobbyIcon {
+  flex-shrink: 0;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--card-color), var(--theme-sub-color));
+  box-shadow: 0 14px 28px rgba(30, 40, 80, 0.2);
 
-            @include md{
-                display: block;
-            }
+  svg {
+    width: 46px;
+    height: 46px;
+  }
+}
 
-            .image{
-                position: absolute;
+.hobbyStub {
+  position: relative;
+  flex-shrink: 0;
+  width: 52px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 0;
+  border-left: 2px dashed var(--card-border);
+  background: linear-gradient(to bottom, var(--theme-soft-bg), transparent);
+}
 
-                img{
-                    max-width:150px;
-                    min-height:150px;
-                    border-radius:50%;
-                }
-    
-                &:first-child{
-                    top: 30%;
-                    left: 0%;
-                }
+.stubTitle {
+  writing-mode: vertical-rl;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.3em;
+  color: var(--card-color);
+}
 
-                &:nth-child(2){
-                    top: 45%;
-                    right: 0%;
-                }
+.barcode {
+  width: 26px;
+  height: 44px;
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--muted-text) 0 2px,
+    transparent 2px 5px,
+    var(--muted-text) 5px 6px,
+    transparent 6px 10px
+  );
+  opacity: 0.65;
+}
 
-                &:nth-child(3){
-                    top: 60%;
-                    left: 0%;
-                }
-
-                &:nth-child(4){
-                    top: 75%;
-                    right: 0%;
-                }
-
-                &:nth-child(5){
-                    top: 90%;
-                    left: 0%;
-                }
-
-                @include xl {
-                    &:first-child{
-                        top: 30%;
-                        left: 10%;
-                    }
-    
-                    &:nth-child(2){
-                        top: 45%;
-                        right: 10%;
-                    }
-    
-                    &:nth-child(3){
-                        top: 60%;
-                        left: 10%;
-                    }
-    
-                    &:nth-child(4){
-                        top: 75%;
-                        right: 10%;
-                    }
-    
-                    &:nth-child(5){
-                        top: 90%;
-                        left: 10%;
-                    }    
-                }
-
-            }
-
-        }
-    
-        &_item{
-            dl{
-                display: flex;
-                flex-wrap: wrap;
-                width: 100%;
-                border-bottom: 1px dashed cl(cl-primary);
-                padding: 1rem 0;
-        
-                dd{
-                    width: 30%;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                }
-        
-                dt{
-                    width: 70%;
-                    display: flex;
-                    flex-direction: column;
-                    gap: 1rem;
-    
-                    div{
-                        p{
-                            &:first-child{
-                                font-weight: 700;
-                            }
-    
-                            &:last-child{
-                                font-size: 14px;
-                            }
-                        }                        
-                    }
-
-                    a{
-                        cursor: pointer;
-                        @include hover{
-                            color: cl(cl-primary-dark);
-                        }
-                    }
-
-                    .link{        
-                        a{
-                            color: cl(cl-text);
-                            text-decoration: underline;
-                            font-size: 14px;
-                            cursor: pointer; 
-                            display: flex;
-                            align-items: center;
-                            gap: 0.25rem;
-
-                            &::after{
-                                content: '';
-                                mask: url(https://raw.githubusercontent.com/zatty-5118/portfolio/f3161b05abdb8b5819f3501b7c9c263a2cfeaa81/public/images/other/icon/link_icon.svg) no-repeat center center / contain;
-                                -webkit-mask: url(https://raw.githubusercontent.com/zatty-5118/portfolio/f3161b05abdb8b5819f3501b7c9c263a2cfeaa81/public/images/other/icon/link_icon.svg) no-repeat center center / contain;
-                                background: cl(cl-text);
-                                display: inline-block;
-                                width: 15px;
-                                height: 15px;
-                            }
-
-                            @include hover{
-                                color: cl(cl-primary-dark);
-    
-                                &::after{
-                                    background: cl(cl-primary-dark);
-                                    transition: 0.3s;
-                                }
-                            }    
-                        }
-                    }
-                }
-            }    
-        }
-    }    
+@keyframes ringSpin {
+  to {
+    transform: rotate(360deg);
+  }
 }
