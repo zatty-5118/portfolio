@@ -1,5 +1,5 @@
 import style from './SkillChart.module.scss';
-import { skillData, skillGroups, skillCategoryColors } from '../../content/SkillList/data/skillData.js';
+import { skillData, skillCategoryColors } from '../../content/SkillList/data/skillData.js';
 
 // レーダーチャート用のグループ。開発まわりからバックエンドだけ独立させる
 const radarGroupList = [
@@ -15,7 +15,7 @@ const radarGroupList = [
 ];
 
 // 左はグループ別の平均習熟度レーダーチャート（項目名と平均を表示）、
-// 右はカテゴリ別の平均習熟度バー
+// 右はカテゴリ別のスキル数バー
 export default function SkillChart() {
   const groupList = radarGroupList.map((group) => {
     const skillList = skillData.filter((skill) => group.categories.includes(skill.category));
@@ -33,8 +33,9 @@ export default function SkillChart() {
       return { category, average, count: skillList.length, color: skillCategoryColors[category] };
     })
     .filter(Boolean)
-    .sort((a, b) => b.average - a.average);
+    .sort((a, b) => b.count - a.count || b.average - a.average);
 
+  const maxCategoryCount = Math.max(...categoryList.map((item) => item.count));
   const center = 150;
   const radius = 82;
   const pointAt = (index, value) => {
@@ -55,11 +56,11 @@ export default function SkillChart() {
     <div className={`${style.chartCard} rise`} data-anim>
       <div className={style.chartHead}>
         <span className={style.chartChip}>SKILL CHART</span>
-        <span className={style.chartNote}>グループ別・カテゴリ別の平均習熟度（★3満点）</span>
+        <span className={style.chartNote}>グループ別の平均習熟度とカテゴリ別のスキル数</span>
       </div>
       <div className={style.chartGrid}>
         <div className={style.radarWrap}>
-          <svg viewBox="-40 0 380 300" className={style.radar} role="img" aria-label="グループ別スキルレーダーチャート">
+          <svg viewBox="-55 0 410 300" className={style.radar} role="img" aria-label="グループ別スキルレーダーチャート">
             {[1, 2, 3].map((level) => (
               <polygon
                 key={level}
@@ -74,7 +75,8 @@ export default function SkillChart() {
             <polygon points={polygonPoints(groupList.map((group) => group.average))} className={style.radarArea} />
             {groupList.map((group, index) => {
               const [x, y] = pointAt(index, group.average);
-              const [labelX, labelY] = pointAt(index, 3.55);
+              const [rawLabelX, labelY] = pointAt(index, 3.55);
+              const labelX = rawLabelX + (rawLabelX > center ? -14 : rawLabelX < center ? 14 : 0);
               return (
                 <g key={group.label}>
                   <circle cx={x} cy={y} r="4.5" className={style.radarDot} />
@@ -84,9 +86,6 @@ export default function SkillChart() {
                         {line}
                       </tspan>
                     ))}
-                  </text>
-                  <text x={labelX} y={labelY + 13} textAnchor={labelAnchor(index)} className={style.radarValue}>
-                    ★{group.average.toFixed(1)}・{group.count}種
                   </text>
                 </g>
               );
@@ -98,9 +97,12 @@ export default function SkillChart() {
             <li key={item.category} style={{ '--bc': item.color }}>
               <span className={style.barLabel}>{item.category}</span>
               <span className={style.barTrack}>
-                <span className={style.barFill} style={{ width: `${(item.average / 3) * 100}%` }} />
+                <span
+                  className={style.barFill}
+                  style={{ width: `${(item.count / maxCategoryCount) * 100}%` }}
+                />
               </span>
-              <b className={style.barValue}>★{item.average.toFixed(1)}</b>
+              <b className={style.barValue}>{item.count}種</b>
             </li>
           ))}
         </ul>

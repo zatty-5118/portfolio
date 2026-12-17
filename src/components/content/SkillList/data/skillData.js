@@ -82,10 +82,12 @@ export const skillData = [
 // 絞り込みグループ（categories が null のものは全件表示）
 export const skillGroups = [
   { label: "すべて", categories: null },
-  { label: "フロントエンド", categories: ["フロントエンド"] },
-  { label: "ライブラリ・フレームワーク", categories: ["ライブラリ", "フレームワーク"] },
-  { label: "開発まわり", categories: ["バージョン管理", "開発環境", "パッケージ管理", "実行環境", "ホスティング", "バックエンド", "BaaS", "UIツール"] },
-  { label: "デザイン・CMS・AI", categories: ["デザインツール", "CMS", "AIツール"] },
+  { label: "フロントエンド", categories: ["フロントエンド", "ライブラリ", "フレームワーク", "UIツール"] },
+  { label: "デザイン", categories: ["デザインツール"] },
+  { label: "開発まわり", categories: ["バージョン管理", "開発環境", "パッケージ管理", "実行環境", "ホスティング", "BaaS"] },
+  { label: "バックエンド", categories: ["バックエンド"] },
+  { label: "CMS", categories: ["CMS"] },
+  { label: "AI", categories: ["AIツール"] },
   { label: "その他", categories: ["OS", "プロジェクト管理", "チャットツール"] },
 ];
 
