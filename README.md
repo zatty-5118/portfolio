@@ -1,7 +1,6 @@
-# Welcome to zatty's Portflio !!
-皆様、初めまして。フロントエンドエンジニアの「zatty」です。  
-このページを見ていただきありがとうございます。  
-エンジニア歴3年目の駆け出しエンジニアですが、この度自身の知識をアウトプットする機会を設けるためポートフォリオを作成致しました。  
+# Welcome to zatty's Portfolio !!
+皆様、初めまして。フロントエンドエンジニアの「zatty」です。
+このページを見ていただきありがとうございます。
 デザインや機能面で、今後も定期的にアップデートしていこうと思っていますので、温かい目で見ていただけると嬉しいです。
 
 ## URL
@@ -9,49 +8,47 @@
 
 ## 使用技術
 - Next.js
-- Sass(SCSS)
+- React
+- Sass(SCSS Modules)
 - Notion API
-- Swiper
-- react-scroll
-- scrollreveal
-  
+- GitHub Actions / GitHub Pages
 
-## 各セクションについて
+## 各ページについて
+画面下部のピル型ナビゲーションから、Works / Profile / Skills / Numbers / News の5ページを切り替えて閲覧できます。
+ページごとにテーマカラーが変わり、背景のグラデーションや輪郭文字も連動します。
+右上のトグルでライトモード / ダークモードの切り替えも可能です。
 
-### MainView
-![MainViewスクリーンショット(PCサイズ)](https://github.com/zatty-5118/portfolio/blob/main/public/images/readMe/mainView_pc.jpg?raw=true)
-ポートフォリオのトップ画面です。  
-Swiperを使い、計8枚の画像をスライドショー形式で表示させています。  
-画像は全て私が実際に撮影したものを使用してます。
-画面下部のプログレスバーで、画像が切り替わるまでの時間を表現しています。
+### Works
+![Worksスクリーンショット(PCサイズ)](public/images/readMe/works_hero_pc.jpg)
+ポートフォリオのトップ画面です。
+大きなタイトルと円形に切り抜いた写真を配置し、奥行きのあるレイアウトにしています。
+写真は全て私が実際に撮影したものを使用しています。
 
-### Work List
-![WorkListスクリーンショット(PCサイズ)](https://github.com/zatty-5118/portfolio/blob/main/public/images/readMe/workList_pc.jpg?raw=true)  
-WorkListにはこれまで自分が作成した制作物や現在製作中のものを掲載しています。   
-現在はAstro.jsを使ったブログページを制作中です。  
+![Worksスクリーンショット(PCサイズ/制作物一覧)](public/images/readMe/works_list_pc.jpg)
+スクロールすると、これまで自分が作成した制作物や現在製作中のものが、傾いたカード形式で表示されます。
 
-![WorkListスクリーンショット(PCサイズ/モダール表示)](https://github.com/zatty-5118/portfolio/blob/main/public/images/readMe/workList_pc_modal.jpg?raw=true)  
-クリックもしくはタップすると上記画像のようにモーダルが表示され、詳しい説明や使用した技術などについて記載をしています。
+![Worksスクリーンショット(PCサイズ/モーダル表示)](public/images/readMe/works_modal_pc.jpg)
+カードをクリックもしくはタップするとモーダルが表示され、制作過程や使用した技術、苦労した点などについて記載しています。
 
-### About Me
-![AboutMeスクリーンショット(PCサイズ)](https://github.com/zatty-5118/portfolio/blob/main/public/images/readMe/aboutMe_pc.jpg?raw=true)  
-私のプロフィールを記載しています。  
-生年月日や出身地、身につけたスキルや趣味など私のことが少しでも分かってもらえたら嬉しいです。
+### Profile
+![Profileスクリーンショット(PCサイズ)](public/images/readMe/profile_pc.jpg)
+私のプロフィールを記載しています。
+出身地や使用言語、趣味など、私のことが少しでも分かってもらえたら嬉しいです。
 
-### Skill List
-![SkillListスクリーンショット(PCサイズ)](https://github.com/zatty-5118/portfolio/blob/main/public/images/readMe/skillList_pc.jpg?raw=true)  
-私が身につけたスキルや現在学習中のスキルなどについて記載しています。  
-右側の星は習熟度の目安を表しています。  
-0個：今後学習予定又は学習を始めたばかり  
-1個：基本的な知識を備えていて、簡単なページ作成などが可能  
-2個：実務でも使用し、応用も可能  
-3個：実務でメインとして使っているため、幅広く対応することが可能
+### Skills
+![Skillsスクリーンショット(PCサイズ)](public/images/readMe/skills_pc.jpg)
+これまで身につけたスキルを、カテゴリーごとに絞り込んで確認できます。
+習熟度は星の数で表現しています。
 
-### News List
-![NewsListスクリーンショット(PCサイズ)](https://github.com/zatty-5118/portfolio/blob/main/public/images/readMe/newsList_pc.jpg?raw=true)  
-ページの更新履歴などのお知らせを記載しています。  
-Notion上でお知らせを記述し、build時にAPIを実行し表示される仕組みになっています。
+### Numbers
+![Numbersスクリーンショット(PCサイズ)](public/images/readMe/numbers_pc.jpg)
+制作物やスキルの数、更新履歴などを数字で紹介しています。
 
-## 最後に
-ここまでご覧いただきありがとうございます。  
-まだまだ改善点はたくさんあると思うので、今後も定期的に見ていただけると幸いです。
+### News
+![Newsスクリーンショット(PCサイズ)](public/images/readMe/news_pc.jpg)
+ポートフォリオの更新履歴を記載しています。
+Notion APIを使って表示させています。
+
+### ダークモード
+![Worksスクリーンショット(PCサイズ/ダークモード)](public/images/readMe/works_dark_pc.jpg)
+右上のトグルからダークモードに切り替えることができます。
