@@ -1,90 +1,217 @@
-import Link from 'next/link';
+"use client";
+import { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
 import style from './WorkList.module.scss';
-import ScrollReveal from '../../module/ScrollReveal/ScrollReveal.jsx';
-import Modal from '../../module/Modal/Modal.jsx';
-import portfolio from '/public/images/workList/thumbnail/portfolio.jpg';
-import blog from '/public/images/workList/thumbnail/blog.jpg';
-import gptdoc from '/public/images/workList/thumbnail/gptdoc.jpg';
-import storybook from '/public/images/workList/thumbnail/storybook.jpg';
-import sentchat from '/public/images/workList/thumbnail/sentchat.jpg';
+import appStyle from '../PortfolioApp/PortfolioApp.module.scss';
+import MainView from '../MainView/MainView.jsx';
+import PageHeading from '../../module/PageHeading/PageHeading.jsx';
+import DecorationPhoto from '../../module/Decoration/DecorationPhoto.jsx';
+import { workData, workRowOrbs } from './data/workData.js';
+import { EASE, isFinePointer, isReducedMotion } from '../../module/Reveal/animation.js';
 
-export default function WorkList() {
-    return (
-        <>
-            <section id="workList" className={style.workList}>
-                <div className="inner">
-                    <ScrollReveal move="bottom">
-                        <h2>Work List</h2>
-                    </ ScrollReveal>
-                    <div className={style.wrapper}>
-                        <ul>
-                            <li>
-                                <Modal 
-                                    buttonLabel="ポートフォリオ"
-                                    img={portfolio}
-                                    title="zatty's Portfolio"
-                                    description="ポートフォリオです。業務では使っていないNext.jsをアウトプットするために使用しました。シンプル且つ素早く目的の情報にたどり着けるよう作成しました。SSGでビルドしているため、next/imageの代わりにsquooshを使ってwebpに変換してます。「News List」はNotion APIを使い、表示させています。"
-                                    period="2024/4/3～2024/4/10"
-                                    stack="HTML、Sass(SCSS)、Next.js、Swiper、notion"
-                                    url="https://zatty-5118.github.io/portfolio/"
-                                    status="open"
-                                />
-                            </li>
-                            <li>
-                                <Modal 
-                                    buttonLabel="ブログ"
-                                    img={blog}
-                                    title="zatty's Blog"
-                                    description="日々の出来事を気ままに発信するブログです。ブログの記事はmicroCMSで書いています。フロントエンド周りはAstro.jsを使い、API経由でブログの記事を取得して表示させています。"
-                                    period="2024/4/5～2024/4/15"
-                                    stack="HTML、Sass(SCSS)、JavaScript、Astro.js、microCMS、notion"
-                                    url="https://zatty-5118.github.io/blog/"
-                                    status="open"
-                                />
-                            </li>
-                            <li>
-                                <Modal 
-                                    buttonLabel="GPT出力制御プロジェクト"
-                                    img={gptdoc}
-                                    title="GPT出力制御プロジェクト"
-                                    description="本ページは、ChatGPTを用いた創作出力の制御構造を設計・検証した記録をまとめたものです。出力内容の再現性を高めるため、独自のテンプレート制御・照合ルール・ループ構造を設計し、実際のプロンプト例や比較結果を通じて、構造設計の効果を可視化しています。"
-                                    period="2025/4/1～2025/4/20"
-                                    stack="HTML、CSS、Javascript"
-                                    url="https://zatty-5118.github.io/gpt-doc/"
-                                    status="open"
-                                />
-                            </li>
-                            <li>
-                                <Modal 
-                                    buttonLabel="Storybook"
-                                    img={storybook}
-                                    title="zatty's Storybook"
-                                    description="Vite×React×Storybookで作成したUIコンポーネントのカタログ集です。開発やデザインの効率化を目的として、ViteとReact、Storybookを活用して開発された再利用可能なUIコンポーネントを一覧で紹介しています。各コンポーネントは用途や動作が視覚的に確認できます。"
-                                    period="2025/7/11～2025/7/30"
-                                    stack="HTML Sass(SCSS)、JavaScript、React、Vite、Storybook"
-                                    url="https://zatty-5118.github.io/storybook/"
-                                    status="open"
-                                />
-                            </li>
-                            <li>
-                                <Modal 
-                                    buttonLabel="SentChat"
-                                    img={sentchat}
-                                    title="SentChat"
-                                    description="LINE風UIで選択式のやり取りができるチャットアプリです。Firebase認証（Google/GitHub対応）とFirestoreを活用し、Cloudflareでデプロイしています。マイページでは回答履歴をグラフ化し、自分の傾向を直感的に把握できます。"
-                                    period="2025/8/10～2025/9/12"
-                                    stack="HTML Sass(SCSS)、JavaScript、Next.js、Firebase、Firestore、Cloudflare"
-                                    url="https://sentchat-app.pages.dev/login"
-                                    status="open"
-                                />
-                            </li>
+// 制作物一覧。カードは傾いて置かれ、ホバーで3Dに傾きグレアが走る
+export default function WorkList({ isActive, onOpenWork, scrollHintRef }) {
+  const rowRefs = useRef([]);
+  const cardRefs = useRef([]);
+  const [dotsState, setDotsState] = useState({ isShown: false, bestIndex: 0 });
 
-                        </ul>
-                    </div>
-                </div>
-                <div className={style.wave}></div>
-            </section>
-        </>
+  // カードの出現（画面に入ったら奥から浮かび上がる）
+  useEffect(() => {
+    const reduced = isReducedMotion();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const element = entry.target;
+          observer.unobserve(element);
+          if (!reduced) {
+            const rotation = element.dataset.rot ? Number(element.dataset.rot) : 0;
+            element.animate(
+              [
+                {
+                  opacity: 0,
+                  transform: `perspective(1300px) translateZ(-420px) translateY(130px) rotateX(24deg) rotate(${rotation}deg)`,
+                  filter: 'blur(10px)',
+                },
+                {
+                  opacity: 1,
+                  transform: `perspective(1300px) translateZ(0) translateY(0) rotateX(0deg) rotate(${rotation}deg)`,
+                  filter: 'blur(0)',
+                },
+              ],
+              { duration: 1150, easing: EASE, fill: 'backwards' }
+            );
+          }
+        });
+      },
+      { threshold: 0.06, rootMargin: '0px 0px -10% 0px' }
     );
+    cardRefs.current.forEach((card) => {
+      if (card) observer.observe(card);
+    });
+    return () => observer.disconnect();
+  }, []);
+
+  // 右端のドットナビゲーション（Worksをスクロールしている間だけ表示）
+  useEffect(() => {
+    const updateDots = () => {
+      const isShown = isActive && window.scrollY > window.innerHeight * 0.55;
+      if (!isShown) {
+        setDotsState((previous) =>
+          previous.isShown ? { ...previous, isShown: false } : previous
+        );
+        return;
+      }
+      const viewportHeight = window.innerHeight;
+      let bestIndex = 0;
+      let bestDistance = Infinity;
+      rowRefs.current.forEach((row, index) => {
+        if (!row) return;
+        const rect = row.getBoundingClientRect();
+        const distance = Math.abs(rect.top + rect.height / 2 - viewportHeight / 2);
+        if (distance < bestDistance) {
+          bestDistance = distance;
+          bestIndex = index;
+        }
+      });
+      setDotsState((previous) =>
+        previous.isShown && previous.bestIndex === bestIndex
+          ? previous
+          : { isShown: true, bestIndex }
+      );
+    };
+    updateDots();
+    window.addEventListener('scroll', updateDots, { passive: true });
+    return () => window.removeEventListener('scroll', updateDots);
+  }, [isActive]);
+
+  const handleCardMouseMove = (event, rotation) => {
+    if (!isFinePointer() || isReducedMotion()) return;
+    const card = event.currentTarget;
+    const rect = card.getBoundingClientRect();
+    const positionX = (event.clientX - rect.left) / rect.width;
+    const positionY = (event.clientY - rect.top) / rect.height;
+    card.style.transition = 'transform .18s ease-out';
+    card.style.transform = `rotate(${rotation * 0.35}deg) rotateY(${(positionX - 0.5) * 15}deg) rotateX(${(0.5 - positionY) * 13}deg) translateZ(26px) scale(1.02)`;
+    card.style.setProperty('--gx', `${positionX * 100}%`);
+    card.style.setProperty('--gy', `${positionY * 100}%`);
+    const arrow = card.querySelector('[data-arrow]');
+    if (arrow) arrow.style.translate = `${(positionX - 0.5) * 26}px ${(positionY - 0.5) * 22}px`;
+  };
+
+  const handleCardMouseLeave = (event, rotation) => {
+    if (!isFinePointer() || isReducedMotion()) return;
+    const card = event.currentTarget;
+    card.style.transition = `transform .8s ${EASE}`;
+    card.style.transform = `rotate(${rotation}deg)`;
+    const arrow = card.querySelector('[data-arrow]');
+    if (arrow) arrow.style.translate = '';
+  };
+
+  const handleDotClick = (index) => {
+    const row = rowRefs.current[index];
+    if (row) {
+      row.scrollIntoView({
+        behavior: isReducedMotion() ? 'auto' : 'smooth',
+        block: 'center',
+      });
+    }
+  };
+
+  return (
+    <>
+      <MainView scrollHintRef={scrollHintRef} />
+      <div className={`${appStyle.wrap} ${style.worksWrap}`}>
+        <PageHeading
+          numberLabel="01 — WORKS"
+          title="Works"
+          description="制作物・全5件（タップで詳細）"
+        />
+        <div>
+          {workData.map((work, index) => {
+            const number = `0${index + 1}`.slice(-2);
+            const rotation = index % 2 ? 4.5 : -4.5;
+            return (
+              <div
+                key={work.name}
+                className={style.workRow}
+                data-work-row
+                ref={(element) => {
+                  rowRefs.current[index] = element;
+                }}
+              >
+                {workRowOrbs[index].map((orb) => (
+                  <DecorationPhoto
+                    key={orb.src + orb.alt}
+                    className={style.rowOrb}
+                    src={orb.src}
+                    alt={orb.alt}
+                    depth={0.1 + orb.floatPhase * 0.05}
+                    floatPhase={orb.floatPhase}
+                    loading="lazy"
+                    style={{ ...orb.style, width: `${orb.size}px`, height: `${orb.size}px` }}
+                  />
+                ))}
+                <button
+                  type="button"
+                  className={style.work}
+                  data-anim
+                  data-work-card-anim
+                  data-rot={rotation}
+                  aria-label={`${work.name} の詳細`}
+                  style={{ transform: `rotate(${rotation}deg)` }}
+                  ref={(element) => {
+                    cardRefs.current[index] = element;
+                  }}
+                  onMouseMove={(event) => handleCardMouseMove(event, rotation)}
+                  onMouseLeave={(event) => handleCardMouseLeave(event, rotation)}
+                  onClick={(event) =>
+                    onOpenWork(work, index, event.currentTarget.querySelector('[data-work-image]'))
+                  }
+                >
+                  <span className={style.wlabel}>
+                    <b>W.{number}</b>
+                    <span className={style.wcat}>{work.categoryLabel}</span>
+                  </span>
+                  <span className={style.card} data-work-card>
+                    <Image
+                      loader={({ src }) => src}
+                      src={work.image}
+                      alt={work.name}
+                      data-work-image
+                    />
+                    <span className={style.glare}></span>
+                  </span>
+                  <span className={style.meta} style={{ '--wc': work.color }}>
+                    <span className={style.mDot} aria-hidden="true"></span>
+                    <h3>{work.name}</h3>
+                    <span className={style.mLine} aria-hidden="true"></span>
+                  </span>
+                  <span className={style.arrow} data-arrow style={{ background: work.color }}>
+                    →
+                  </span>
+                </button>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+      <div
+        className={`${style.workDots} ${dotsState.isShown ? style.isShown : ''}`}
+        aria-label="制作物ナビゲーション"
+      >
+        {workData.map((work, index) => (
+          <button
+            key={work.name}
+            type="button"
+            className={dotsState.bestIndex === index ? style.isOn : ''}
+            aria-label={`${work.name} へ`}
+            onClick={() => handleDotClick(index)}
+          >
+            <i></i>
+          </button>
+        ))}
+      </div>
+    </>
+  );
 }
-  

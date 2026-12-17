@@ -1,92 +1,11 @@
-@import '../../../styles/mixin/mixin';
-
-.newsList{
-    background: url(https://raw.githubusercontent.com/zatty-5118/portfolio/f3161b05abdb8b5819f3501b7c9c263a2cfeaa81/public/images/newsList/bg-news.webp) no-repeat center center / cover;
-    padding: 8rem 0;
-    position: relative;
-    @include md {
-        padding: 10rem 0;
-    }
-    @include lg {
-        padding: 12rem 0;
-    }
-
-    &::before {
-        content: "";
-        display: inline-block;
-        width: 100%;
-        height: 100%;
-        position: absolute;
-        top: 0;
-        left: 0;
-        background-color: cl(cl-base);
-        opacity: 0.25;
-    }
-
-    .wrapper{
-        background-color: cl(cl-base);
-        border-radius: 5px;
-        padding: 1rem;
-        max-height: 250px;
-        overflow-y: auto;
-
-        @include md{
-            max-height: 340px;
-        }
-
-        ul{
-            display: grid;
-            grid-template-columns: repeat(1,1fr);
-            gap: 0.5rem;
-
-            li{
-                display: flex;
-                flex-direction: column;
-                border-bottom: 1px solid cl(cl-base-border);
-                padding-bottom: 0.5rem;
-
-                p{
-                    font-size: 14px;
-                }
-
-                .head{
-                    display: flex;
-                    justify-content: space-between;
-                    align-items: center;
-                    margin-bottom: 0.5rem;
-
-                    .date{
-                        time{
-                            color: cl(cl-gray-text);
-                        }
-                    }
-
-                    .category{
-                        width: 60px;
-                        p{
-                            color: cl(cl-base);
-                            border-radius: 5px;
-                            font-size: 12px;
-                            text-align: center;
-                        }
-
-                        .portfolio{
-                            background-color: cl(cl-primary-dark);
-                        }
-
-                        .blog{
-                            background-color: cl(cl-brand-blog);
-                        }
-
-                        .storybook{
-                            background-color: cl(cl-brand-sb);
-                        }
-
-                    }
-    
-                }
-
-            }
-        }
-    }
+.newsList{border-top:2px solid var(--ink)}
+.news{display:grid;grid-template-columns:140px 130px 1fr;gap:22px;align-items:center;padding:22px 8px;border-bottom:1px solid var(--line);font-size:15.5px}
+.news.isHidden{display:none}
+.news time{font-family:Archivo,sans-serif;font-weight:800;color:var(--sub)}
+.news .tag{justify-self:start;padding:6px 14px;border-radius:999px;color:#fff;font-weight:900;font-size:12px;letter-spacing:.06em}
+.news p{font-weight:500;line-height:1.7}
+.moreBtn{display:block;margin:44px auto 0;padding:16px 44px;min-height:52px;border-radius:999px;background:var(--pill-bg);color:var(--pill-ink);font-weight:900;font-size:15px;box-shadow:0 20px 38px rgba(20,28,60,.26);transition:transform .35s var(--ease)}
+.moreBtn:hover{transform:translateY(-3px) scale(1.03)}
+@media (max-width:860px){
+  .news{grid-template-columns:1fr;gap:8px;padding:20px 4px}
 }
