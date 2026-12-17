@@ -23,10 +23,22 @@ export default function Reveal({ children, className = '', delay = 0 }) {
           }
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0, rootMargin: '0px 0px 12% 0px' }
     );
     observer.observe(element);
-    return () => observer.disconnect();
+    const checkPosition = () => {
+      if (element.getBoundingClientRect().top < window.innerHeight * 1.15) {
+        setIsVisible(true);
+      }
+    };
+    checkPosition();
+    window.addEventListener('scroll', checkPosition, { passive: true });
+    const safetyTimer = window.setTimeout(() => setIsVisible(true), 2500);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', checkPosition);
+      window.clearTimeout(safetyTimer);
+    };
   }, []);
 
   return (

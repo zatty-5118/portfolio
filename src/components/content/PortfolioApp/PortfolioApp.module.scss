@@ -8,6 +8,8 @@
   --theme-soft-bg: rgba(74, 125, 214, 0.1);
   --background-top: #fdfcff;
   --background-bottom: #eef3ff;
+  --logo-filter: brightness(0) saturate(100%) invert(45%) sepia(60%) saturate(1200%) hue-rotate(195deg) brightness(95%) contrast(90%);
+  background: linear-gradient(165deg, var(--background-top) 0%, var(--background-bottom) 100%);
   position: relative;
   min-height: 100vh;
   color: var(--text-color);
@@ -22,6 +24,7 @@
   --theme-soft-bg: rgba(255, 255, 255, 0.08);
   --background-top: #0d1322;
   --background-bottom: #182238;
+  --logo-filter: none;
 }
 
 // ページごとに色が移るグラデーション。スクロールするほど濃くなる
