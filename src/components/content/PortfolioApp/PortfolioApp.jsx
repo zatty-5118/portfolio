@@ -9,25 +9,61 @@ import SkillList from '../SkillList/SkillList.jsx';
 import Numbers from '../Numbers/Numbers.jsx';
 import NewsList from '../NewsList/NewsList.jsx';
 
+// ページごとのテーマ色。ライト／ダークでアクセントが切り替わる
 const pageList = [
-  { id: 'works', label: 'Works', outlineWord: 'WORKS', themeColor: '#4a7dd6', subColor: '#ef8fb5' },
-  { id: 'profile', label: 'Profile', outlineWord: 'PROFILE', themeColor: '#3f9e7a', subColor: '#5b8def' },
-  { id: 'skills', label: 'Skills', outlineWord: 'SKILLS', themeColor: '#8a63d2', subColor: '#5b8def' },
-  { id: 'numbers', label: 'Numbers', outlineWord: 'NUMBERS', themeColor: '#e08a3c', subColor: '#d65f8e' },
-  { id: 'news', label: 'News', outlineWord: 'NEWS', themeColor: '#d65f8e', subColor: '#e08a3c' },
+  {
+    id: 'works',
+    label: 'Works',
+    outlineWord: 'WORKS',
+    light: { accent: '#1d9bf0', accent2: '#ff4785', tint: '#e8f4fe', tint2: '#ffeef5' },
+    dark: { accent: '#38b6ff', accent2: '#ff6fa5', tint: '#12283d', tint2: '#33182a' },
+  },
+  {
+    id: 'profile',
+    label: 'Profile',
+    outlineWord: 'PROFILE',
+    light: { accent: '#10a070', accent2: '#1d9bf0', tint: '#e6f7ef', tint2: '#eef6ff' },
+    dark: { accent: '#2fd598', accent2: '#38b6ff', tint: '#0f2b22', tint2: '#12283d' },
+  },
+  {
+    id: 'skills',
+    label: 'Skills',
+    outlineWord: 'SKILLS',
+    light: { accent: '#7050f0', accent2: '#1d9bf0', tint: '#efeaff', tint2: '#e8f4fe' },
+    dark: { accent: '#9a7bff', accent2: '#38b6ff', tint: '#211a3d', tint2: '#12283d' },
+  },
+  {
+    id: 'numbers',
+    label: 'Numbers',
+    outlineWord: 'NUMBERS',
+    light: { accent: '#f08a1d', accent2: '#7050f0', tint: '#fff3e2', tint2: '#efeaff' },
+    dark: { accent: '#ffb04d', accent2: '#9a7bff', tint: '#33220f', tint2: '#211a3d' },
+  },
+  {
+    id: 'news',
+    label: 'News',
+    outlineWord: 'NEWS',
+    light: { accent: '#ff4785', accent2: '#f5a623', tint: '#ffeef5', tint2: '#fff6e0' },
+    dark: { accent: '#ff6fa5', accent2: '#ffc04d', tint: '#33182a', tint2: '#33270f' },
+  },
 ];
 
 // ページ切り替え・背景・テーマをまとめて管理する
 export default function PortfolioApp({ newsList = [] }) {
   const [currentPage, setCurrentPage] = useState('works');
   const [transitionPhase, setTransitionPhase] = useState('idle');
+  // 初期表示はシステム設定によらずライト固定
   const [mode, setMode] = useState('light');
   const [scrollDepth, setScrollDepth] = useState(0);
   const [outlineFontSize, setOutlineFontSize] = useState(120);
+  const [isLoaderLeaving, setIsLoaderLeaving] = useState(false);
+  const [isLoaderGone, setIsLoaderGone] = useState(false);
   const outlineWordRef = useRef(null);
   const transitionTimerRef = useRef(null);
+  const scrollDepthRef = useRef(0);
 
   const activePage = pageList.find((page) => page.id === currentPage) || pageList[0];
+  const theme = mode === 'dark' ? activePage.dark : activePage.light;
 
   const handleSelectPage = useCallback(
     (nextPage) => {
@@ -53,33 +89,35 @@ export default function PortfolioApp({ newsList = [] }) {
     [currentPage]
   );
 
-  // スクロール量で背景の濃さとスクロールバーの色を変える
+  // オープニングのローダー。少し見せてから上へ抜ける
   useEffect(() => {
-    let ticking = false;
+    const leaveTimer = window.setTimeout(() => setIsLoaderLeaving(true), 520);
+    const goneTimer = window.setTimeout(() => setIsLoaderGone(true), 520 + 760);
+    return () => {
+      window.clearTimeout(leaveTimer);
+      window.clearTimeout(goneTimer);
+    };
+  }, []);
+
+  // スクロール量で背景の濃さを変える。値はなめらかに追従させる
+  useEffect(() => {
+    let animationFrameId;
     const updateScrollDepth = () => {
       const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const depth = scrollableHeight > 0 ? Math.min(window.scrollY / scrollableHeight, 1) : 0;
-      setScrollDepth(depth);
-      ticking = false;
+      const targetDepth = scrollableHeight > 0 ? Math.min(window.scrollY / scrollableHeight, 1) : 0;
+      const currentDepth = scrollDepthRef.current;
+      const nextDepth = currentDepth + (targetDepth - currentDepth) * 0.12;
+      scrollDepthRef.current = Math.abs(targetDepth - nextDepth) < 0.001 ? targetDepth : nextDepth;
+      setScrollDepth(scrollDepthRef.current);
+      animationFrameId = requestAnimationFrame(updateScrollDepth);
     };
-    const handleScroll = () => {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(updateScrollDepth);
-      }
-    };
-    updateScrollDepth();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('resize', handleScroll);
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('resize', handleScroll);
-    };
+    animationFrameId = requestAnimationFrame(updateScrollDepth);
+    return () => cancelAnimationFrame(animationFrameId);
   }, [currentPage]);
 
   useEffect(() => {
-    document.documentElement.style.setProperty('--scrollbar-color', activePage.themeColor);
-  }, [activePage.themeColor, scrollDepth]);
+    document.documentElement.style.setProperty('--scrollbar-color', theme.accent);
+  }, [theme.accent]);
 
   // 背景の線文字を画面幅から左右8pxずつ空けた幅いっぱいに合わせる
   useEffect(() => {
@@ -120,17 +158,27 @@ export default function PortfolioApp({ newsList = [] }) {
       className={`${style.portfolioApp} ${mode === 'dark' ? style.dark : ''}`}
       data-mode={mode}
       style={{
-        '--theme-color': activePage.themeColor,
-        '--theme-sub-color': activePage.subColor,
+        '--accent': theme.accent,
+        '--accent2': theme.accent2,
+        '--tint': theme.tint,
+        '--tint2': theme.tint2,
         '--scroll-depth': scrollDepth,
       }}
     >
+      {!isLoaderGone && (
+        <div className={`${style.loader} ${isLoaderLeaving ? style.loaderLeaving : ''}`} aria-hidden="true">
+          <p className={style.loaderName}>
+            {'zatty'.split('').map((letter, index) => (
+              <span key={index} style={{ animationDelay: `${index * 60}ms` }}>{letter}</span>
+            ))}
+          </p>
+        </div>
+      )}
+
       <div className={style.background} aria-hidden="true">
-        <span className={`${style.colorBleed} ${style.bleedTop}`} />
-        <span className={`${style.colorBleed} ${style.bleedBottom}`} />
-        <span className={style.dotPattern} />
-        <span className={`${style.ring} ${style.ringLarge}`} />
-        <span className={`${style.ring} ${style.ringSmall}`} />
+        <span className={`${style.blob} ${style.blobTop}`} />
+        <span className={`${style.blob} ${style.blobBottom}`} />
+        <span className={style.dotGrid} />
         <span className={style.verticalRules} />
         <span
           ref={outlineWordRef}

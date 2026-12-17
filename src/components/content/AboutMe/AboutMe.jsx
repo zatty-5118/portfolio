@@ -1,5 +1,4 @@
 "use client";
-import Link from 'next/link';
 import Image from 'next/image';
 import style from './AboutMe.module.scss';
 import PageHeading from '../../module/PageHeading/PageHeading.jsx';
@@ -92,21 +91,24 @@ function HobbyIcon({ iconName }) {
 export default function AboutMe() {
   return (
     <section className={style.aboutMe}>
-      <div className="inner">
+      <div className="wrap">
         <Reveal>
-          <PageHeading numberLabel="02 — PROFILE" title="Profile" description="プロフィール・趣味" />
+          <PageHeading numberLabel="02 — PROFILE" title="Profile" description="自己紹介" />
         </Reveal>
 
         <div className={style.profileTop}>
           <Reveal className={style.photoReveal}>
             <div className={style.profilePhoto}>
-              <Image loader={({ src }) => src} src={profile_icon} alt="プロフィール画像" fill sizes="360px" />
-              <DecorationPhoto photoIndex={6} className={style.smallOrb} />
+              <span className={style.ringOuter} aria-hidden="true" />
+              <span className={style.ringInner} aria-hidden="true" />
+              <span className={style.portrait}>
+                <Image loader={({ src }) => src} src={profile_icon} alt="プロフィール画像" fill sizes="400px" />
+              </span>
+              <DecorationPhoto photoIndex={8} className={style.smallOrb} />
             </div>
           </Reveal>
           <Reveal delay={120}>
-            <div className={style.summaryCard}>
-              <p className={style.summaryLabel}>ABOUT</p>
+            <div className={style.summaryBlock}>
               <p className={style.summary}>{profileSummary}</p>
             </div>
           </Reveal>
@@ -116,7 +118,7 @@ export default function AboutMe() {
           {profileCardList.map((card, index) => (
             <li key={card.number}>
               <Reveal delay={(index % 3) * 90}>
-                <article className={style.profileCard} style={{ '--card-color': card.color }}>
+                <article className={style.profileCard} style={{ '--card-color': card.color, '--card-sub-color': card.subColor }}>
                   <div className={style.cardHead}>
                     <span className={style.numberChip}>{card.number}</span>
                     <span className={style.cardLabel}>{card.label}</span>
@@ -125,15 +127,6 @@ export default function AboutMe() {
                   {card.lines.map((line) => (
                     <p key={line} className={style.cardText}>{line}</p>
                   ))}
-                  {card.linkList && (
-                    <ul className={style.linkList}>
-                      {card.linkList.map((link) => (
-                        <li key={link.label}>
-                          <Link href={link.url} target="_blank">{link.label} ↗</Link>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
                 </article>
               </Reveal>
             </li>
@@ -144,29 +137,40 @@ export default function AboutMe() {
           <h3 className={style.hobbyHeading}>趣味</h3>
         </Reveal>
         <ul className={style.hobbyList}>
-          {hobbyList.map((hobby, index) => (
-            <li key={hobby.number} className={index % 2 === 1 ? style.hobbyOffset : ''}>
-              <Reveal delay={(index % 3) * 90}>
-                <article className={style.hobbyCard} style={{ '--card-color': hobby.color }}>
-                  <span className={style.hobbyEnglish} aria-hidden="true">{hobby.english}</span>
-                  <div className={style.hobbyMain}>
-                    <span className={style.hobbyIcon}>
+          {hobbyList.map((hobby, index) => {
+            const descriptionParts = hobby.description.split(hobby.keyword);
+            return (
+              <li key={hobby.number} className={style[`hobbyItem${index + 1}`]}>
+                <Reveal delay={(index % 3) * 90}>
+                  <article
+                    className={style.hobbyCard}
+                    style={{
+                      '--card-color': hobby.color,
+                      '--card-sub-color': hobby.subColor,
+                      '--card-rotation': `${hobby.rotation}deg`,
+                    }}
+                  >
+                    <span className={style.hobbyMotif} aria-hidden="true">
                       <HobbyIcon iconName={hobby.iconName} />
                     </span>
-                    <div>
+                    <div className={style.hobbyBody}>
                       <span className={style.numberChip}>{hobby.number}</span>
-                      <h4>{hobby.title}</h4>
-                      <p>{hobby.description}</p>
+                      <p className={style.hobbyEnglish}>{hobby.english}</p>
+                      <p className={style.hobbyText}>
+                        {descriptionParts[0]}
+                        <strong className={style.hobbyKeyword}>{hobby.keyword}</strong>
+                        {descriptionParts.slice(1).join(hobby.keyword)}
+                      </p>
                     </div>
-                  </div>
-                  <div className={style.hobbyStub} aria-hidden="true">
-                    <span className={style.stubTitle}>{hobby.title}</span>
-                    <span className={style.barcode} />
-                  </div>
-                </article>
-              </Reveal>
-            </li>
-          ))}
+                    <div className={style.hobbyStub} aria-hidden="true">
+                      <span className={style.stubTitle}>{hobby.title}</span>
+                      <span className={style.barcode} />
+                    </div>
+                  </article>
+                </Reveal>
+              </li>
+            );
+          })}
         </ul>
       </div>
     </section>

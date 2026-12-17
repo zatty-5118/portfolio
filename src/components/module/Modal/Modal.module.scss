@@ -3,23 +3,31 @@
 .modal {
   position: fixed;
   inset: 0;
-  z-index: 100;
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  padding: 8px;
+  z-index: 120;
   overflow-y: auto;
   overflow-x: hidden;
-  overscroll-behavior: contain;
-  touch-action: pan-y;
 }
 
 .overlay {
   position: fixed;
   inset: 0;
-  background: rgba(16, 22, 35, 0.45);
-  backdrop-filter: blur(4px);
-  animation: overlayFadeIn 0.4s ease both;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(10px);
+  animation: overlayIn 0.4s ease both;
+}
+
+.closing .overlay {
+  animation: overlayOut 0.38s ease both;
+}
+
+@keyframes overlayIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes overlayOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
 }
 
 // 開く時に中心から広がる同心円リング
@@ -32,362 +40,396 @@
 
   span {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 120px;
-    height: 120px;
-    margin: -60px 0 0 -60px;
+    top: 50%;
+    left: 50%;
     border-radius: 50%;
-    border: 2px solid var(--work-color);
+    border: 2px solid var(--work-sub-color);
+    transform: translate(-50%, -50%) scale(0.1);
     opacity: 0;
-    animation: ringRipple 0.9s ease-out both;
+    animation: ringRipple 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
 
-    &:nth-child(2) {
-      animation-delay: 0.12s;
-      border-color: var(--work-sub-color);
-    }
+  span:nth-child(1) {
+    width: 320px;
+    height: 320px;
+  }
 
-    &:nth-child(3) {
-      animation-delay: 0.24s;
-    }
+  span:nth-child(2) {
+    width: 560px;
+    height: 560px;
+    animation-delay: 0.1s;
+  }
+
+  span:nth-child(3) {
+    width: 820px;
+    height: 820px;
+    animation-delay: 0.2s;
+  }
+}
+
+.closing .rings span {
+  animation: ringConverge 0.38s ease-in both;
+}
+
+@keyframes ringRipple {
+  0% {
+    transform: translate(-50%, -50%) scale(0.1);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.6);
+    opacity: 0;
+  }
+}
+
+@keyframes ringConverge {
+  from {
+    transform: translate(-50%, -50%) scale(1.2);
+    opacity: 0;
+  }
+  40% {
+    opacity: 0.7;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(0.1);
+    opacity: 0;
   }
 }
 
 .sheet {
   position: relative;
   z-index: 2;
-  width: 100%;
+  width: calc(100% - 16px);
   max-width: 900px;
-  margin: auto 0;
-  animation: sheetRise 0.55s cubic-bezier(0.22, 1.2, 0.36, 1) both;
+  margin: 8px auto;
+  border-radius: 30px;
+  animation: sheetIn 0.65s cubic-bezier(0.22, 1.2, 0.36, 1) both;
 }
 
-.closing {
-  .overlay {
-    animation: overlayFadeOut 0.38s ease both;
-  }
+.closing .sheet {
+  animation: sheetOut 0.38s ease-in both;
+}
 
-  .sheet {
-    animation: sheetSink 0.38s ease both;
+@keyframes sheetIn {
+  from {
+    opacity: 0;
+    transform: translateY(70px) scale(0.96);
   }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
 
-  .rings span {
-    animation: ringConverge 0.38s ease-in both;
+@keyframes sheetOut {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(50px) scale(0.97);
   }
 }
 
 .closeButton {
   position: absolute;
-  top: 14px;
-  right: 14px;
+  top: 20px;
+  right: 20px;
   z-index: 5;
-  width: 44px;
-  height: 44px;
+  width: 54px;
+  height: 54px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.92);
-  color: #333333;
-  font-size: 24px;
+  background: rgba(20, 20, 20, 0.72);
+  color: #fff;
+  font-size: 26px;
   line-height: 1;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.45s cubic-bezier(0.22, 1.2, 0.36, 1), background 0.3s;
 
   @include hover {
     transform: rotate(90deg);
+    background: var(--work-color);
   }
 }
 
-// 大きな角丸ヒーロー画像。少し傾けて白いカードへ重ねる
+// 傾いたヒーロー画像が白い本文カードへ重なる
 .hero {
   position: relative;
   z-index: 3;
-  width: calc(100% - 24px);
-  margin: 10px auto -64px;
+  width: calc(100% - 32px);
   aspect-ratio: 16 / 9;
-  border-radius: 28px;
+  max-height: 52vh;
+  margin: clamp(16px, 3vw, 28px) auto -64px;
+  border-radius: 30px;
   overflow: hidden;
   transform: rotate(-1.4deg);
-  // 画像のシャドウは薄い黒で固定
-  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.16);
-  animation: heroArcIn 0.7s cubic-bezier(0.22, 1.2, 0.36, 1) both;
-
-  @include md {
-    margin-bottom: -88px;
-  }
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.22);
+  animation: heroArcIn 0.8s cubic-bezier(0.22, 1.2, 0.36, 1) both;
 
   img {
     object-fit: cover;
   }
 }
 
-.card {
-  position: relative;
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  border-radius: 32px;
-  padding: 96px 22px 36px;
-  box-shadow: 0 30px 70px rgba(30, 40, 80, 0.18);
-  overflow: hidden;
+.closing .hero {
+  animation: heroArcOut 0.38s ease-in both;
+}
 
-  @include md {
-    padding: 128px 52px 48px;
+@keyframes heroArcIn {
+  from {
+    opacity: 0;
+    transform: translateY(90px) rotate(2.5deg) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(-1.4deg) scale(1);
   }
 }
 
-// 輪郭数字は画像と重ならない位置に置く
+@keyframes heroArcOut {
+  from {
+    opacity: 1;
+    transform: translateY(0) rotate(-1.4deg) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(70px) rotate(2deg) scale(0.94);
+  }
+}
+
+.card {
+  position: relative;
+  border-radius: 30px;
+  padding: 104px clamp(26px, 5vw, 64px) 52px;
+  background: var(--surface);
+  color: var(--ink);
+  overflow: hidden;
+}
+
 .outlineNumber {
   position: absolute;
-  top: 84px;
-  right: 18px;
-  font-size: 72px;
+  top: 80px;
+  right: 28px;
+  font-family: var(--font-archivo);
+  font-size: clamp(72px, 12vw, 112px);
   font-weight: 900;
   line-height: 1;
   color: transparent;
-  -webkit-text-stroke: 1.5px var(--work-color);
-  opacity: 0.35;
+  -webkit-text-stroke: 2px var(--line);
+  user-select: none;
   pointer-events: none;
-
-  @include md {
-    top: 108px;
-    font-size: 104px;
-  }
 }
 
 .head {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 16px;
   flex-wrap: wrap;
-  margin-bottom: 16px;
 }
 
 .numberChip {
   padding: 6px 14px;
   border-radius: 999px;
   background: linear-gradient(120deg, var(--work-color), var(--work-sub-color));
-  color: #ffffff;
-  font-weight: 800;
+  color: #fff;
+  font-family: var(--font-archivo);
+  font-size: 12.5px;
+  font-weight: 900;
   letter-spacing: 0.08em;
-  font-size: 13px;
 }
 
 .category {
+  font-family: var(--font-archivo);
   font-size: 12px;
   font-weight: 800;
-  letter-spacing: 0.3em;
-  color: var(--work-color);
+  letter-spacing: 0.24em;
+  color: var(--sub);
 }
 
 .title {
-  font-size: 34px;
+  position: relative;
+  margin-top: 22px;
+  font-size: clamp(28px, 5vw, 42px);
   font-weight: 900;
   line-height: 1.25;
-  color: var(--text-color);
-  margin-bottom: 18px;
-
-  @include md {
-    font-size: 46px;
-  }
+  color: var(--ink);
 }
 
 .lead {
-  line-height: 2;
-  color: var(--muted-text);
-  margin-bottom: 40px;
+  position: relative;
+  margin-top: 20px;
+  font-size: 15px;
+  line-height: 1.95;
+  color: var(--body-text);
 }
 
 .sectionTitle {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  font-size: 15px;
-  font-weight: 800;
-  letter-spacing: 0.18em;
-  color: var(--work-color);
-  margin: 36px 0 22px;
+  margin-top: 44px;
+  margin-bottom: 22px;
+  font-size: 17px;
+  font-weight: 900;
+  color: var(--ink);
 
-  &::after {
+  &::before {
     content: '';
-    flex: 1;
-    height: 1px;
-    background: linear-gradient(to right, var(--work-color), transparent);
+    display: inline-block;
+    width: 22px;
+    height: 3px;
+    border-radius: 999px;
+    background: linear-gradient(to right, var(--work-color), var(--work-sub-color));
+    vertical-align: middle;
+    margin-right: 12px;
   }
 }
 
 .stepList {
-  position: relative;
-  padding-left: 26px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  list-style: none;
 
-  &::before {
-    content: '';
-    position: absolute;
-    left: 6px;
-    top: 8px;
-    bottom: 8px;
-    width: 2px;
-    background: linear-gradient(to bottom, var(--work-color), transparent);
+  @media (max-width: 860px) {
+    grid-template-columns: 1fr;
   }
 }
 
 .step {
   position: relative;
-  padding-bottom: 30px;
+  padding-top: 22px;
 
-  &:last-child {
-    padding-bottom: 4px;
+  &::before {
+    content: '';
+    position: absolute;
+    top: 6px;
+    left: 14px;
+    right: -22px;
+    height: 2px;
+    background: var(--line);
+  }
+
+  &:last-child::before {
+    display: none;
   }
 }
 
 .stepDot {
   position: absolute;
-  left: -26px;
-  top: 4px;
+  top: 0;
+  left: 0;
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  border: 3px solid var(--work-color);
-  background: var(--card-bg);
+  background: linear-gradient(135deg, var(--work-color), var(--work-sub-color));
 }
 
 .stepNumber {
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.28em;
-  color: var(--work-color);
-  margin-bottom: 6px;
+  font-family: var(--font-archivo);
+  font-size: 11.5px;
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  color: var(--work-sub-color);
 }
 
 .stepTitle {
-  font-size: 19px;
-  font-weight: 800;
-  color: var(--text-color);
-  margin-bottom: 8px;
+  margin-top: 8px;
+  font-size: 15.5px;
+  font-weight: 900;
+  color: var(--ink);
 }
 
 .stepText {
-  line-height: 1.9;
-  color: var(--muted-text);
+  margin-top: 8px;
+  font-size: 13.5px;
+  line-height: 1.85;
+  color: var(--body-text);
 }
 
 .stackList {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 9px;
+  list-style: none;
 
   li {
-    padding: 7px 16px;
+    padding: 8px 16px;
     border-radius: 999px;
-    border: 1px solid var(--work-color);
-    color: var(--work-color);
+    border: 1.5px solid var(--chip-border);
+    background: var(--chip-bg);
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 800;
+    color: var(--ink);
   }
 }
 
 .period {
-  margin-top: 16px;
-  font-size: 13px;
-  color: var(--muted-text);
+  margin-top: 18px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--sub);
 }
 
 .challenge {
-  padding: 22px;
   border-radius: 20px;
-  background: linear-gradient(135deg, var(--theme-soft-bg), transparent);
-  border: 1px solid var(--card-border);
-  line-height: 1.95;
-  color: var(--muted-text);
-}
+  padding: 24px 26px;
+  background: var(--surface-soft);
 
-.siteLink,
-.siteLinkDisabled {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 36px;
-  padding: 14px 30px;
-  border-radius: 999px;
-  background: linear-gradient(120deg, var(--work-color), var(--work-sub-color));
-  color: #ffffff;
-  font-weight: 800;
-  text-decoration: none;
+  p {
+    font-size: 14px;
+    line-height: 1.9;
+    color: var(--body-text);
+  }
 }
 
 .siteLink {
+  display: inline-block;
+  margin-top: 40px;
+  padding: 15px 34px;
+  border-radius: 999px;
+  background: linear-gradient(120deg, var(--work-color), var(--work-sub-color));
+  color: #fff;
+  font-size: 15px;
+  font-weight: 900;
+  text-decoration: none;
+
   @include hover {
-    transform: translateY(-3px);
-    box-shadow: 0 16px 32px rgba(30, 40, 80, 0.25);
+    transform: translateY(-2px);
+    box-shadow: 0 16px 34px rgba(20, 20, 20, 0.22);
   }
 }
 
 .siteLinkDisabled {
-  opacity: 0.5;
+  display: inline-block;
+  margin-top: 40px;
+  padding: 15px 34px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  color: var(--sub);
+  font-size: 15px;
+  font-weight: 900;
 }
 
-@keyframes overlayFadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
+@media (max-width: 860px) {
+  .hero {
+    margin-bottom: -48px;
+  }
 
-@keyframes overlayFadeOut {
-  from { opacity: 1; }
-  to { opacity: 0; }
-}
+  .card {
+    padding-top: 84px;
+  }
 
-@keyframes ringRipple {
-  0% {
-    transform: scale(0.4);
-    opacity: 0.75;
+  .outlineNumber {
+    top: 64px;
+    right: 18px;
   }
-  100% {
-    transform: scale(7);
-    opacity: 0;
-  }
-}
 
-@keyframes ringConverge {
-  0% {
-    transform: scale(5);
-    opacity: 0.5;
-  }
-  100% {
-    transform: scale(0.4);
-    opacity: 0;
-  }
-}
-
-@keyframes sheetRise {
-  from {
-    opacity: 0;
-    transform: translateY(56px) scale(0.97);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes sheetSink {
-  from {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-  to {
-    opacity: 0;
-    transform: translateY(40px) scale(0.97);
-  }
-}
-
-// 画像が弧を描いてヒーローへ滑り込む
-@keyframes heroArcIn {
-  0% {
-    opacity: 0;
-    transform: translate(-70px, 90px) rotate(-7deg) scale(0.82);
-  }
-  60% {
-    opacity: 1;
-    transform: translate(14px, -16px) rotate(0.5deg) scale(1.015);
-  }
-  100% {
-    opacity: 1;
-    transform: translate(0, 0) rotate(-1.4deg) scale(1);
+  .closeButton {
+    width: 46px;
+    height: 46px;
+    top: 14px;
+    right: 14px;
   }
 }

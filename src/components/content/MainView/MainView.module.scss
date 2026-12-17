@@ -2,11 +2,11 @@
 
 .mainView {
   position: relative;
-  min-height: 82vh;
+  min-height: 100svh;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 120px 16px 90px;
+  padding: 64px 20px 150px;
   overflow: visible;
 }
 
@@ -15,128 +15,179 @@
   position: relative;
   z-index: 6;
   text-align: center;
-  max-width: 780px;
-  width: 100%;
 }
 
-// 白いタイトルSVGを、ライトでは黒＋青の重なり影、ダークでは白＋青の影にする
 .pageTitle {
+  position: relative;
+  width: min(94vw, 1040px);
+  aspect-ratio: 200 / 37;
+  margin: 0 auto;
+}
+
+.titleLayer {
+  position: absolute;
+  inset: 0;
+  display: block;
+
   img {
     width: 100%;
-    height: auto;
+    height: 100%;
     display: block;
-    filter: var(--title-filter, none);
+  }
+}
+
+.titleLayerBack {
+  transform: translate(16px, 18px);
+
+  img {
+    filter: brightness(0) saturate(100%) invert(88%) sepia(12%) saturate(600%) hue-rotate(185deg) brightness(102%);
+    opacity: 0.9;
+  }
+}
+
+.titleLayerMiddle {
+  transform: translate(8px, 9px);
+
+  img {
+    filter: brightness(0) saturate(100%) invert(52%) sepia(85%) saturate(1800%) hue-rotate(178deg) brightness(96%);
+    opacity: 0.55;
+  }
+}
+
+.titleLayerFace {
+  img {
+    filter: var(--title-face-filter, brightness(0));
   }
 }
 
 .subTitle {
-  margin-top: 30px;
-  font-size: 14px;
-  font-weight: 800;
-  letter-spacing: 0.22em;
-  color: var(--text-color);
+  margin-top: 58px;
+  font-size: clamp(15px, 2.4vw, 21px);
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+}
 
-  @include md {
-    font-size: 16px;
-  }
+.subTitleMark {
+  color: var(--accent);
+}
+
+.orbBeach {
+  width: 230px;
+  height: 230px;
+  left: 6%;
+  top: 16%;
+  z-index: 1;
+}
+
+.orbCastle {
+  width: 150px;
+  height: 150px;
+  right: 9%;
+  top: 20%;
+  z-index: 1;
+}
+
+.orbHalloween {
+  width: 118px;
+  height: 118px;
+  right: 17%;
+  bottom: 15%;
+  z-index: 1;
+}
+
+.orbStarry {
+  width: 92px;
+  height: 92px;
+  left: 15%;
+  bottom: 19%;
+  z-index: 1;
 }
 
 .scrollDown {
   position: absolute;
+  bottom: 116px;
   left: 50%;
-  bottom: 26px;
   transform: translateX(-50%);
   z-index: 6;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
-  font-size: 10px;
+  gap: 12px;
+}
+
+.scrollText {
+  font-family: var(--font-archivo);
+  font-size: 11px;
   font-weight: 800;
-  letter-spacing: 0.42em;
-  color: var(--muted-text);
+  letter-spacing: 0.4em;
+  text-indent: 0.4em;
+  color: var(--sub);
+}
+
+.scrollLine {
+  position: relative;
+  width: 2px;
+  height: 52px;
+  overflow: hidden;
+  background: var(--line);
 
   &::after {
     content: '';
-    width: 1.5px;
+    position: absolute;
+    top: -52px;
+    left: 0;
+    width: 100%;
     height: 52px;
-    background: linear-gradient(to bottom, var(--theme-color), transparent);
-    animation: scrollLine 1.9s ease-in-out infinite;
-    transform-origin: top center;
+    background: var(--accent);
+    animation: scrollDrip 1.9s cubic-bezier(0.76, 0, 0.24, 1) infinite;
   }
 }
 
-@keyframes scrollLine {
+@keyframes scrollDrip {
   0% {
-    transform: scaleY(0.25);
-    opacity: 0.35;
+    transform: translateY(0);
   }
-  55% {
-    transform: scaleY(1);
-    opacity: 1;
-  }
+  60%,
   100% {
-    transform: scaleY(0.25);
-    opacity: 0.35;
+    transform: translateY(104px);
   }
 }
 
-// ヒーローの円形写真は小さめに、タイトルへ寄せすぎない
-.orbTopLeft {
-  width: 82px;
-  height: 82px;
-  top: 13%;
-  left: 3%;
-  z-index: 1;
-
-  @include md {
+@media (max-width: 860px) {
+  .orbBeach {
     width: 128px;
     height: 128px;
-    left: 7%;
+    left: 3%;
+    top: 13%;
   }
-}
 
-.orbTopRight {
-  width: 96px;
-  height: 96px;
-  top: 11%;
-  right: 3%;
-  z-index: 1;
-  animation-delay: 0.8s;
-
-  @include md {
-    width: 148px;
-    height: 148px;
-    right: 7%;
+  .orbCastle {
+    width: 96px;
+    height: 96px;
+    right: 4%;
+    top: 16%;
   }
-}
 
-.orbBottomLeft {
-  width: 88px;
-  height: 88px;
-  bottom: 10%;
-  left: 6%;
-  z-index: 1;
-  animation-delay: 1.6s;
-
-  @include md {
-    width: 138px;
-    height: 138px;
-    left: 10%;
+  .orbHalloween {
+    width: 82px;
+    height: 82px;
+    right: 8%;
+    bottom: 18%;
   }
-}
 
-.orbBottomRight {
-  width: 76px;
-  height: 76px;
-  bottom: 12%;
-  right: 5%;
-  z-index: 1;
-  animation-delay: 2.2s;
+  .orbStarry {
+    width: 64px;
+    height: 64px;
+    left: 8%;
+    bottom: 22%;
+  }
 
-  @include md {
-    width: 116px;
-    height: 116px;
-    right: 11%;
+  .titleLayerBack {
+    transform: translate(8px, 9px);
+  }
+
+  .titleLayerMiddle {
+    transform: translate(4px, 5px);
   }
 }

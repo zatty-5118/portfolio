@@ -7,21 +7,15 @@
 
 .logo {
   position: fixed;
-  top: 14px;
-  left: 16px;
+  top: 18px;
+  left: 34px;
   z-index: 60;
-  width: 132px;
+  height: 56px;
   text-align: left;
 
-  @include md {
-    width: 168px;
-    top: 18px;
-    left: 24px;
-  }
-
   img {
-    width: 100%;
-    height: auto;
+    height: 56px;
+    width: auto;
     display: block;
     filter: var(--logo-filter, none);
   }
@@ -29,41 +23,45 @@
   @include hover {
     opacity: 0.65;
   }
+
+  @media (max-width: 860px) {
+    top: 12px;
+    left: 16px;
+    height: 32px;
+
+    img {
+      height: 32px;
+    }
+  }
 }
 
-// ライト／ダーク切替トグル（広い画面88px・スマホ80px）
+// ライト／ダーク切替トグル
 .modeToggle {
   position: fixed;
-  top: 14px;
-  right: 16px;
+  top: 18px;
+  right: 34px;
   z-index: 60;
-  width: 80px;
+  width: 88px;
   height: 40px;
   border-radius: 999px;
-  border: 1px solid var(--card-border);
-  background: var(--card-bg);
+  border: 1px solid var(--line);
+  background: var(--surface);
   backdrop-filter: blur(6px);
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0 12px;
-  font-size: 17px;
+  font-size: 16px;
   line-height: 1;
 
-  @include md {
-    width: 88px;
-    top: 18px;
-    right: 24px;
-  }
-
   .sunIcon {
-    color: #4a7dd6;
+    color: var(--accent);
     position: relative;
     z-index: 1;
   }
 
   .moonIcon {
-    color: var(--muted-text);
+    color: var(--sub);
     position: relative;
     z-index: 1;
   }
@@ -75,80 +73,83 @@
     width: 30px;
     height: 30px;
     border-radius: 50%;
-    background: #dbeafe;
-    border: 1.5px solid #4a7dd6;
-    transition: transform 0.45s cubic-bezier(0.22, 1.2, 0.36, 1), background 0.3s;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    transition: transform 0.45s cubic-bezier(0.22, 1.2, 0.36, 1);
   }
 
-  &.dark {
+  &.dark .modeKnob {
+    transform: translateX(48px);
+  }
+
+  @media (max-width: 860px) {
+    top: 12px;
+    right: 16px;
+    width: 80px;
+    height: 38px;
+
     .modeKnob {
+      width: 28px;
+      height: 28px;
+    }
+
+    &.dark .modeKnob {
       transform: translateX(42px);
-      background: linear-gradient(135deg, #6366f1, #312e81);
-
-      @include md {
-        transform: translateX(48px);
-      }
-    }
-
-    .sunIcon {
-      color: var(--muted-text);
-    }
-
-    .moonIcon {
-      color: #e0e7ff;
     }
   }
 }
 
-// 下部中央のピル型メニュー（原神管理アプリと同じ半透明＋blur 2px）
+// 下部中央のピル型メニュー
 .menu {
   position: fixed;
-  left: 50%;
   bottom: 18px;
+  left: 50%;
   transform: translateX(-50%);
   z-index: 60;
   display: flex;
-  gap: 2px;
-  padding: 6px;
+  align-items: center;
+  padding: 5px;
   border-radius: 999px;
-  background: cl(cl-menu-bg);
+  border: 1px solid var(--nav-border);
+  background: var(--nav-bg);
   backdrop-filter: blur(2px);
-  -webkit-backdrop-filter: blur(2px);
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  box-shadow: 0 14px 36px rgba(30, 40, 80, 0.18);
-  max-width: calc(100vw - 16px);
+  box-shadow: 0 18px 44px rgba(20, 20, 20, 0.14);
+
+  @media (max-width: 860px) {
+    bottom: 12px;
+    width: calc(100vw - 24px);
+    max-width: 520px;
+    justify-content: space-between;
+  }
 }
 
 .selectedPill {
   position: absolute;
-  top: 6px;
-  height: calc(100% - 12px);
+  top: 5px;
+  bottom: 5px;
   border-radius: 999px;
-  background: #171a21;
-  transition: left 0.5s cubic-bezier(0.22, 1.2, 0.36, 1), width 0.5s cubic-bezier(0.22, 1.2, 0.36, 1), opacity 0.3s;
+  background: var(--pill-bg);
+  transition: left 0.55s cubic-bezier(0.22, 1.2, 0.36, 1), width 0.55s cubic-bezier(0.22, 1.2, 0.36, 1), opacity 0.3s;
 }
 
 .menuButton {
   position: relative;
   z-index: 1;
-  padding: 9px 13px;
+  padding: 10px 17px;
+  min-height: 40px;
   border-radius: 999px;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  color: var(--text-color);
+  font-family: var(--font-archivo);
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--ink);
   white-space: nowrap;
 
-  @include md {
-    padding: 10px 20px;
-    font-size: 14px;
-  }
-
   &.active {
-    color: #ffffff;
+    color: var(--pill-ink);
   }
 
-  @include hover {
-    opacity: 0.75;
+  @media (max-width: 860px) {
+    padding: 10px 8px;
+    font-size: min(12.5px, 3.4vw);
+    flex: 1;
   }
 }

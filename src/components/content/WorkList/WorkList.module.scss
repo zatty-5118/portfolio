@@ -2,213 +2,277 @@
 
 .workList {
   position: relative;
-  padding-bottom: 40px;
 }
 
 .workRows {
-  display: grid;
-  gap: 110px;
-
-  @include md {
-    gap: 150px;
-  }
+  list-style: none;
 }
 
-// カードは画面の半分ほどの幅で、左右へ大きく振って交互に置く
 .workRow {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 16px;
-
-  @include md {
-    gap: 22px;
-  }
-}
-
-.reverse {
-  flex-direction: row-reverse;
+  min-height: 92vh;
+  padding: 40px 0;
 }
 
 .cardReveal {
+  width: 100%;
+  display: flex;
+}
+
+.cardWrap {
   position: relative;
-  z-index: 3;
-  width: min(88vw, 560px);
-  flex-shrink: 0;
-
-  @include md {
-    width: min(56vw, 680px);
-  }
+  margin-left: 9%;
 }
 
-.reverse .cardReveal {
+.reverse .cardWrap {
   margin-left: auto;
+  margin-right: 9%;
 }
 
-// 傾いた作品カード。ホバー演出はクリックできるここだけ
 .workCard {
   position: relative;
   display: block;
-  width: 100%;
-  text-align: left;
-  transform: rotate(-3deg);
+  width: min(660px, 80vw);
+  aspect-ratio: 16 / 11.5;
+  border-radius: 26px;
+  transform: rotate(-4.5deg);
   transition: transform 0.55s cubic-bezier(0.22, 1.2, 0.36, 1);
-
-  .reverse & {
-    transform: rotate(2.5deg);
-  }
+  text-align: left;
 
   @include hover {
-    transform: rotate(0deg) translateY(-8px) scale(1.015);
-
-    .thumbnail img {
-      transform: scale(1.05);
-    }
-
-    .arrow {
-      transform: translate(4px, -4px) scale(1.08);
-    }
+    transform: rotate(-2.6deg) translateY(-8px) scale(1.012);
   }
 }
 
-// カード左上に重なる番号＋カテゴリのチップ
-.workChip {
-  position: absolute;
-  top: -18px;
-  left: 22px;
-  z-index: 4;
-  display: inline-flex;
-  align-items: baseline;
-  gap: 10px;
-  padding: 9px 18px;
-  border-radius: 999px;
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  box-shadow: 0 12px 28px rgba(30, 40, 80, 0.16);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  color: var(--text-color);
-  white-space: nowrap;
+.reverse .workCard {
+  transform: rotate(4.5deg);
 
-  strong {
-    color: var(--work-color);
-    font-size: 14px;
-    letter-spacing: 0.08em;
+  @include hover {
+    transform: rotate(2.6deg) translateY(-8px) scale(1.012);
   }
 }
 
 .thumbnail {
-  position: relative;
+  position: absolute;
+  inset: 0;
   display: block;
-  aspect-ratio: 16 / 10;
-  border-radius: 24px;
+  border-radius: 26px;
   overflow: hidden;
-  box-shadow: 0 30px 60px rgba(30, 40, 80, 0.22);
+  box-shadow: 0 50px 90px rgba(20, 20, 20, 0.22);
 
   img {
     object-fit: cover;
-    transition: transform 0.7s ease;
   }
 }
 
-// 右下の角から半分はみ出す、単色の大きな丸矢印
+.workChip {
+  position: absolute;
+  top: -16px;
+  left: 22px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(20, 20, 20, 0.16);
+  font-family: var(--font-archivo);
+  font-size: 13px;
+  font-weight: 900;
+  color: #141414;
+
+  .workChipCategory {
+    font-size: 12px;
+    font-weight: 700;
+    color: #5c5c5c;
+  }
+}
+
 .arrow {
   position: absolute;
-  right: -18px;
-  bottom: -18px;
-  z-index: 4;
-  width: 64px;
-  height: 64px;
+  bottom: -34px;
+  right: 36px;
+  z-index: 3;
+  width: 78px;
+  height: 78px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   background: var(--arrow-color);
-  color: #ffffff;
-  font-size: 28px;
-  font-weight: 800;
-  box-shadow: 0 16px 34px rgba(30, 40, 80, 0.3);
+  color: #fff;
+  box-shadow: 0 20px 44px rgba(20, 20, 20, 0.26);
   transition: transform 0.45s cubic-bezier(0.22, 1.2, 0.36, 1);
 
-  @include md {
-    width: 80px;
-    height: 80px;
-    right: -26px;
-    bottom: -26px;
-    font-size: 34px;
+  svg {
+    width: 30px;
+    height: 30px;
   }
 }
 
-// カードのすぐ横に置く小さめの縦書きキャプション
+.reverse .arrow {
+  right: auto;
+  left: 36px;
+}
+
+.workCard:hover .arrow {
+  transform: translate(4px, -4px) scale(1.06);
+}
+
+// カード直近の縦書きキャプション
 .caption {
-  position: relative;
-  z-index: 3;
+  position: absolute;
+  top: 50%;
+  right: -60px;
+  transform: translateY(-50%);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
-  flex-shrink: 0;
+  gap: 14px;
+}
+
+.reverse .caption {
+  right: auto;
+  left: -60px;
 }
 
 .captionDot {
-  width: 14px;
-  height: 14px;
+  width: 11px;
+  height: 11px;
   border-radius: 50%;
-  border: 3px solid var(--work-color);
-  background: transparent;
+  border: 2px solid var(--arrow-color);
+  background: var(--bg);
 }
 
 .captionLine {
   width: 2px;
-  height: 72px;
-  background: linear-gradient(to bottom, var(--work-color), transparent);
+  height: 66px;
+  background: linear-gradient(to bottom, var(--arrow-color), transparent);
 }
 
 .captionText {
   writing-mode: vertical-rl;
+  font-size: clamp(18px, 2vw, 21px);
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  color: var(--ink);
   white-space: nowrap;
-  font-size: 16.5px;
-  font-weight: 700;
-  letter-spacing: 0.22em;
-  color: var(--text-color);
-
-  @include md {
-    font-size: 21px;
-  }
 }
 
 .captionNumber {
   writing-mode: vertical-rl;
+  font-family: var(--font-archivo);
   font-size: 11px;
   font-weight: 800;
-  letter-spacing: 0.3em;
-  color: var(--work-color);
+  letter-spacing: 0.2em;
+  color: var(--sub);
 }
 
-// 行の空いた側に置く大きな円形写真
-.rowOrb {
-  z-index: 1;
-  opacity: 0.95;
-  width: 110px;
-  height: 110px;
-  top: 50%;
-  right: 2%;
-  margin-top: -55px;
+// 行脇の円形写真
+.orbRow1Main {
+  width: 270px;
+  height: 270px;
+  right: 5%;
+  top: 4%;
+}
+.orbRow1Sub {
+  width: 140px;
+  height: 140px;
+  left: 1%;
+  bottom: 8%;
+}
+.orbRow2Main {
+  width: 300px;
+  height: 300px;
+  left: 3%;
+  top: 6%;
+}
+.orbRow3Main {
+  width: 180px;
+  height: 180px;
+  right: 7%;
+  bottom: 9%;
+}
+.orbRow3Sub {
+  width: 132px;
+  height: 132px;
+  right: 27%;
+  top: 2%;
+}
+.orbRow4Main {
+  width: 210px;
+  height: 210px;
+  left: 5%;
+  bottom: 11%;
+}
+.orbRow5Main {
+  width: 200px;
+  height: 200px;
+  right: 9%;
+  top: 5%;
+}
+.orbRow5Sub {
+  width: 145px;
+  height: 145px;
+  left: 2%;
+  top: 13%;
+}
 
-  @include md {
-    width: 224px;
-    height: 224px;
-    right: 4%;
-    margin-top: -112px;
+@media (max-width: 860px) {
+  .workRow {
+    min-height: 78vh;
+    padding: 32px 0;
   }
 
-  .reverse & {
-    right: auto;
-    left: 2%;
+  .cardWrap {
+    margin-left: 2%;
+  }
 
-    @include md {
-      left: 4%;
+  .reverse .cardWrap {
+    margin-right: 2%;
+  }
+
+  .workCard {
+    width: min(430px, 72vw);
+  }
+
+  .caption {
+    right: -48px;
+  }
+
+  .reverse .caption {
+    left: -48px;
+  }
+
+  .captionLine {
+    height: 42px;
+  }
+
+  .arrow {
+    width: 60px;
+    height: 60px;
+    bottom: -26px;
+    right: 24px;
+
+    svg {
+      width: 24px;
+      height: 24px;
     }
   }
+
+  .reverse .arrow {
+    left: 24px;
+  }
+
+  .orbRow1Main { width: 150px; height: 150px; }
+  .orbRow1Sub { width: 88px; height: 88px; }
+  .orbRow2Main { width: 160px; height: 160px; }
+  .orbRow3Main { width: 116px; height: 116px; }
+  .orbRow3Sub { width: 84px; height: 84px; }
+  .orbRow4Main { width: 128px; height: 128px; }
+  .orbRow5Main { width: 124px; height: 124px; }
+  .orbRow5Sub { width: 92px; height: 92px; }
 }

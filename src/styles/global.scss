@@ -1,10 +1,11 @@
 @import './vendor/reset.scss';
 @import './mixin/mixin';
 
-// スクロールバーの色はページのテーマ色とスクロール量に合わせて
-// PortfolioApp が CSS 変数を更新する
+// スクロールバーの色はページのテーマ色に合わせて PortfolioApp が更新する
 :root {
-  --scrollbar-color: #{cl(cl-theme-works)};
+  --scrollbar-color: #1d9bf0;
+  --font-archivo: 'Archivo', sans-serif;
+  --font-zen-kaku: 'Zen Kaku Gothic New', sans-serif;
 }
 
 html {
@@ -13,7 +14,7 @@ html {
 }
 
 ::-webkit-scrollbar {
-  width: 10px;
+  width: 12px;
 }
 
 ::-webkit-scrollbar-track {
@@ -26,13 +27,12 @@ html {
 }
 
 body {
-  font-size: 14px;
-  color: cl(cl-text);
+  font-family: var(--font-zen-kaku);
+  font-size: 15px;
+  font-weight: 500;
+  color: #333;
+  background: #fbfcfe;
   overflow-x: hidden;
-
-  @include md {
-    font-size: 16px;
-  }
 
   &.hidden {
     overflow: hidden;
@@ -41,7 +41,7 @@ body {
   a,
   button {
     transition: 0.3s;
-    color: cl(cl-text);
+    color: inherit;
     font: inherit;
 
     &::before,
@@ -57,25 +57,16 @@ body {
     padding: 0;
   }
 
-  .inner {
+  // ページ本文のラッパー
+  .wrap {
     margin: 0 auto;
-    width: calc(100% - 32px);
-    max-width: 430px;
+    max-width: 1380px;
+    padding: 88px 34px 154px;
+  }
 
-    @include md {
-      max-width: 652.8px;
-    }
-
-    @include lg {
-      max-width: 843.2px;
-    }
-
-    @include xl {
-      max-width: 1020px;
-    }
-
-    @include xxl {
-      max-width: 1190px;
+  @media (max-width: 860px) {
+    .wrap {
+      padding: 76px 20px 132px;
     }
   }
 }

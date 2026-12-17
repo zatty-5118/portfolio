@@ -23,7 +23,7 @@ export default function Reveal({ children, className = '', delay = 0 }) {
           }
         });
       },
-      { threshold: 0, rootMargin: '0px 0px 12% 0px' }
+      { threshold: 0.08, rootMargin: '0px 0px 12% 0px' }
     );
     observer.observe(element);
     const checkPosition = () => {

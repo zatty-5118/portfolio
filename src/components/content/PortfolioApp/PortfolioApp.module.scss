@@ -1,35 +1,104 @@
 @import '../../../styles/mixin/mixin';
 
 .portfolioApp {
-  --text-color: #26304a;
-  --muted-text: #5d687f;
-  --card-bg: rgba(255, 255, 255, 0.88);
-  --card-border: rgba(38, 48, 74, 0.1);
-  --theme-soft-bg: rgba(74, 125, 214, 0.1);
-  --background-top: #fdfcff;
-  --background-bottom: #eef3ff;
+  --ink: #141414;
+  --sub: #5c5c5c;
+  --line: #e7e7e7;
+  --bg: #fbfcfe;
+  --surface: rgba(255, 255, 255, 0.92);
+  --surface-soft: #f2f3f5;
+  --body-text: #333;
+  --chip-bg: rgba(255, 255, 255, 0.8);
+  --chip-border: #ddd;
+  --nav-bg: rgba(231, 223, 202, 0.3);
+  --nav-border: rgba(255, 255, 255, 0.55);
+  --pill-bg: #141414;
+  --pill-ink: #fff;
+  --muted-num: #c9c9c9;
+  --word-base: #e6e9f2;
+  --footer-base: #dcdcdc;
+  --hero-layer2: #dde6f2;
+  --ring: #e2e8f2;
+  --icon-base: #f7f8fa;
+  --star-off: #ddd;
+  --blue: #1d9bf0;
+  --green: #10a070;
+  --pink: #ff4785;
+  --violet: #7050f0;
+  --amber: #f5a623;
   --logo-filter: brightness(0) saturate(100%) invert(45%) sepia(60%) saturate(1200%) hue-rotate(195deg) brightness(95%) contrast(90%);
-  --title-filter: brightness(0) drop-shadow(5px 5px 0 rgba(74, 125, 214, 0.45)) drop-shadow(10px 10px 0 rgba(74, 125, 214, 0.18));
-  background: linear-gradient(180deg, var(--background-bottom) 0%, #ffffff 55%, #ffffff 100%);
+  --title-face-filter: brightness(0);
   position: relative;
   min-height: 100vh;
-  color: var(--text-color);
-  transition: color 0.4s;
+  color: var(--ink);
+  background: var(--bg);
+  transition: color 0.4s, background 0.4s;
 }
 
 .dark {
-  --text-color: #{cl(cl-dark-text)};
-  --muted-text: #aab4c8;
-  --card-bg: rgba(27, 36, 54, 0.9);
-  --card-border: rgba(238, 241, 248, 0.14);
-  --theme-soft-bg: rgba(255, 255, 255, 0.08);
-  --background-top: #0d1322;
-  --background-bottom: #182238;
+  --ink: #f4f6fb;
+  --sub: #aeb8c8;
+  --line: #2a3348;
+  --bg: #0b1020;
+  --surface: rgba(21, 28, 45, 0.92);
+  --surface-soft: #232d44;
+  --body-text: #dbe2ef;
+  --chip-bg: rgba(21, 28, 45, 0.8);
+  --chip-border: #2a3348;
+  --nav-bg: rgba(20, 28, 48, 0.34);
+  --nav-border: rgba(255, 255, 255, 0.18);
+  --pill-bg: #f4f6fb;
+  --pill-ink: #101828;
+  --muted-num: #46536e;
+  --word-base: #232e47;
+  --footer-base: #2a3652;
+  --hero-layer2: #1c2a44;
+  --ring: #26334e;
+  --icon-base: #eef2f8;
+  --star-off: #3a465f;
   --logo-filter: none;
-  --title-filter: drop-shadow(5px 5px 0 rgba(74, 125, 214, 0.55)) drop-shadow(10px 10px 0 rgba(74, 125, 214, 0.22));
+  --title-face-filter: none;
 }
 
-// ページごとに色が移るグラデーション。スクロールするほど濃くなる
+// オープニングのローダー
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #111;
+  transition: transform 0.76s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.loaderLeaving {
+  transform: translateY(-100%);
+}
+
+.loaderName {
+  font-family: var(--font-archivo);
+  font-size: clamp(56px, 10vw, 110px);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: #fff;
+
+  span {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(26px) rotate(3deg);
+    animation: loaderLetter 0.55s cubic-bezier(0.22, 1.2, 0.36, 1) forwards;
+  }
+}
+
+@keyframes loaderLetter {
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+// ページごとに色が移る背景。スクロールするほど濃くなる
 .background {
   position: fixed;
   inset: 0;
@@ -37,42 +106,41 @@
   overflow: hidden;
   pointer-events: none;
   background: linear-gradient(
-    165deg,
-    var(--background-top) 0%,
-    color-mix(in srgb, var(--theme-color) calc(6% + var(--scroll-depth) * 22%), var(--background-bottom)) 55%,
-    color-mix(in srgb, var(--theme-sub-color) calc(4% + var(--scroll-depth) * 18%), var(--background-bottom)) 100%
+    160deg,
+    color-mix(in srgb, var(--accent) calc(var(--scroll-depth) * 20%), var(--bg)) 0%,
+    color-mix(in srgb, var(--accent) calc(6% + var(--scroll-depth) * 40%), var(--tint)) 55%,
+    color-mix(in srgb, var(--accent2) calc(4% + var(--scroll-depth) * 48%), var(--tint2)) 100%
   );
   transition: background 0.6s;
 }
 
-.colorBleed {
+.blob {
   position: absolute;
   border-radius: 50%;
-  filter: blur(70px);
+  filter: blur(64px);
   opacity: calc(0.35 + var(--scroll-depth) * 0.45);
-  transition: opacity 0.3s;
 }
 
-.bleedTop {
+.blobTop {
   width: 56vw;
   height: 56vw;
   top: -24vw;
   right: -14vw;
-  background: radial-gradient(circle, var(--theme-color), transparent 68%);
+  background: radial-gradient(circle, var(--accent), transparent 68%);
 }
 
-.bleedBottom {
+.blobBottom {
   width: 48vw;
   height: 48vw;
   bottom: -22vw;
   left: -12vw;
-  background: radial-gradient(circle, var(--theme-sub-color), transparent 68%);
+  background: radial-gradient(circle, var(--accent2), transparent 68%);
 }
 
-.dotPattern {
+.dotGrid {
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(var(--theme-color) 1.2px, transparent 1.2px);
+  background-image: radial-gradient(var(--accent) 1.2px, transparent 1.2px);
   background-size: 34px 34px;
   opacity: calc(0.05 + var(--scroll-depth) * 0.08);
 }
@@ -80,31 +148,9 @@
 .verticalRules {
   position: absolute;
   inset: 0;
-  background-image: linear-gradient(to right, var(--theme-color) 1px, transparent 1px);
-  background-size: 25% 100%;
+  background-image: linear-gradient(to right, var(--accent) 1px, transparent 1px);
+  background-size: calc(100% / 6) 100%;
   opacity: 0.05;
-}
-
-.ring {
-  position: absolute;
-  border-radius: 50%;
-  border: 1.5px solid var(--theme-color);
-  opacity: calc(0.14 + var(--scroll-depth) * 0.18);
-}
-
-.ringLarge {
-  width: 520px;
-  height: 520px;
-  top: 12%;
-  right: -210px;
-}
-
-.ringSmall {
-  width: 220px;
-  height: 220px;
-  bottom: 16%;
-  left: -90px;
-  border-color: var(--theme-sub-color);
 }
 
 // 背景の線文字。常時表示で、左右8px空けた画面幅いっぱいのサイズ
@@ -115,13 +161,14 @@
   width: max-content;
   transform: translate(-50%, -50%);
   text-align: center;
+  font-family: var(--font-archivo);
   font-weight: 900;
   line-height: 1;
   letter-spacing: 0.02em;
   white-space: nowrap;
   color: transparent;
-  -webkit-text-stroke: 1.5px var(--theme-color);
-  opacity: 0.16;
+  -webkit-text-stroke: 1.5px color-mix(in srgb, var(--accent) calc(30% + var(--scroll-depth) * 40%), var(--word-base));
+  opacity: 0.55;
   user-select: none;
 }
 
@@ -130,9 +177,9 @@
   top: 0;
   left: 0;
   right: 0;
-  height: 4px;
+  height: 3px;
   transform-origin: left center;
-  background: linear-gradient(to right, var(--theme-color), transparent);
+  background: linear-gradient(to right, var(--accent), transparent);
 }
 
 .pageMain {
@@ -163,17 +210,12 @@
 }
 
 @keyframes pageEnter {
-  0% {
+  from {
     opacity: 0;
-    transform: translateY(64px) rotate(1.4deg) scale(0.97);
+    transform: translateY(56px) rotate(1.2deg) scale(0.98);
     filter: blur(6px);
   }
-  65% {
-    opacity: 1;
-    transform: translateY(-8px) rotate(-0.3deg) scale(1.004);
-    filter: blur(0);
-  }
-  100% {
+  to {
     opacity: 1;
     transform: translateY(0) rotate(0deg) scale(1);
     filter: blur(0);

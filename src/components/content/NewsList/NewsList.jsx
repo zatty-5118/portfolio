@@ -42,9 +42,9 @@ export default function NewsList({ newsList = [] }) {
 
   return (
     <section className={style.newsList}>
-      <div className="inner">
+      <div className="wrap">
         <Reveal>
-          <PageHeading numberLabel="05 — NEWS" title="News" description="更新履歴・お知らせ" />
+          <PageHeading numberLabel="05 — NEWS" title="News" description="更新履歴" />
         </Reveal>
 
         <div className={style.filterList} role="group" aria-label="カテゴリで絞り込む">
@@ -94,7 +94,7 @@ export default function NewsList({ newsList = [] }) {
               className={style.moreButton}
               onClick={() => setVisibleCount((count) => count + pageSize)}
             >
-              もっと見る
+              もっと見る ＋10件
             </button>
           </div>
         )}

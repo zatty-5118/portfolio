@@ -88,8 +88,7 @@ export default function Modal({ work, onClose }) {
 
           {work.status === 'open' ? (
             <a className={style.siteLink} href={work.url} target="_blank" rel="noreferrer">
-              サイトを見る
-              <span aria-hidden="true">↗</span>
+              サイトを見る →
             </a>
           ) : (
             <span className={style.siteLinkDisabled}>Coming Soon</span>

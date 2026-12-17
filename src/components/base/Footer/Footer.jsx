@@ -12,7 +12,6 @@ const footerLinkList = [
 export default function Footer() {
   return (
     <footer className={style.footer}>
-      <div className="inner">
         <p className={style.outlineName} aria-hidden="true">zatty</p>
         <ul className={style.linkList}>
           {footerLinkList.map((link) => (
@@ -23,7 +22,6 @@ export default function Footer() {
             </li>
           ))}
         </ul>
-      </div>
     </footer>
   );
 }

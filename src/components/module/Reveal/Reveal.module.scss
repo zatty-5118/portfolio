@@ -5,6 +5,7 @@
   transform: translateY(36px) rotate(0.6deg);
   transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1.2, 0.36, 1);
   will-change: opacity, transform;
+  height: 100%;
 }
 
 .visible {

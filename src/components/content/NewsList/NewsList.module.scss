@@ -2,115 +2,120 @@
 
 .newsList {
   position: relative;
-  padding: 130px 0 40px;
 }
-
 
 .filterList {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 36px;
+  gap: 9px;
+  margin-bottom: 38px;
 }
 
 .filterButton {
-  padding: 9px 18px;
+  padding: 11px 19px;
+  min-height: 42px;
   border-radius: 999px;
-  border: 1px solid var(--theme-color);
-  color: var(--theme-color);
-  font-size: 13px;
-  font-weight: 700;
-  background: var(--card-bg);
-
-  &.active {
-    background: linear-gradient(120deg, var(--theme-color), var(--theme-sub-color));
-    color: #ffffff;
-  }
+  border: 1.5px solid var(--chip-border);
+  background: var(--chip-bg);
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--ink);
 
   @include hover {
-    transform: translateY(-2px);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  &.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
   }
 }
 
 .newsRows {
-  display: grid;
-  gap: 14px;
+  list-style: none;
+  border-bottom: 1px solid var(--line);
 }
 
 .newsRow {
-  display: flex;
+  display: grid;
+  grid-template-columns: 140px 130px 1fr;
   align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
-  padding: 20px 24px;
-  border-radius: 20px;
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  box-shadow: 0 14px 34px rgba(30, 40, 80, 0.08);
+  gap: 22px;
+  padding: 22px 8px;
+  border-top: 1px solid var(--line);
 
   time {
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    color: var(--muted-text);
-    white-space: nowrap;
+    font-family: var(--font-archivo);
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--sub);
   }
 
-  .title {
-    flex: 1;
-    min-width: 200px;
-    font-weight: 700;
-    color: var(--text-color);
-    line-height: 1.7;
+  @media (max-width: 860px) {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 20px 4px;
   }
 }
 
 .category {
+  justify-self: start;
   padding: 5px 14px;
   border-radius: 999px;
+  font-family: var(--font-archivo);
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 900;
   letter-spacing: 0.06em;
-  color: #ffffff;
-  white-space: nowrap;
-
-  &.portfolio {
-    background: cl(cl-theme-works);
-  }
+  color: #fff;
+  background: #7050f0;
 
   &.blog {
-    background: cl(cl-brand-blog);
+    background: #1d9bf0;
+  }
+
+  &.portfolio {
+    background: #141414;
   }
 
   &.storybook {
-    background: cl(cl-brand-sb);
-  }
-
-  &.other {
-    background: var(--theme-color);
+    background: #ff4785;
   }
 }
 
+.title {
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.7;
+  color: var(--ink);
+}
+
 .empty {
-  padding: 40px;
+  padding: 48px 0;
   text-align: center;
-  color: var(--muted-text);
+  font-weight: 700;
+  color: var(--sub);
 }
 
 .moreWrap {
   text-align: center;
-  margin-top: 40px;
+  margin-top: 44px;
 }
 
 .moreButton {
-  padding: 14px 44px;
+  padding: 14px 36px;
+  min-height: 50px;
   border-radius: 999px;
-  background: linear-gradient(120deg, var(--theme-color), var(--theme-sub-color));
-  color: #ffffff;
-  font-weight: 800;
+  background: var(--pill-bg);
+  color: var(--pill-ink);
+  font-size: 14.5px;
+  font-weight: 900;
 
   @include hover {
-    transform: translateY(-3px);
-    box-shadow: 0 16px 32px rgba(30, 40, 80, 0.22);
+    background: var(--accent);
+    color: #fff;
+    transform: translateY(-2px);
   }
 }
