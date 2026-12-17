@@ -17,6 +17,7 @@ export default function RootLayout({ children }) {
     <html lang="ja" className={`${archivo.variable} ${zenKakuGothicNew.variable}`}>
       <head>
         <link rel="icon" href="favicon.ico" />
+        <link rel="stylesheet" href="css/depth.css" />
         <meta name="theme-color" id="themeColor" content="#fbfcfe" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

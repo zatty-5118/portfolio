@@ -1,6 +1,5 @@
 import DepthPage from '../components/content/DepthPage/DepthPage.jsx';
 import array__allNewsData from '../components/api/notion/route.jsx';
-import "../styles/depth.scss";
 
 const siteName = "zatty's Portfolio";
 const description = "フロントエンドエンジニアの「zatty」が作成したNext.jsベースのポートフォリオです。シンプル且つ素早く目的の情報にたどり着けるよう作成しました。SSGでビルドしているため、next/imageの代わりにsquooshを使ってwebpに変換してます。「News List」はNotion APIを使い、表示させています。";
