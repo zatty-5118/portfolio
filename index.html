@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>zatty's Portfolio Depth</title>
+<meta name="description" content="フロントエンドエンジニア zatty のポートフォリオ。制作物・自己紹介・スキル・数字で見る実績・更新履歴。">
+<meta name="theme-color" id="themeColor" content="#fbfcfe">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-theme="works">
+<div id="loader" aria-hidden="true">
+  <div class="lword"><span>z</span><span style="animation-delay:.06s">a</span><span style="animation-delay:.12s">t</span><span style="animation-delay:.18s">t</span><span style="animation-delay:.24s">y</span></div>
+  <div class="lsub">FRONTEND ENGINEER</div>
+</div>
+<div id="progress" aria-hidden="true"></div>
+<div id="bg" aria-hidden="true">
+  <div class="bg-lines"></div>
+  <div class="bg-grid" data-mdepth="6"></div>
+  <div class="shape band" style="top:12%;left:-8%" data-mdepth="8"></div>
+  <div class="shape ring dash" style="width:340px;height:340px;top:-120px;left:-90px" data-mdepth="12"></div>
+  <div class="shape ring" style="width:150px;height:150px;bottom:12%;right:4%" data-mdepth="20"></div>
+  <div class="shape arch" style="width:220px;height:300px;bottom:-40px;left:6%" data-mdepth="9"></div>
+  <div class="shape plus" style="top:22%;right:12%" data-mdepth="26"></div>
+  <div class="shape plus" style="bottom:26%;left:10%;animation-delay:-3s" data-mdepth="18"></div>
+  <div class="shape tri" style="top:64%;right:16%" data-mdepth="22"></div>
+  <div class="bg-grain"></div>
+  <div class="blob b1" data-mdepth="14"></div>
+  <div class="blob b2" data-mdepth="10"></div>
+  <div class="blob b3" data-mdepth="18"></div>
+  <div class="bg-word" id="bgWord">WORKS</div>
+</div>
+<header>
+  <button type="button" class="logo" data-go="works" aria-label="zatty's Portfolio トップへ"><img src="public/images/header/header_logo_blue.svg" alt="zatty's Portfolio ヘッダーロゴ" width="182" height="66"></button>
+  <button type="button" class="mode-toggle" id="modeToggle" role="switch" aria-checked="false" aria-label="ダークモード"><svg class="mt-icon mt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3L19 19M19 5l-1.7 1.7M6.7 17.3L5 19"/></svg><svg class="mt-icon mt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11Z"/></svg><span class="mt-knob" aria-hidden="true"><svg class="k-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3L19 19M19 5l-1.7 1.7M6.7 17.3L5 19"/></svg><svg class="k-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11Z"/></svg></span></button>
+  <nav id="mainNav" aria-label="ページ">
+    <span class="pill" id="navPill"></span>
+    <button type="button" data-go="works" class="on">Works</button>
+    <button type="button" data-go="profile">Profile</button>
+    <button type="button" data-go="skills">Skills</button>
+    <button type="button" data-go="numbers">Numbers</button>
+    <button type="button" data-go="news">News</button>
+  </nav>
+</header>
+<main>
+  <section class="page active" id="page-works">
+    <div class="hero" id="hero">
+      <div class="orb o1" data-mdepth="34"><img src="public/images/decoration/photo_7.webp" alt="波打ち際と青い海"></div>
+      <div class="orb o2" data-mdepth="52"><img src="public/images/decoration/photo_1.webp" alt="夜にライトアップされた城"></div>
+      <div class="orb o3" data-mdepth="66"><img src="public/images/decoration/photo_3.webp" alt="ハロウィーンのかぼちゃの飾り"></div>
+      <div class="orb o4" data-mdepth="44"><img src="public/images/decoration/photo_8.webp" alt="満天の星空と天の川"></div>
+      <div class="hero-stage" id="heroStage">
+        <h1 aria-label="zatty's Portfolio"><span class="ll layer l2" aria-hidden="true"></span><span class="ll layer l1" aria-hidden="true"></span><span class="ll face" aria-hidden="true"></span><img class="logo-fallback" src="public/images/mainView/mainView_title.svg" alt="" aria-hidden="true"></h1>
+        <p class="role rise">フロントエンドエンジニア <em>×</em> デザイン</p>
+      </div>
+      <div class="scroll-hint" id="scrollHint">SCROLL</div>
+    </div>
+    <div class="wrap" id="worksWrap">
+      <div class="sec-head rise"><span class="no">01 — WORKS</span><h2>Works</h2><span class="rule"></span><p>制作物・全5件（タップで詳細）</p></div>
+      <div id="workRows"></div>
+    </div>
+  </section>
+  <section class="page" id="page-profile">
+    <div class="wrap">
+      <div class="sec-head rise"><span class="no">02 — PROFILE</span><h2>Profile</h2><span class="rule"></span><p>自己紹介</p></div>
+      <div class="profile-grid">
+        <div class="portrait rise">
+          <span class="ring r2"></span><span class="ring r1"></span>
+          <div class="porb" id="porb"><img src="public/images/aboutMe/icon/profile_icon.webp" alt="zatty"></div>
+          <div class="orb mini" data-float=".4"><img src="public/images/decoration/photo_9.webp" alt="青空とビーチ、ホテル群"></div>
+        </div>
+        <div>
+          <p class="lead rise">旅行会社にて商品企画や営業を経験した後、フロントエンドエンジニアの部署に配属となる。業務ではページのデザインカンプを作成するところから、コーディング、テスト、公開まで一貫して担当。転職後もwebページの制作に携わっている。JavaScriptやフレームワークを使用したページの作成を得意とし、フロントエンドだけでなくデザインにも関われることが強み。</p>
+          <dl class="facts">
+            <div class="fact rise"><dt><span class="fact-no">P.01</span><span class="fact-label">ニックネーム</span><span class="fact-en">NAME</span></dt><dd>zatty</dd></div>
+            <div class="fact rise"><dt><span class="fact-no">P.02</span><span class="fact-label">出身地</span><span class="fact-en">ORIGIN</span></dt><dd>東京都</dd></div>
+            <div class="fact rise"><dt><span class="fact-no">P.03</span><span class="fact-label">言語</span><span class="fact-en">LANGUAGE</span></dt><dd>HTML、CSS、Sass(SCSS)、JavaScript</dd></div>
+            <div class="fact rise"><dt><span class="fact-no">P.04</span><span class="fact-label">ライブラリ</span><span class="fact-en">LIBRARY</span></dt><dd>React</dd></div>
+            <div class="fact rise"><dt><span class="fact-no">P.05</span><span class="fact-label">フレームワーク</span><span class="fact-en">FRAMEWORK</span></dt><dd>Astro.js</dd></div>
+            <div class="fact rise"><dt><span class="fact-no">P.06</span><span class="fact-label">開発ツール</span><span class="fact-en">TOOLS</span></dt><dd>Github、Visual Studio Code、npm、Node.js、vite</dd></div>
+            <div class="fact rise"><dt><span class="fact-no">P.07</span><span class="fact-label">デザインツール</span><span class="fact-en">DESIGN</span></dt><dd>illustrator、Photoshop、Adobe XD</dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="hobbies">
+        <h3 class="rise">Hobbies</h3>
+        <div class="hobby-grid" id="hobbyGrid"></div>
+      </div>
+    </div>
+  </section>
+  <section class="page" id="page-skills">
+    <div class="wrap">
+      <div class="sec-head rise"><span class="no">03 — SKILLS</span><h2>Skills</h2><span class="rule"></span><p>スキル一覧・全38種</p></div>
+      <div class="legend rise">
+        <span><b>☆☆☆</b>学習予定 / 学習中</span>
+        <span><b>★☆☆</b>基礎理解＋既存改修中心</span>
+        <span><b>★★☆</b>実務・制作で使える</span>
+        <span><b>★★★</b>設計意識＋自走できる</span>
+      </div>
+      <div class="chips rise" id="skillChips"></div>
+      <div class="skill-grid" id="skillGrid"></div>
+    </div>
+  </section>
+  <section class="page" id="page-numbers">
+    <div class="wrap">
+      <div class="sec-head rise"><span class="no">04 — NUMBERS</span><h2>Numbers</h2><span class="rule"></span><p>数字で見る実績</p></div>
+      <p class="numbers-intro rise">制作物・スキル・更新履歴など、このサイトに掲載している情報から数えられる数字だけをまとめました。</p>
+      <div class="stat-grid num-anim" id="statGrid"></div>
+      <div class="num-block">
+        <div class="num-head rise"><span class="n-no">N.05 — SKILLS</span><h3>スキルの内訳</h3><span class="rule"></span><p id="skillBreakNote"></p></div>
+        <div class="num-cols">
+          <div class="num-card num-anim rise">
+            <h4>習熟度別</h4>
+            <p class="card-sub">Skillsページの自己評価（★の数）で分けた内訳です。</p>
+            <div id="skillLevelBars"></div>
+          </div>
+          <div class="num-card num-anim rise">
+            <h4>分野別</h4>
+            <p class="card-sub">Skillsページの絞り込みと同じ5分野で分けた内訳です。</p>
+            <div id="skillCatBars"></div>
+          </div>
+        </div>
+      </div>
+      <div class="num-block">
+        <div class="num-head rise"><span class="n-no">N.06 — UPDATES</span><h3>更新の記録</h3><span class="rule"></span><p id="newsBreakNote"></p></div>
+        <div class="num-cols">
+          <div class="num-card num-anim rise">
+            <h4>更新履歴の内訳</h4>
+            <p class="card-sub">Newsページに記録された更新を、対象サイト別に分けた内訳です。</p>
+            <div id="newsSeg"></div>
+          </div>
+          <div class="num-card num-anim rise">
+            <h4>年別の更新件数</h4>
+            <p class="card-sub">Newsページの記録を年ごとに数えた件数です。</p>
+            <div id="newsYearBars"></div>
+          </div>
+        </div>
+        <div class="mile-grid" id="mileGrid"></div>
+      </div>
+      <div class="num-block">
+        <div class="num-head rise"><span class="n-no">N.07 — PROCESS</span><h3>一貫して担当する4工程</h3><span class="rule"></span><p>デザインから公開まで</p></div>
+        <div class="workflow rise" aria-label="制作の流れ">
+          <div class="flow-step"><span class="f-no">01</span><h3>デザインカンプ</h3><p>Adobe XDやFigmaでレイアウトを組み、Illustrator・Photoshopで素材を整えるところから始めます。</p></div>
+          <div class="flow-step"><span class="f-no">02</span><h3>コーディング</h3><p>HTML・CSS・Sass・JavaScriptを土台に、ReactやAstro.js、Next.jsでページを組み立てます。</p></div>
+          <div class="flow-step"><span class="f-no">03</span><h3>テスト</h3><p>レスポンシブ表示や動作を確認し、見た目と使い勝手のずれを潰してから公開に進みます。</p></div>
+          <div class="flow-step"><span class="f-no">04</span><h3>公開・運用</h3><p>GitHub PagesやCloudflare Pagesで公開し、更新履歴を残しながら少しずつ育てていきます。</p></div>
+        </div>
+      </div>
+      <div class="numbers-marquee rise" aria-hidden="true"><div class="numbers-marquee-track" id="numbersMarqueeTrack"></div></div>
+    </div>
+  </section>
+  <section class="page" id="page-news">
+    <div class="wrap">
+      <div class="sec-head rise"><span class="no">05 — NEWS</span><h2>News</h2><span class="rule"></span><p>更新履歴</p></div>
+      <div class="chips rise" id="newsChips"></div>
+      <div class="news-list" id="newsList"></div>
+      <button type="button" class="more-btn" id="newsMore">もっと見る</button>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="fbig" aria-hidden="true">zatty</div>
+  <div class="flinks">
+    <a href="https://zatty-5118.github.io/portfolio/" target="_blank" rel="noopener">Portfolio</a>
+    <a href="https://zatty-5118.github.io/blog/" target="_blank" rel="noopener">Blog</a>
+    <a href="https://zatty-5118.github.io/storybook/" target="_blank" rel="noopener">Storybook</a>
+    <a href="https://github.com/zatty-5118/" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</footer>
+<div id="workDots" aria-label="制作物ナビゲーション"></div>
+<div id="detail" role="dialog" aria-modal="true" aria-label="詳細">
+  <div class="backdrop" data-close></div>
+  <div class="sheet" id="detailSheet">
+    <button type="button" class="close" data-close aria-label="閉じる">×</button>
+    <div class="sheet-scroll" id="detailScroll"></div>
+  </div>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
