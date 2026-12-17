@@ -8,6 +8,8 @@ import sentchat from '/public/images/workList/thumbnail/sentchat.jpg';
 export const workData = [
   {
     id: 'portfolio',
+    chipLabel: 'Web site, Next.js',
+    arrowColor: '#171a21',
     number: 'W.01',
     buttonLabel: 'ポートフォリオ',
     category: 'PORTFOLIO — WEB SITE',
@@ -40,6 +42,8 @@ export const workData = [
   },
   {
     id: 'blog',
+    chipLabel: 'Web site, Astro.js',
+    arrowColor: '#2f6fd0',
     number: 'W.02',
     buttonLabel: 'ブログ',
     category: 'BLOG — WEB SITE',
@@ -72,6 +76,8 @@ export const workData = [
   },
   {
     id: 'gptdoc',
+    chipLabel: 'Document, HTML/CSS',
+    arrowColor: '#2e9e6b',
     number: 'W.03',
     buttonLabel: 'GPT出力制御プロジェクト',
     category: 'DOCUMENT — WEB SITE',
@@ -104,6 +110,8 @@ export const workData = [
   },
   {
     id: 'storybook',
+    chipLabel: 'UI catalog, React',
+    arrowColor: '#e05a8a',
     number: 'W.04',
     buttonLabel: 'Storybook',
     category: 'UI CATALOG — WEB SITE',
@@ -136,6 +144,8 @@ export const workData = [
   },
   {
     id: 'sentchat',
+    chipLabel: 'Chat app, Firebase',
+    arrowColor: '#7c4dff',
     number: 'W.05',
     buttonLabel: 'SentChat',
     category: 'CHAT APP — WEB APP',

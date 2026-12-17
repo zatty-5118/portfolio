@@ -3,65 +3,41 @@
 .footer {
   position: relative;
   z-index: 2;
-  padding: 64px 0 130px;
+  padding: 40px 0 150px;
+  overflow: hidden;
 }
 
-.title {
-  font-size: 13px;
+// 大きな輪郭文字
+.outlineName {
+  font-size: clamp(110px, 24vw, 300px);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+  color: transparent;
+  -webkit-text-stroke: 2px var(--theme-color);
+  opacity: 0.32;
+  user-select: none;
+  text-align: center;
+}
+
+.linkList {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px 42px;
+  margin-top: 28px;
+}
+
+.footerLink {
+  font-size: 15px;
   font-weight: 800;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: var(--theme-color);
-  margin-bottom: 20px;
-}
-
-.contentList {
-  display: grid;
-  gap: 14px;
-
-  @include md {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-.contentLink {
-  display: block;
-  height: 100%;
-  padding: 20px;
-  border-radius: 20px;
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  box-shadow: 0 14px 34px rgba(30, 40, 80, 0.1);
+  letter-spacing: 0.14em;
+  color: var(--text-color);
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
 
   @include hover {
-    transform: translateY(-4px);
-    box-shadow: 0 20px 40px rgba(30, 40, 80, 0.16);
+    color: var(--theme-color);
+    border-bottom-color: var(--theme-color);
   }
-
-  .logo {
-    display: block;
-    width: 150px;
-    margin-bottom: 12px;
-
-    img {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-  }
-
-  .description {
-    display: block;
-    font-size: 13px;
-    line-height: 1.8;
-    color: var(--muted-text);
-  }
-}
-
-.copyRight {
-  margin-top: 36px;
-  font-size: 12px;
-  letter-spacing: 0.12em;
-  color: var(--muted-text);
-  text-align: center;
 }

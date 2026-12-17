@@ -2,11 +2,11 @@
 
 .mainView {
   position: relative;
-  min-height: 78vh;
+  min-height: 82vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 120px 16px 70px;
+  padding: 120px 16px 90px;
   overflow: visible;
 }
 
@@ -15,89 +15,128 @@
   position: relative;
   z-index: 6;
   text-align: center;
-  max-width: 860px;
+  max-width: 780px;
   width: 100%;
 }
 
+// 白いタイトルSVGを、ライトでは黒＋青の重なり影、ダークでは白＋青の影にする
 .pageTitle {
-  filter: drop-shadow(0 18px 34px rgba(30, 40, 80, 0.18));
-
   img {
     width: 100%;
     height: auto;
     display: block;
-    filter: var(--logo-filter, none);
+    filter: var(--title-filter, none);
   }
 }
 
 .subTitle {
-  margin-top: 26px;
-  font-size: 13px;
+  margin-top: 30px;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  color: var(--text-color);
+
+  @include md {
+    font-size: 16px;
+  }
+}
+
+.scrollDown {
+  position: absolute;
+  left: 50%;
+  bottom: 26px;
+  transform: translateX(-50%);
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.42em;
-  color: var(--theme-color);
-}
-
-.lead {
-  margin-top: 16px;
-  line-height: 2;
   color: var(--muted-text);
+
+  &::after {
+    content: '';
+    width: 1.5px;
+    height: 52px;
+    background: linear-gradient(to bottom, var(--theme-color), transparent);
+    animation: scrollLine 1.9s ease-in-out infinite;
+    transform-origin: top center;
+  }
 }
 
+@keyframes scrollLine {
+  0% {
+    transform: scaleY(0.25);
+    opacity: 0.35;
+  }
+  55% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(0.25);
+    opacity: 0.35;
+  }
+}
+
+// ヒーローの円形写真は小さめに、タイトルへ寄せすぎない
 .orbTopLeft {
-  width: 120px;
-  height: 120px;
-  top: 12%;
-  left: 2%;
+  width: 82px;
+  height: 82px;
+  top: 13%;
+  left: 3%;
   z-index: 1;
 
   @include md {
-    width: 190px;
-    height: 190px;
-    left: 6%;
+    width: 128px;
+    height: 128px;
+    left: 7%;
   }
 }
 
 .orbTopRight {
-  width: 104px;
-  height: 104px;
-  top: 10%;
-  right: 2%;
+  width: 96px;
+  height: 96px;
+  top: 11%;
+  right: 3%;
   z-index: 1;
   animation-delay: 0.8s;
 
   @include md {
-    width: 170px;
-    height: 170px;
-    right: 6%;
+    width: 148px;
+    height: 148px;
+    right: 7%;
   }
 }
 
 .orbBottomLeft {
   width: 88px;
   height: 88px;
-  bottom: 8%;
-  left: 8%;
+  bottom: 10%;
+  left: 6%;
   z-index: 1;
   animation-delay: 1.6s;
 
   @include md {
-    width: 140px;
-    height: 140px;
+    width: 138px;
+    height: 138px;
+    left: 10%;
   }
 }
 
 .orbBottomRight {
-  width: 96px;
-  height: 96px;
-  bottom: 6%;
-  right: 6%;
+  width: 76px;
+  height: 76px;
+  bottom: 12%;
+  right: 5%;
   z-index: 1;
   animation-delay: 2.2s;
 
   @include md {
-    width: 156px;
-    height: 156px;
-    right: 10%;
+    width: 116px;
+    height: 116px;
+    right: 11%;
   }
 }

@@ -57,7 +57,7 @@
   }
 
   .sunIcon {
-    color: #f59e0b;
+    color: #4a7dd6;
     position: relative;
     z-index: 1;
   }
@@ -75,7 +75,8 @@
     width: 30px;
     height: 30px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #fbbf24, #f97316);
+    background: #dbeafe;
+    border: 1.5px solid #4a7dd6;
     transition: transform 0.45s cubic-bezier(0.22, 1.2, 0.36, 1), background 0.3s;
   }
 
@@ -123,7 +124,7 @@
   top: 6px;
   height: calc(100% - 12px);
   border-radius: 999px;
-  background: linear-gradient(120deg, var(--theme-color), var(--theme-sub-color));
+  background: #171a21;
   transition: left 0.5s cubic-bezier(0.22, 1.2, 0.36, 1), width 0.5s cubic-bezier(0.22, 1.2, 0.36, 1), opacity 0.3s;
 }
 

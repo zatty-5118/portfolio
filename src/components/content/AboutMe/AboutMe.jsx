@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import style from './AboutMe.module.scss';
+import PageHeading from '../../module/PageHeading/PageHeading.jsx';
 import Reveal from '../../module/Reveal/Reveal.jsx';
 import DecorationPhoto from '../../module/Decoration/DecorationPhoto.jsx';
 import { profileSummary, profileCardList, hobbyList } from './data/profileData.js';
@@ -93,10 +94,7 @@ export default function AboutMe() {
     <section className={style.aboutMe}>
       <div className="inner">
         <Reveal>
-          <div className={style.heading}>
-            <span className={style.headingChip}>02 — PROFILE</span>
-            <h2>プロフィール</h2>
-          </div>
+          <PageHeading numberLabel="02 — PROFILE" title="Profile" description="プロフィール・趣味" />
         </Reveal>
 
         <div className={style.profileTop}>

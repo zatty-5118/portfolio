@@ -27,13 +27,13 @@ export default function Reveal({ children, className = '', delay = 0 }) {
     );
     observer.observe(element);
     const checkPosition = () => {
-      if (element.getBoundingClientRect().top < window.innerHeight * 1.15) {
+      if (element.getBoundingClientRect().top < window.innerHeight * 1.35) {
         setIsVisible(true);
       }
     };
     checkPosition();
     window.addEventListener('scroll', checkPosition, { passive: true });
-    const safetyTimer = window.setTimeout(() => setIsVisible(true), 2500);
+    const safetyTimer = window.setTimeout(() => setIsVisible(true), 900);
     return () => {
       observer.disconnect();
       window.removeEventListener('scroll', checkPosition);

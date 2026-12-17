@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from 'react';
 import style from './Numbers.module.scss';
+import PageHeading from '../../module/PageHeading/PageHeading.jsx';
 import Reveal from '../../module/Reveal/Reveal.jsx';
 import { workData } from '../WorkList/data/workData.js';
 import { skillData } from '../SkillList/data/skillData.js';
@@ -124,10 +125,7 @@ export default function Numbers({ newsList = [] }) {
     <section className={style.numbers}>
       <div className="inner">
         <Reveal>
-          <div className={style.heading}>
-            <span className={style.headingChip}>04 — NUMBERS</span>
-            <h2>数字で見る実績</h2>
-          </div>
+          <PageHeading numberLabel="04 — NUMBERS" title="Numbers" description="数字で見る実績" />
         </Reveal>
 
         <ul className={style.bigNumberGrid}>

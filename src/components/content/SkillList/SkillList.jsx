@@ -2,6 +2,7 @@
 import { useMemo, useState } from 'react';
 import Image from 'next/image';
 import style from './SkillList.module.scss';
+import PageHeading from '../../module/PageHeading/PageHeading.jsx';
 import Reveal from '../../module/Reveal/Reveal.jsx';
 import { skillData } from './data/skillData.js';
 
@@ -24,10 +25,7 @@ export default function SkillList() {
     <section className={style.skillList}>
       <div className="inner">
         <Reveal>
-          <div className={style.heading}>
-            <span className={style.headingChip}>03 — SKILLS</span>
-            <h2>スキル</h2>
-          </div>
+          <PageHeading numberLabel="03 — SKILLS" title="Skills" description="スキル・全38種" />
         </Reveal>
 
         <Reveal>

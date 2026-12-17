@@ -9,7 +9,8 @@
   --background-top: #fdfcff;
   --background-bottom: #eef3ff;
   --logo-filter: brightness(0) saturate(100%) invert(45%) sepia(60%) saturate(1200%) hue-rotate(195deg) brightness(95%) contrast(90%);
-  background: linear-gradient(165deg, var(--background-top) 0%, var(--background-bottom) 100%);
+  --title-filter: brightness(0) drop-shadow(5px 5px 0 rgba(74, 125, 214, 0.45)) drop-shadow(10px 10px 0 rgba(74, 125, 214, 0.18));
+  background: linear-gradient(180deg, var(--background-bottom) 0%, #ffffff 55%, #ffffff 100%);
   position: relative;
   min-height: 100vh;
   color: var(--text-color);
@@ -25,6 +26,7 @@
   --background-top: #0d1322;
   --background-bottom: #182238;
   --logo-filter: none;
+  --title-filter: drop-shadow(5px 5px 0 rgba(74, 125, 214, 0.55)) drop-shadow(10px 10px 0 rgba(74, 125, 214, 0.22));
 }
 
 // ページごとに色が移るグラデーション。スクロールするほど濃くなる

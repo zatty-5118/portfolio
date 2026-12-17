@@ -1,6 +1,7 @@
 "use client";
 import { useMemo, useState } from 'react';
 import style from './NewsList.module.scss';
+import PageHeading from '../../module/PageHeading/PageHeading.jsx';
 import Reveal from '../../module/Reveal/Reveal.jsx';
 
 const pageSize = 10;
@@ -43,10 +44,7 @@ export default function NewsList({ newsList = [] }) {
     <section className={style.newsList}>
       <div className="inner">
         <Reveal>
-          <div className={style.heading}>
-            <span className={style.headingChip}>05 — NEWS</span>
-            <h2>ニュース</h2>
-          </div>
+          <PageHeading numberLabel="05 — NEWS" title="News" description="更新履歴・お知らせ" />
         </Reveal>
 
         <div className={style.filterList} role="group" aria-label="カテゴリで絞り込む">
