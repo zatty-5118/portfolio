@@ -6,6 +6,7 @@ import appStyle from '../PortfolioApp/PortfolioApp.module.scss';
 import PageHeading from '../../module/PageHeading/PageHeading.jsx';
 import FilterChips from '../../module/FilterChips/FilterChips.jsx';
 import Stars from '../../module/Stars/Stars.jsx';
+import SkillChart from '../../module/SkillChart/SkillChart.jsx';
 import { skillData, skillGroups, skillCategoryColors } from './data/skillData.js';
 import { EASE, isReducedMotion, popExtras } from '../../module/Reveal/animation.js';
 
@@ -80,6 +81,7 @@ export default function SkillList() {
           </span>
         ))}
       </div>
+      <SkillChart />
       <FilterChips
         labelList={skillGroups.map((group) => group.label)}
         selectedIndex={selectedGroupIndex}
