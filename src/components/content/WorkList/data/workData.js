@@ -3,6 +3,7 @@ import blog from '/public/images/workList/thumbnail/blog.jpg';
 import gptdoc from '/public/images/workList/thumbnail/gptdoc.jpg';
 import storybook from '/public/images/workList/thumbnail/storybook.jpg';
 import sentchat from '/public/images/workList/thumbnail/sentchat.jpg';
+import genshin from '/public/images/workList/thumbnail/genshin.jpg';
 
 // 制作物データ。文言・色は本体デザインの記載どおり
 // detail はモーダル（制作過程・使った技術・苦労した点）の内容
@@ -118,6 +119,27 @@ export const workData = [
       struggle: "チャットは単純に見えて、入力・表示・スクロール位置の連携が少しずれるだけで使いにくくなります。会話のリズムを邪魔しない細部——余白や行間、送信直後の見え方——の調整に時間をかけました。",
     },
   },
+  {
+    name: "原神管理アプリ",
+    image: genshin,
+    categoryLabel: "Web app, Next.js",
+    color: "#2b4acb",
+    detail: {
+      title: "原神管理アプリ",
+      english: "GENSHIN APP",
+      category: "WEB APP",
+      color: "#1b2a6b",
+      subColor: "#f5a623",
+      lead: "原神の所持キャラを登録・管理できるWebアプリです。育成優先度SSS〜Eのティアごとにキャラを整理し、幻想シアターの挑戦可否まで確認できます。",
+      processList: [
+        { title: "キャラ管理の土台づくり", text: "キャラの登録・一覧・詳細を実装し、元素・役割・レアリティ・聖遺物・育成完了を管理できるようにしました。" },
+        { title: "絞り込みとシアター判定", text: "条件でキャラを絞り込む機能と、登録状況から幻想シアターの挑戦可能難易度を判定する機能を追加しました。" },
+        { title: "Firebase連携", text: "AuthenticationとFirestoreでログインとデータ保存に対応し、Cloudflare Pagesへデプロイしました。" },
+      ],
+      techList: ["Next.js", "React", "Firebase", "Sass"],
+      struggle: "キャラ・武器・聖遺物とデータ量が多いため、登録と検索のしやすさ、データ構造の設計に苦労しました。優先度ティアで一覧を区切ることで、育成の進捗を一目で把握できる形を目指しました。",
+    },
+  },
 ];
 
 // 作品行の装飾写真（位置・大きさ・浮遊の位相）
@@ -139,5 +161,8 @@ export const workRowOrbs = [
   [
     { src: "images/decoration/photo_7.webp", alt: "波打ち際と青い海", size: 200, floatPhase: 0.9, style: { right: "9%", top: "5%" } },
     { src: "images/decoration/photo_8.webp", alt: "満天の星空と天の川", size: 145, floatPhase: 0.3, style: { left: "2%", top: "13%" } },
+  ],
+  [
+    { src: "images/decoration/photo_3.webp", alt: "ハロウィンのカボチャ", size: 180, floatPhase: 1.6, style: { right: "6%", top: "6%" } },
   ],
 ];
