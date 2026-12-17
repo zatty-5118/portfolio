@@ -1,4 +1,4 @@
-import DepthPage from '../components/content/DepthPage/DepthPage.jsx';
+import PortfolioApp from '../components/content/PortfolioApp/PortfolioApp.jsx';
 import array__allNewsData from '../components/api/notion/route.jsx';
 
 const siteName = "zatty's Portfolio";
@@ -19,6 +19,6 @@ export const metadata = {
 };
 
 export default async function Home() {
-  // News は Notion から取得した配列をそのまま渡す
-  return <DepthPage newsList={array__allNewsData} />;
+  // News は Notion から取得した配列をそのまま渡す（空なら記録済みの32件を表示）
+  return <PortfolioApp newsList={array__allNewsData} />;
 }

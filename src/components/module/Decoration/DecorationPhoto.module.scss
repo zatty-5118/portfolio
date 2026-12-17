@@ -1,24 +1,4 @@
-@import '../../../styles/mixin/mixin';
-
-.orb {
-  position: absolute;
-  border-radius: 50%;
-  overflow: hidden;
-  pointer-events: none;
-  box-shadow: 0 24px 54px rgba(20, 20, 20, 0.2);
-  animation: floatOrb 7s ease-in-out infinite alternate;
-
-  img {
-    object-fit: cover;
-    filter: saturate(calc(1 + var(--scroll-depth, 0) * 0.35));
-  }
-}
-
-@keyframes floatOrb {
-  from {
-    transform: translateY(-8px) rotate(-1deg);
-  }
-  to {
-    transform: translateY(10px) rotate(1.5deg);
-  }
-}
+.orb img{filter:saturate(calc(1 + var(--deep)*.34)) contrast(calc(1 + var(--deep)*.06))}
+.orb{position:absolute;border-radius:50%;overflow:hidden;box-shadow:0 34px 60px rgba(25,35,70,.28),0 6px 16px rgba(25,35,70,.18);z-index:4;will-change:transform}
+.orb img{width:100%;height:100%;object-fit:cover;transform:scale(1.12)}
+.orb::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 30% 24%,rgba(255,255,255,.5),transparent 46%)}

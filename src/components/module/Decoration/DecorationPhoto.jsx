@@ -1,14 +1,37 @@
 "use client";
 import Image from 'next/image';
 import style from './DecorationPhoto.module.scss';
-import { decorationPhotos } from './data/decorationData.js';
 
-// 浮かぶ円形の装飾写真。photoIndex で使う写真を選ぶ
-export default function DecorationPhoto({ photoIndex = 0, className = '' }) {
-  const photo = decorationPhotos[photoIndex % decorationPhotos.length];
+// 浮かぶ円形の装飾写真。src は public からの相対パス（GitHub Pages のサブパス対応）
+export default function DecorationPhoto({
+  src,
+  alt,
+  className = '',
+  style: inlineStyle,
+  mouseDepth,
+  depth,
+  floatPhase,
+  loading,
+  dataAnim,
+}) {
   return (
-    <div className={`${style.orb} ${className}`} aria-hidden="true">
-      <Image loader={({ src }) => src} src={photo.src} alt={photo.alt} fill sizes="240px" />
+    <div
+      className={`${style.orb} ${className}`}
+      style={inlineStyle}
+      data-mdepth={mouseDepth}
+      data-depth={depth}
+      data-float={floatPhase}
+      data-anim={dataAnim ? "" : undefined}
+      data-hero-orb={dataAnim ? "" : undefined}
+    >
+      <Image
+        loader={({ src: imageSrc }) => imageSrc}
+        src={src}
+        alt={alt}
+        width={600}
+        height={600}
+        loading={loading}
+      />
     </div>
   );
 }

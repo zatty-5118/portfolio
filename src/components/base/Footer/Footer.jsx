@@ -1,5 +1,3 @@
-"use client";
-import Link from 'next/link';
 import style from './Footer.module.scss';
 
 const footerLinkList = [
@@ -9,19 +7,18 @@ const footerLinkList = [
   { name: 'GitHub', url: 'https://github.com/zatty-5118/' },
 ];
 
+// 大きな輪郭文字と外部リンク
 export default function Footer() {
   return (
     <footer className={style.footer}>
-        <p className={style.outlineName} aria-hidden="true">zatty</p>
-        <ul className={style.linkList}>
-          {footerLinkList.map((link) => (
-            <li key={link.name}>
-              <Link href={link.url} target="_blank" className={style.footerLink}>
-                {link.name}
-              </Link>
-            </li>
-          ))}
-        </ul>
+      <div className={style.fbig} aria-hidden="true">zatty</div>
+      <div className={style.flinks}>
+        {footerLinkList.map((link) => (
+          <a key={link.name} href={link.url} target="_blank" rel="noopener">
+            {link.name}
+          </a>
+        ))}
+      </div>
     </footer>
   );
 }

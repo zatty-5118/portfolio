@@ -1,39 +1,5 @@
-@import '../../../styles/mixin/mixin';
-
-.footer {
-  position: relative;
-  z-index: 2;
-  padding: 30px 20px 156px;
-  text-align: center;
-  overflow: hidden;
-}
-
-.outlineName {
-  font-family: var(--font-archivo);
-  font-size: clamp(54px, 12vw, 140px);
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: -0.02em;
-  color: transparent;
-  -webkit-text-stroke: 2px var(--footer-base);
-  user-select: none;
-}
-
-.linkList {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 26px;
-  margin-top: 28px;
-}
-
-.footerLink {
-  font-family: var(--font-archivo);
-  font-size: 15px;
-  font-weight: 800;
-  color: var(--ink);
-
-  @include hover {
-    color: var(--accent);
-  }
-}
+.footer{position:relative;z-index:1;text-align:center;padding:30px 20px 156px}
+.footer .fbig{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(54px,11vw,140px);letter-spacing:-.04em;line-height:1;color:transparent;-webkit-text-stroke:2px color-mix(in srgb,var(--accent) calc(30% + var(--deep)*48%),var(--footer-base));transition:-webkit-text-stroke-color 1s;opacity:calc(.6 + var(--deep)*.4)}
+.footer .flinks{display:flex;gap:26px;justify-content:center;margin-top:26px;font-weight:900;flex-wrap:wrap}
+.footer .flinks a{padding:10px 4px;min-height:40px;display:inline-flex;align-items:center;text-decoration:none}
+.footer .flinks a:hover{text-decoration:underline}

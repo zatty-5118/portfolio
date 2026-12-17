@@ -1,215 +1,443 @@
 "use client";
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import style from './PortfolioApp.module.scss';
 import Header from '../../base/Header/Header.jsx';
 import Footer from '../../base/Footer/Footer.jsx';
+import Background from '../../base/Background/Background.jsx';
+import Loader from '../../module/Loader/Loader.jsx';
+import Modal from '../../module/Modal/Modal.jsx';
 import WorkList from '../WorkList/WorkList.jsx';
 import AboutMe from '../AboutMe/AboutMe.jsx';
 import SkillList from '../SkillList/SkillList.jsx';
 import Numbers from '../Numbers/Numbers.jsx';
 import NewsList from '../NewsList/NewsList.jsx';
+import { fallbackNewsList } from '../NewsList/data/newsData.js';
+import {
+  EASE,
+  EASE2,
+  isFinePointer,
+  isReducedMotion,
+  popExtras,
+} from '../../module/Reveal/animation.js';
 
-// ページごとのテーマ色。ライト／ダークでアクセントが切り替わる
-const pageList = [
-  {
-    id: 'works',
-    label: 'Works',
-    outlineWord: 'WORKS',
-    light: { accent: '#1d9bf0', accent2: '#ff4785', tint: '#e8f4fe', tint2: '#ffeef5' },
-    dark: { accent: '#38b6ff', accent2: '#ff6fa5', tint: '#12283d', tint2: '#33182a' },
-  },
-  {
-    id: 'profile',
-    label: 'Profile',
-    outlineWord: 'PROFILE',
-    light: { accent: '#10a070', accent2: '#1d9bf0', tint: '#e6f7ef', tint2: '#eef6ff' },
-    dark: { accent: '#2fd598', accent2: '#38b6ff', tint: '#0f2b22', tint2: '#12283d' },
-  },
-  {
-    id: 'skills',
-    label: 'Skills',
-    outlineWord: 'SKILLS',
-    light: { accent: '#7050f0', accent2: '#1d9bf0', tint: '#efeaff', tint2: '#e8f4fe' },
-    dark: { accent: '#9a7bff', accent2: '#38b6ff', tint: '#211a3d', tint2: '#12283d' },
-  },
-  {
-    id: 'numbers',
-    label: 'Numbers',
-    outlineWord: 'NUMBERS',
-    light: { accent: '#f08a1d', accent2: '#7050f0', tint: '#fff3e2', tint2: '#efeaff' },
-    dark: { accent: '#ffb04d', accent2: '#9a7bff', tint: '#33220f', tint2: '#211a3d' },
-  },
-  {
-    id: 'news',
-    label: 'News',
-    outlineWord: 'NEWS',
-    light: { accent: '#ff4785', accent2: '#f5a623', tint: '#ffeef5', tint2: '#fff6e0' },
-    dark: { accent: '#ff6fa5', accent2: '#ffc04d', tint: '#33182a', tint2: '#33270f' },
-  },
-];
+const pageIdList = ['works', 'profile', 'skills', 'numbers', 'news'];
+const pageBackgroundWord = {
+  works: 'WORKS',
+  profile: 'PROFILE',
+  skills: 'SKILLS',
+  numbers: 'NUMBERS',
+  news: 'NEWS',
+};
 
-// ページ切り替え・背景・テーマをまとめて管理する
-export default function PortfolioApp({ newsList = [] }) {
+// Notion の日付（YYYY-MM-DD）を表示形式（YYYY/MM/DD）に揃える
+function normalizeNewsList(newsList) {
+  if (!newsList || newsList.length === 0) return fallbackNewsList;
+  return newsList.map((news) => ({
+    date: String(news.date).replace(/-/g, '/'),
+    category: news.category,
+    title: news.title,
+  }));
+}
+
+function isInView(element, margin = 0) {
+  const rect = element.getBoundingClientRect();
+  return rect.bottom > -margin && rect.top < window.innerHeight + margin && rect.height > 0;
+}
+
+// サイト全体の統括。ページ切替・背景・出現アニメーション・モーダルを束ねる
+export default function PortfolioApp({ newsList: notionNewsList }) {
+  const newsList = useMemo(() => normalizeNewsList(notionNewsList), [notionNewsList]);
   const [currentPage, setCurrentPage] = useState('works');
-  const [transitionPhase, setTransitionPhase] = useState('idle');
-  // 初期表示はシステム設定によらずライト固定
-  const [mode, setMode] = useState('light');
-  const [scrollDepth, setScrollDepth] = useState(0);
-  const [outlineFontSize, setOutlineFontSize] = useState(120);
-  const [isLoaderLeaving, setIsLoaderLeaving] = useState(false);
-  const [isLoaderGone, setIsLoaderGone] = useState(false);
-  const outlineWordRef = useRef(null);
-  const transitionTimerRef = useRef(null);
-  const scrollDepthRef = useRef(0);
+  const [navPage, setNavPage] = useState('works');
+  const [isDark, setIsDark] = useState(false);
+  const [selectedWork, setSelectedWork] = useState(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const activePage = pageList.find((page) => page.id === currentPage) || pageList[0];
-  const theme = mode === 'dark' ? activePage.dark : activePage.light;
+  const rootRef = useRef(null);
+  const mainRef = useRef(null);
+  const headerRef = useRef(null);
+  const progressRef = useRef(null);
+  const scrollHintRef = useRef(null);
+  const sectionRefs = useRef({});
+  const currentPageRef = useRef('works');
+  const isTransitioningRef = useRef(false);
+  const isModalOpenRef = useRef(false);
+  const revealObserverRef = useRef(null);
 
-  const handleSelectPage = useCallback(
-    (nextPage) => {
-      if (nextPage === currentPage) {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        return;
-      }
-      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (prefersReducedMotion) {
-        setCurrentPage(nextPage);
-        window.scrollTo(0, 0);
-        return;
-      }
-      window.clearTimeout(transitionTimerRef.current);
-      setTransitionPhase('leaving');
-      transitionTimerRef.current = window.setTimeout(() => {
-        setCurrentPage(nextPage);
-        window.scrollTo(0, 0);
-        setTransitionPhase('entering');
-        transitionTimerRef.current = window.setTimeout(() => setTransitionPhase('idle'), 650);
-      }, 360);
-    },
-    [currentPage]
-  );
-
-  // オープニングのローダー。少し見せてから上へ抜ける
-  useEffect(() => {
-    const leaveTimer = window.setTimeout(() => setIsLoaderLeaving(true), 520);
-    const goneTimer = window.setTimeout(() => setIsLoaderGone(true), 520 + 760);
-    return () => {
-      window.clearTimeout(leaveTimer);
-      window.clearTimeout(goneTimer);
-    };
+  const pageElements = useCallback((page) => {
+    const section = sectionRefs.current[page];
+    if (!section) return [];
+    return Array.from(section.querySelectorAll('[data-anim]')).filter(
+      (element) => getComputedStyle(element).display !== 'none'
+    );
   }, []);
 
-  // スクロール量で背景の濃さを変える。値はなめらかに追従させる
-  useEffect(() => {
-    let animationFrameId;
-    const updateScrollDepth = () => {
-      const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const targetDepth = scrollableHeight > 0 ? Math.min(window.scrollY / scrollableHeight, 1) : 0;
-      const currentDepth = scrollDepthRef.current;
-      const nextDepth = currentDepth + (targetDepth - currentDepth) * 0.12;
-      scrollDepthRef.current = Math.abs(targetDepth - nextDepth) < 0.001 ? targetDepth : nextDepth;
-      setScrollDepth(scrollDepthRef.current);
-      animationFrameId = requestAnimationFrame(updateScrollDepth);
-    };
-    animationFrameId = requestAnimationFrame(updateScrollDepth);
-    return () => cancelAnimationFrame(animationFrameId);
-  }, [currentPage]);
+  // 画面外の要素は隠しておき、入ってきたら出現させる
+  const armReveals = useCallback(
+    (page) => {
+      if (isReducedMotion() || !revealObserverRef.current) return;
+      pageElements(page).forEach((element) => {
+        if (element.dataset.done || element.hasAttribute('data-work-card-anim')) return;
+        if (isInView(element, 40)) return;
+        element.classList.add('pre');
+        revealObserverRef.current.observe(element);
+      });
+    },
+    [pageElements]
+  );
 
-  useEffect(() => {
-    document.documentElement.style.setProperty('--scrollbar-color', theme.accent);
-  }, [theme.accent]);
+  const activatePage = useCallback(
+    (page) => {
+      currentPageRef.current = page;
+      // 直後に要素の位置を測るため、表示切替を同期的に反映する
+      flushSync(() => setCurrentPage(page));
+      document.body.dataset.theme = page;
+      pageElements(page).forEach((element) => {
+        element.getAnimations().forEach((animation) => animation.cancel());
+      });
+      window.scrollTo(0, 0);
+      if (progressRef.current) progressRef.current.style.width = '0%';
+    },
+    [pageElements]
+  );
 
-  // 背景の線文字を画面幅から左右8pxずつ空けた幅いっぱいに合わせる
-  useEffect(() => {
-    const fitOutlineWord = () => {
-      const element = outlineWordRef.current;
-      if (!element) return;
-      const targetWidth = window.innerWidth - 16;
-      const currentWidth = element.scrollWidth;
-      if (currentWidth > 0) {
-        setOutlineFontSize((previousSize) => {
-          const nextSize = Math.floor((previousSize * targetWidth) / currentWidth);
-          return Math.max(Math.min(nextSize, 420), 40);
+  const goToPage = useCallback(
+    (page) => {
+      if (page === currentPageRef.current) {
+        window.scrollTo({ top: 0, behavior: isReducedMotion() ? 'auto' : 'smooth' });
+        return;
+      }
+      if (isTransitioningRef.current) return;
+      setNavPage(page);
+      if (isReducedMotion()) {
+        activatePage(page);
+        return;
+      }
+      isTransitioningRef.current = true;
+      const direction =
+        pageIdList.indexOf(page) > pageIdList.indexOf(currentPageRef.current) ? 1 : -1;
+      const outgoing = pageElements(currentPageRef.current).filter((element) =>
+        isInView(element, 60)
+      );
+      outgoing.forEach((element, index) => {
+        element.animate(
+          [
+            { opacity: 1, translate: '0px 0px', rotate: '0deg', scale: '1', filter: 'blur(0)' },
+            {
+              opacity: 0,
+              translate: `${direction * -130}px -54px`,
+              rotate: `${direction * -3.6}deg`,
+              scale: '.93',
+              filter: 'blur(10px)',
+            },
+          ],
+          {
+            duration: 540,
+            delay: Math.min(index, 14) * 34,
+            easing: EASE2,
+            fill: 'forwards',
+          }
+        );
+      });
+      // 背景の線文字は遷移中も消さず常時表示する（単語の差し替えは activate 内）
+      window.setTimeout(() => {
+        activatePage(page);
+        const incoming = pageElements(page).filter((element) => isInView(element, 80));
+        incoming.slice(0, 22).forEach((element, index) => {
+          const delay = Math.min(index, 16) * 52;
+          element.classList.remove('pre');
+          element.dataset.done = '1';
+          element.animate(
+            [
+              {
+                opacity: 0,
+                translate: `${direction * 110}px 74px`,
+                rotate: `${direction * 3.2}deg`,
+                scale: '.94',
+                filter: 'blur(9px)',
+              },
+              {
+                opacity: 1,
+                translate: `${direction * -8}px -6px`,
+                rotate: `${direction * -0.7}deg`,
+                scale: '1.008',
+                filter: 'blur(0)',
+                offset: 0.74,
+              },
+              { opacity: 1, translate: '0px 0px', rotate: '0deg', scale: '1', filter: 'blur(0)' },
+            ],
+            { duration: 900, delay, easing: EASE, fill: 'backwards' }
+          );
+          popExtras(element, delay);
         });
+        armReveals(page);
+        window.setTimeout(() => {
+          isTransitioningRef.current = false;
+        }, 950);
+      }, 620);
+    },
+    [activatePage, armReveals, pageElements]
+  );
+
+  const handleToggleMode = useCallback(() => {
+    setIsDark((previous) => {
+      const next = !previous;
+      const root = document.documentElement;
+      root.classList.add('mode-anim');
+      root.dataset.mode = next ? 'dark' : 'light';
+      const themeColor = document.getElementById('themeColor');
+      if (themeColor) themeColor.setAttribute('content', next ? '#0b1020' : '#fbfcfe');
+      window.setTimeout(() => root.classList.remove('mode-anim'), 520);
+      return next;
+    });
+  }, []);
+
+  const handleOpenWork = useCallback((work, index, triggerImage) => {
+    setSelectedWork({ work, index, triggerImage });
+  }, []);
+
+  const handleModalOpenChange = useCallback((isOpen) => {
+    isModalOpenRef.current = isOpen;
+    setIsModalOpen(isOpen);
+  }, []);
+
+  // 初期化: テーマ・出現オブザーバ・イントロ・フレームループ
+  useEffect(() => {
+    document.documentElement.dataset.mode = 'light';
+    document.body.dataset.theme = 'works';
+    const reduced = isReducedMotion();
+    const fine = isFinePointer();
+
+    revealObserverRef.current = new IntersectionObserver(
+      (entries) => {
+        const batch = entries.filter((entry) => entry.isIntersecting);
+        batch.forEach((entry, index) => {
+          const element = entry.target;
+          revealObserverRef.current.unobserve(element);
+          if (element.dataset.done) return;
+          element.dataset.done = '1';
+          element.classList.remove('pre');
+          if (reduced) return;
+          const delay = Math.min(index, 10) * 70;
+          element.animate(
+            [
+              {
+                opacity: 0,
+                translate: '0px 64px',
+                rotate: `${index % 2 ? 2.4 : -2.4}deg`,
+                scale: '.955',
+                filter: 'blur(7px)',
+              },
+              {
+                opacity: 1,
+                translate: '0px -5px',
+                rotate: `${index % 2 ? -0.6 : 0.6}deg`,
+                scale: '1.006',
+                filter: 'blur(0)',
+                offset: 0.74,
+              },
+              { opacity: 1, translate: '0px 0px', rotate: '0deg', scale: '1', filter: 'blur(0)' },
+            ],
+            { duration: 880, delay, easing: EASE, fill: 'backwards' }
+          );
+          popExtras(element, delay);
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -6% 0px' }
+    );
+    armReveals('works');
+
+    // ローダーが抜けるタイミングでヒーローを出す
+    let introTimer;
+    if (!reduced) {
+      introTimer = window.setTimeout(() => {
+        const root = rootRef.current;
+        if (!root) return;
+        const stage = root.querySelector('[data-hero-stage]');
+        if (stage) {
+          stage.animate(
+            [
+              { opacity: 0, scale: '.86', filter: 'blur(8px)' },
+              { opacity: 1, scale: '1', filter: 'blur(0)' },
+            ],
+            { duration: 900, delay: 140, easing: EASE, fill: 'backwards' }
+          );
+        }
+        root.querySelectorAll('[data-hero-orb]').forEach((element, index) => {
+          element.animate(
+            [
+              { opacity: 0, scale: '.3' },
+              { opacity: 1, scale: '1' },
+            ],
+            { duration: 750, delay: 300 + index * 110, easing: EASE, fill: 'backwards' }
+          );
+        });
+      }, 520);
+    }
+
+    // マウス位置（パララックス用）
+    let mouseX = 0;
+    let mouseY = 0;
+    let targetMouseX = 0;
+    let targetMouseY = 0;
+    const handleMouseMove = (event) => {
+      targetMouseX = (event.clientX / window.innerWidth - 0.5) * 2;
+      targetMouseY = (event.clientY / window.innerHeight - 0.5) * 2;
+    };
+    if (fine && !reduced) {
+      window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    }
+
+    const handleScroll = () => {
+      if (scrollHintRef.current) {
+        scrollHintRef.current.style.opacity = window.scrollY > 90 ? '0' : '1';
+      }
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (progressRef.current) {
+        progressRef.current.style.width = `${max > 0 ? (window.scrollY / max) * 100 : 0}%`;
       }
     };
-    fitOutlineWord();
-    const timerId = window.setTimeout(fitOutlineWord, 60);
-    window.addEventListener('resize', fitOutlineWord);
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(fitOutlineWord);
-    }
-    return () => {
-      window.clearTimeout(timerId);
-      window.removeEventListener('resize', fitOutlineWord);
-    };
-  }, [currentPage, outlineFontSize]);
+    window.addEventListener('scroll', handleScroll, { passive: true });
 
-  const renderPage = () => {
-    if (currentPage === 'profile') return <AboutMe />;
-    if (currentPage === 'skills') return <SkillList />;
-    if (currentPage === 'numbers') return <Numbers newsList={newsList} />;
-    if (currentPage === 'news') return <NewsList newsList={newsList} />;
-    return <WorkList />;
+    // フレームループ: 背景の濃さ・パララックス・浮遊・画像の視差
+    let lastScrollY = window.scrollY;
+    let velocity = 0;
+    let deepCurrent = 0;
+    let deepShown = -1;
+    let frameId;
+    const frame = (time) => {
+      frameId = requestAnimationFrame(frame);
+      if (isModalOpenRef.current) {
+        lastScrollY = window.scrollY;
+        return;
+      }
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const deepTarget = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      deepCurrent = reduced ? deepTarget : deepCurrent + (deepTarget - deepCurrent) * 0.085;
+      if (Math.abs(deepTarget - deepCurrent) < 0.0015) deepCurrent = deepTarget;
+      if (
+        Math.abs(deepCurrent - deepShown) >= 0.004 ||
+        (deepCurrent === deepTarget && deepShown !== deepCurrent)
+      ) {
+        deepShown = deepCurrent;
+        document.documentElement.style.setProperty('--deep', deepCurrent.toFixed(4));
+      }
+      mouseX += (targetMouseX - mouseX) * 0.055;
+      mouseY += (targetMouseY - mouseY) * 0.055;
+      if (reduced) return;
+      const deltaY = window.scrollY - lastScrollY;
+      lastScrollY = window.scrollY;
+      velocity += (Math.max(-1, Math.min(1, deltaY / 46)) - velocity) * 0.09;
+      if (Math.abs(velocity) < 0.002) velocity = 0;
+      document.documentElement.style.setProperty('--vel', velocity.toFixed(3));
+
+      const root = rootRef.current;
+      if (!root) return;
+      root.querySelectorAll('[data-bg-depth]').forEach((element) => {
+        const depth = Number(element.dataset.bgDepth);
+        element.style.transform = `translate3d(${-mouseX * depth}px, ${-mouseY * depth * 0.7}px, 0)`;
+      });
+      const section = sectionRefs.current[currentPageRef.current];
+      if (!section) return;
+      if (currentPageRef.current === 'works' && window.scrollY < window.innerHeight * 1.2) {
+        const stage = section.querySelector('[data-hero-stage]');
+        if (stage) {
+          stage.style.transform = `rotateY(${mouseX * 7}deg) rotateX(${-mouseY * 6}deg) translate3d(${mouseX * 16}px, ${mouseY * 12}px, 0)`;
+        }
+        section.querySelectorAll('[data-hero-orb]').forEach((element, index) => {
+          const depth = Number(element.dataset.mdepth);
+          const float = Math.sin(time / 1400 + index * 1.7) * 9;
+          element.style.transform = `translate3d(${mouseX * depth}px, ${mouseY * depth * 0.75 + float}px, 0)`;
+        });
+      }
+      const floatValues = new Map();
+      section.querySelectorAll('[data-float]').forEach((element) => {
+        floatValues.set(
+          element,
+          Math.sin(time / 1600 + Number(element.dataset.float) * 2.1) * 8
+        );
+      });
+      const viewportHeight = window.innerHeight;
+      section.querySelectorAll('[data-depth]').forEach((element) => {
+        const rect = element.getBoundingClientRect();
+        if (rect.bottom < -240 || rect.top > viewportHeight + 240) return;
+        const offset =
+          (rect.top + rect.height / 2 - viewportHeight / 2) * Number(element.dataset.depth);
+        const floatY = floatValues.get(element) || 0;
+        element.style.transform = `translate3d(0, ${offset + floatY}px, 0)`;
+      });
+      section.querySelectorAll('[data-work-image]').forEach((image) => {
+        const card = image.closest('[data-work-card]');
+        if (!card) return;
+        const rect = card.getBoundingClientRect();
+        if (rect.bottom < 0 || rect.top > viewportHeight) return;
+        const progress = (rect.top + rect.height / 2 - viewportHeight / 2) / viewportHeight;
+        image.style.transform = `scale(1.1) translateY(${progress * -20}px)`;
+      });
+    };
+    frameId = requestAnimationFrame(frame);
+
+    return () => {
+      window.clearTimeout(introTimer);
+      window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('scroll', handleScroll);
+      cancelAnimationFrame(frameId);
+      if (revealObserverRef.current) revealObserverRef.current.disconnect();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const sectionClassName = (page) =>
+    `${style.page} ${currentPage === page ? style.isActive : ''}`;
+  const setSectionRef = (page) => (element) => {
+    sectionRefs.current[page] = element;
   };
 
   return (
-    <div
-      className={`${style.portfolioApp} ${mode === 'dark' ? style.dark : ''}`}
-      data-mode={mode}
-      style={{
-        '--accent': theme.accent,
-        '--accent2': theme.accent2,
-        '--tint': theme.tint,
-        '--tint2': theme.tint2,
-        '--scroll-depth': scrollDepth,
-      }}
-    >
-      {!isLoaderGone && (
-        <div className={`${style.loader} ${isLoaderLeaving ? style.loaderLeaving : ''}`} aria-hidden="true">
-          <p className={style.loaderName}>
-            {'zatty'.split('').map((letter, index) => (
-              <span key={index} style={{ animationDelay: `${index * 60}ms` }}>{letter}</span>
-            ))}
-          </p>
-        </div>
-      )}
-
-      <div className={style.background} aria-hidden="true">
-        <span className={`${style.blob} ${style.blobTop}`} />
-        <span className={`${style.blob} ${style.blobBottom}`} />
-        <span className={style.dotGrid} />
-        <span className={style.verticalRules} />
-        <span
-          ref={outlineWordRef}
-          className={style.outlineWord}
-          style={{ fontSize: `${outlineFontSize}px` }}
-        >
-          {activePage.outlineWord}
-        </span>
-        <span className={style.progressBar} style={{ transform: `scaleX(${scrollDepth})` }} />
-      </div>
-
-      <Header
-        pageList={pageList}
-        currentPage={currentPage}
-        onSelectPage={handleSelectPage}
-        mode={mode}
-        onToggleMode={() => setMode((previousMode) => (previousMode === 'light' ? 'dark' : 'light'))}
+    <div ref={rootRef}>
+      <Loader />
+      <Background
+        word={pageBackgroundWord[currentPage]}
+        isModalOpen={isModalOpen}
+        progressRef={progressRef}
       />
-
-      <main
-        className={`${style.pageMain} ${
-          transitionPhase === 'leaving'
-            ? style.pageLeaving
-            : transitionPhase === 'entering'
-              ? style.pageEntering
-              : ''
-        }`}
-      >
-        {renderPage()}
-        <Footer />
+      <Header
+        headerRef={headerRef}
+        navPage={navPage}
+        onSelectPage={goToPage}
+        isDark={isDark}
+        onToggleMode={handleToggleMode}
+      />
+      <main className={style.main} ref={mainRef}>
+        <section className={sectionClassName('works')} ref={setSectionRef('works')}>
+          <WorkList
+            isActive={currentPage === 'works'}
+            onOpenWork={handleOpenWork}
+            scrollHintRef={scrollHintRef}
+          />
+        </section>
+        <section className={sectionClassName('profile')} ref={setSectionRef('profile')}>
+          <AboutMe />
+        </section>
+        <section className={sectionClassName('skills')} ref={setSectionRef('skills')}>
+          <SkillList />
+        </section>
+        <section className={sectionClassName('numbers')} ref={setSectionRef('numbers')}>
+          <Numbers newsList={newsList} />
+        </section>
+        <section className={sectionClassName('news')} ref={setSectionRef('news')}>
+          <NewsList newsList={newsList} />
+        </section>
       </main>
+      <Footer />
+      <Modal
+        selected={selectedWork}
+        onClose={() => setSelectedWork(null)}
+        onOpenChange={handleModalOpenChange}
+        mainRef={mainRef}
+        headerRef={headerRef}
+      />
     </div>
   );
 }

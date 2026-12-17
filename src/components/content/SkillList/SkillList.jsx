@@ -1,128 +1,117 @@
 "use client";
-import { useMemo, useState } from 'react';
+import { useRef, useState } from 'react';
 import Image from 'next/image';
 import style from './SkillList.module.scss';
+import appStyle from '../PortfolioApp/PortfolioApp.module.scss';
 import PageHeading from '../../module/PageHeading/PageHeading.jsx';
-import Reveal from '../../module/Reveal/Reveal.jsx';
-import { skillData } from './data/skillData.js';
+import FilterChips from '../../module/FilterChips/FilterChips.jsx';
+import Stars from '../../module/Stars/Stars.jsx';
+import { skillData, skillGroups, skillCategoryColors } from './data/skillData.js';
+import { EASE, isReducedMotion, popExtras } from '../../module/Reveal/animation.js';
 
-// 17カテゴリを5つのグループへまとめる（5 / 6 / 13 / 8 / 6 種）
-export const skillGroupList = [
-  { id: 'frontend', label: 'フロントエンド', sectionIdList: ['frontend'] },
-  { id: 'libraryFramework', label: 'ライブラリ・フレームワーク', sectionIdList: ['library', 'framework'] },
-  {
-    id: 'development',
-    label: '開発まわり',
-    sectionIdList: ['version', 'devTool', 'package', 'execute', 'hosting', 'project', 'chatTool'],
-  },
-  { id: 'designCmsAi', label: 'デザイン・CMS・AI', sectionIdList: ['designTool', 'cms', 'aiTool'] },
-  { id: 'other', label: 'その他', sectionIdList: ['ui', 'backend', 'baas', 'os'] },
-];
-
-const rateLabelList = [
+const legendList = [
   { stars: '☆☆☆', label: '学習予定 / 学習中' },
   { stars: '★☆☆', label: '基礎理解＋既存改修中心' },
   { stars: '★★☆', label: '実務・制作で使える' },
   { stars: '★★★', label: '設計意識＋自走できる' },
 ];
 
-function StarRating({ rateNumber }) {
-  return (
-    <span className={style.stars} aria-label={`習熟度 星${rateNumber}つ`}>
-      {'★'.repeat(rateNumber)}
-      <span className={style.emptyStars}>{'★'.repeat(3 - rateNumber)}</span>
-    </span>
-  );
-}
-
+// スキル一覧。グループで絞り込むとカードが回転しながら現れる
 export default function SkillList() {
-  const [selectedGroup, setSelectedGroup] = useState('all');
+  const [selectedGroupIndex, setSelectedGroupIndex] = useState(0);
+  const cardRefs = useRef([]);
+  const selectedGroup = skillGroups[selectedGroupIndex];
 
-  // 全スキルに通し番号 S.01〜 と所属カテゴリ名を付ける
-  const allSkillList = useMemo(() => {
-    let skillIndex = 0;
-    return skillData.flatMap((section) =>
-      section.items.map((item) => {
-        skillIndex += 1;
-        const group = skillGroupList.find((candidate) =>
-          candidate.sectionIdList.includes(section.id)
+  const isShown = (skill) =>
+    !selectedGroup.categories || selectedGroup.categories.includes(skill.category);
+
+  const handleSelectGroup = (groupIndex) => {
+    setSelectedGroupIndex(groupIndex);
+    if (isReducedMotion()) return;
+    const categories = skillGroups[groupIndex].categories;
+    requestAnimationFrame(() => {
+      let shownCount = 0;
+      skillData.forEach((skill, index) => {
+        const element = cardRefs.current[index];
+        if (!element) return;
+        const show = !categories || categories.includes(skill.category);
+        if (!show) return;
+        element.classList.remove('pre');
+        element.dataset.done = '1';
+        const delay = Math.min(shownCount, 14) * 38;
+        element.animate(
+          [
+            {
+              opacity: 0,
+              transform:
+                'perspective(900px) rotateY(-38deg) translateZ(-160px) translateY(30px) rotate(-3deg)',
+            },
+            {
+              opacity: 1,
+              transform:
+                'perspective(900px) rotateY(6deg) translateZ(0) translateY(-4px) rotate(.8deg)',
+              offset: 0.74,
+            },
+            {
+              opacity: 1,
+              transform: 'perspective(900px) rotateY(0) translateZ(0) translateY(0) rotate(0deg)',
+            },
+          ],
+          { duration: 680, delay, easing: EASE, fill: 'backwards' }
         );
-        return {
-          ...item,
-          number: `S.${String(skillIndex).padStart(2, '0')}`,
-          categoryLabel: section.heading,
-          groupId: group ? group.id : 'other',
-        };
-      })
-    );
-  }, []);
-
-  const visibleSkillList =
-    selectedGroup === 'all'
-      ? allSkillList
-      : allSkillList.filter((item) => item.groupId === selectedGroup);
+        popExtras(element, delay);
+        shownCount += 1;
+      });
+    });
+  };
 
   return (
-    <section className={style.skillList}>
-      <div className="wrap">
-        <Reveal>
-          <PageHeading numberLabel="03 — SKILLS" title="Skills" description="スキル一覧・全38種" />
-        </Reveal>
-
-        <Reveal>
-          <ul className={style.rateGuide}>
-            {rateLabelList.map((rateItem) => (
-              <li key={rateItem.label}>
-                <span className={style.stars}>{rateItem.stars}</span>
-                <span>{rateItem.label}</span>
-              </li>
-            ))}
-          </ul>
-        </Reveal>
-
-        <div className={style.filterList} role="group" aria-label="グループで絞り込む">
-          <button
-            type="button"
-            className={`${style.filterButton} ${selectedGroup === 'all' ? style.active : ''}`}
-            onClick={() => setSelectedGroup('all')}
-          >
-            すべて
-          </button>
-          {skillGroupList.map((group) => (
-            <button
-              key={group.id}
-              type="button"
-              className={`${style.filterButton} ${selectedGroup === group.id ? style.active : ''}`}
-              onClick={() => setSelectedGroup(group.id)}
-            >
-              {group.label}
-            </button>
-          ))}
-        </div>
-
-        <ul className={style.skillGrid}>
-          {visibleSkillList.map((item, index) => (
-            <li key={item.key}>
-              <Reveal delay={(index % 2) * 70} className={style.cardReveal}>
-                <article className={style.skillCard}>
-                  <span className={style.skillNumber}>{item.number}</span>
-                  <span className={style.categoryChip}>{item.categoryLabel}</span>
-                  <div className={style.skillHead}>
-                    <span className={style.iconFrame}>
-                      <Image loader={({ src }) => src} src={item.icon} alt={item.alt} />
-                    </span>
-                    <div>
-                      <h3>{item.title}</h3>
-                      <StarRating rateNumber={Number(item.rate)} />
-                    </div>
-                  </div>
-                  {item.description && <p className={style.description}>{item.description}</p>}
-                </article>
-              </Reveal>
-            </li>
-          ))}
-        </ul>
+    <div className={appStyle.wrap}>
+      <PageHeading
+        numberLabel="03 — SKILLS"
+        title="Skills"
+        description="スキル一覧・全38種"
+      />
+      <div className={`${style.legend} rise`} data-anim>
+        {legendList.map((legend) => (
+          <span key={legend.label}>
+            <b>{legend.stars}</b>
+            {legend.label}
+          </span>
+        ))}
       </div>
-    </section>
+      <FilterChips
+        labelList={skillGroups.map((group) => group.label)}
+        selectedIndex={selectedGroupIndex}
+        onSelect={handleSelectGroup}
+      />
+      <div className={style.skillGrid}>
+        {skillData.map((skill, index) => (
+          <article
+            key={skill.name}
+            className={`${style.skill} ${isShown(skill) ? '' : style.isHidden}`}
+            data-anim
+            data-pop="skill"
+            style={{ '--sc': skillCategoryColors[skill.category] || '#888' }}
+            ref={(element) => {
+              cardRefs.current[index] = element;
+            }}
+          >
+            <span className={style.snum}>S.{`0${index + 1}`.slice(-2)}</span>
+            <div className={style.catg}>{skill.category}</div>
+            <div className={style.top}>
+              <span className={style.ic} data-pop-target="skillIcon">
+                <Image loader={({ src }) => src} src={skill.icon} alt="" loading="lazy" />
+              </span>
+              <div>
+                <h3>{skill.name}</h3>
+                <Stars count={skill.level - 1} label={`レベル${skill.level}`} />
+              </div>
+            </div>
+            <p>{skill.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
   );
 }

@@ -1,5 +1,6 @@
 import { Archivo, Zen_Kaku_Gothic_New } from "next/font/google";
 import GoogleTagManager from '../components/base/GoogleTagManager/GoogleTagManager.jsx';
+import '../styles/global.scss';
 
 const archivo = Archivo({
   subsets: ["latin"],
@@ -14,10 +15,13 @@ const zenKakuGothicNew = Zen_Kaku_Gothic_New({
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="ja" className={`${archivo.variable} ${zenKakuGothicNew.variable}`}>
+    <html
+      lang="ja"
+      data-mode="light"
+      className={`${archivo.variable} ${zenKakuGothicNew.variable}`}
+    >
       <head>
         <link rel="icon" href="favicon.ico" />
-        <link rel="stylesheet" href="css/depth.css" />
         <meta name="theme-color" id="themeColor" content="#fbfcfe" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -25,7 +29,7 @@ export default function RootLayout({ children }) {
         <meta property="og:image" content="https://raw.githubusercontent.com/zatty-5118/portfolio/main/public/images/ogImage.jpg" />
         <GoogleTagManager />
       </head>
-      <body>
+      <body data-theme="works">
         {children}
       </body>
     </html>

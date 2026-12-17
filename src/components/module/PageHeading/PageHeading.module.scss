@@ -1,51 +1,6 @@
-@import '../../../styles/mixin/mixin';
-
-.pageHeading {
-  margin-bottom: 56px;
-}
-
-.numberLabel {
-  font-family: var(--font-archivo);
-  font-size: 14px;
-  font-weight: 800;
-  letter-spacing: 0.18em;
-  color: var(--accent);
-  margin-bottom: 14px;
-}
-
-.titleRow {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 20px;
-
-  h2 {
-    font-family: var(--font-archivo);
-    font-size: clamp(46px, 7vw, 84px);
-    font-weight: 900;
-    line-height: 1;
-    letter-spacing: -0.03em;
-    color: var(--ink);
-  }
-}
-
-.description {
-  text-align: right;
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--sub);
-  padding-bottom: 10px;
-  white-space: nowrap;
-
-  @media (max-width: 860px) {
-    white-space: normal;
-    font-size: 13px;
-  }
-}
-
-.rule {
-  border: none;
-  height: 2px;
-  margin-top: 20px;
-  background: linear-gradient(to right, var(--accent), var(--ink));
-}
+.secHead{display:flex;align-items:baseline;gap:20px;flex-wrap:wrap;margin-bottom:56px;perspective:900px}
+.secHead .no{font-family:Archivo,sans-serif;font-weight:900;font-size:14px;letter-spacing:.18em;color:var(--accent);transition:color 1s}
+.secHead h2{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(46px,7vw,84px);letter-spacing:-.03em;line-height:1}
+.secHead .rule{flex:1;height:2px;background:linear-gradient(90deg,var(--accent),var(--ink));min-width:40px;transform-origin:left;border-radius:2px}
+.secHead h2 .ch{display:inline-block;will-change:transform}
+.secHead p{font-weight:700;color:var(--sub);font-size:15px}

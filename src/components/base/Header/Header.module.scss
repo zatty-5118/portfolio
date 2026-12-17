@@ -1,155 +1,30 @@
-@import '../../../styles/mixin/mixin';
-
-.header {
-  position: relative;
-  z-index: 50;
-}
-
-.logo {
-  position: fixed;
-  top: 18px;
-  left: 34px;
-  z-index: 60;
-  height: 56px;
-  text-align: left;
-
-  img {
-    height: 56px;
-    width: auto;
-    display: block;
-    filter: var(--logo-filter, none);
-  }
-
-  @include hover {
-    opacity: 0.65;
-  }
-
-  @media (max-width: 860px) {
-    top: 12px;
-    left: 16px;
-    height: 32px;
-
-    img {
-      height: 32px;
-    }
-  }
-}
-
-// ライト／ダーク切替トグル
-.modeToggle {
-  position: fixed;
-  top: 18px;
-  right: 34px;
-  z-index: 60;
-  width: 88px;
-  height: 40px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  backdrop-filter: blur(6px);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 12px;
-  font-size: 16px;
-  line-height: 1;
-
-  .sunIcon {
-    color: var(--accent);
-    position: relative;
-    z-index: 1;
-  }
-
-  .moonIcon {
-    color: var(--sub);
-    position: relative;
-    z-index: 1;
-  }
-
-  .modeKnob {
-    position: absolute;
-    top: 4px;
-    left: 4px;
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--accent), var(--accent2));
-    transition: transform 0.45s cubic-bezier(0.22, 1.2, 0.36, 1);
-  }
-
-  &.dark .modeKnob {
-    transform: translateX(48px);
-  }
-
-  @media (max-width: 860px) {
-    top: 12px;
-    right: 16px;
-    width: 80px;
-    height: 38px;
-
-    .modeKnob {
-      width: 28px;
-      height: 28px;
-    }
-
-    &.dark .modeKnob {
-      transform: translateX(42px);
-    }
-  }
-}
-
-// 下部中央のピル型メニュー
-.menu {
-  position: fixed;
-  bottom: 18px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 60;
-  display: flex;
-  align-items: center;
-  padding: 5px;
-  border-radius: 999px;
-  border: 1px solid var(--nav-border);
-  background: var(--nav-bg);
-  backdrop-filter: blur(2px);
-  box-shadow: 0 18px 44px rgba(20, 20, 20, 0.14);
-
-  @media (max-width: 860px) {
-    bottom: 12px;
-    width: calc(100vw - 24px);
-    max-width: 520px;
-    justify-content: space-between;
-  }
-}
-
-.selectedPill {
-  position: absolute;
-  top: 5px;
-  bottom: 5px;
-  border-radius: 999px;
-  background: var(--pill-bg);
-  transition: left 0.55s cubic-bezier(0.22, 1.2, 0.36, 1), width 0.55s cubic-bezier(0.22, 1.2, 0.36, 1), opacity 0.3s;
-}
-
-.menuButton {
-  position: relative;
-  z-index: 1;
-  padding: 10px 17px;
-  min-height: 40px;
-  border-radius: 999px;
-  font-family: var(--font-archivo);
-  font-size: 14.5px;
-  font-weight: 800;
-  color: var(--ink);
-  white-space: nowrap;
-
-  &.active {
-    color: var(--pill-ink);
-  }
-
-  @media (max-width: 860px) {
-    padding: 10px 8px;
-    font-size: min(12.5px, 3.4vw);
-    flex: 1;
-  }
+.header{position:fixed;inset:0;z-index:90;pointer-events:none}
+.header>*{pointer-events:auto}
+.logo{position:absolute;top:18px;left:34px;padding:2px;min-height:44px;text-align:left;transition:transform .5s var(--ease)}
+.logo:hover{transform:rotate(-2deg) translateY(-2px)}
+.logo img{height:56px;width:auto;filter:var(--logo-filter) drop-shadow(0 10px 18px rgba(102,153,204,.35))}
+.nav{position:absolute;left:50%;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%);display:flex;background:var(--nav-bg);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);border:1px solid var(--nav-border);border-radius:999px;padding:5px;box-shadow:0 14px 34px rgba(20,20,40,.10)}
+.nav .pill{position:absolute;top:5px;left:5px;height:calc(100% - 10px);background:var(--pill-bg);border-radius:999px;transition:transform .55s var(--ease),width .55s var(--ease);z-index:0}
+.nav button{position:relative;z-index:1;padding:10px 17px;min-height:40px;border-radius:999px;font-family:Archivo,sans-serif;font-weight:800;font-size:14.5px;transition:color .35s}
+.nav button.isOn{color:var(--pill-ink)}
+.modeToggle{position:absolute;top:18px;right:34px;width:88px;height:40px;border-radius:999px;background:var(--nav-bg);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);border:1px solid var(--nav-border);box-shadow:0 14px 34px rgba(20,20,40,.10);transition:transform .45s var(--ease)}
+.modeToggle:hover{transform:translateY(-2px)}
+.modeToggle:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.modeToggle .mtIcon{position:absolute;top:50%;width:17px;height:17px;transform:translateY(-50%);color:var(--sub);pointer-events:none}
+.modeToggle .mtSun{left:10px}
+.modeToggle .mtMoon{right:10px}
+.modeToggle .mtKnob{position:absolute;top:4px;left:4px;width:30px;height:30px;border-radius:50%;background:linear-gradient(120deg,var(--accent) 0%,var(--accent) 45%,color-mix(in srgb,var(--accent) 42%,transparent) 100%);box-shadow:0 8px 18px color-mix(in srgb,var(--accent) 42%,transparent);transition:transform .55s var(--ease),background 1s;display:flex;align-items:center;justify-content:center;color:#fff;pointer-events:none}
+.modeToggle .mtKnob svg{position:absolute;width:16px;height:16px;transition:opacity .35s,transform .55s var(--ease)}
+.modeToggle .mtKnob .kMoon{opacity:0;transform:rotate(-70deg) scale(.6)}
+:global(html[data-mode="dark"]) .modeToggle .mtKnob{transform:translateX(48px)}
+:global(html[data-mode="dark"]) .modeToggle .mtKnob .kSun{opacity:0;transform:rotate(70deg) scale(.6)}
+:global(html[data-mode="dark"]) .modeToggle .mtKnob .kMoon{opacity:1;transform:none}
+@media (max-width:860px){
+  .logo{top:12px;left:16px}
+  .logo img{height:32px}
+  .modeToggle{top:12px;right:16px;width:80px;height:38px}
+  .modeToggle .mtKnob{width:28px;height:28px}
+  :global(html[data-mode="dark"]) .modeToggle .mtKnob{transform:translateX(42px)}
+  .nav{bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:calc(100vw - 24px);max-width:520px;justify-content:space-between}
+  .nav button{padding:9px 3px;font-size:min(12.5px,3.4vw);flex:1;min-width:0}
 }
