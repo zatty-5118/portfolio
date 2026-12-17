@@ -1,53 +1,39 @@
 import style from './SkillChart.module.scss';
-import { skillData } from '../../content/SkillList/data/skillData.js';
+import { skillData, skillGroups, skillCategoryColors } from '../../content/SkillList/data/skillData.js';
 
-// 既存カテゴリを5項目に集約する
-const chartGroupList = [
+// レーダーチャート用のグループ。開発まわりからバックエンドだけ独立させる
+const radarGroupList = [
+  { label: 'フロントエンド', categories: ['フロントエンド'] },
+  { label: 'ライブラリ・\nフレームワーク', categories: ['ライブラリ', 'フレームワーク'] },
   {
-    label: 'フロントエンド',
-    color: '#1d9bf0',
-    categories: ['フロントエンド', 'ライブラリ', 'フレームワーク', 'UIツール'],
+    label: '開発まわり',
+    categories: ['バージョン管理', '開発環境', 'パッケージ管理', '実行環境', 'ホスティング', 'BaaS', 'UIツール'],
   },
-  { label: 'デザイン', color: '#d6336c', categories: ['デザインツール'] },
-  {
-    label: 'バックエンド',
-    color: '#f08a1d',
-    categories: [
-      'バックエンド',
-      'BaaS',
-      'CMS',
-      '実行環境',
-      'ホスティング',
-      'バージョン管理',
-      '開発環境',
-      'パッケージ管理',
-    ],
-  },
-  { label: 'AI', color: '#5f3dc4', categories: ['AIツール'] },
-  {
-    label: 'タスク管理',
-    color: '#1971c2',
-    categories: ['プロジェクト管理', 'チャットツール', 'OS'],
-  },
+  { label: 'バックエンド', categories: ['バックエンド'] },
+  { label: 'デザイン・\nCMS・AI', categories: ['デザインツール', 'CMS', 'AIツール'] },
+  { label: 'その他', categories: ['OS', 'プロジェクト管理', 'チャットツール'] },
 ];
 
-// 星の数ごとの色（★3〜☆）
-const levelColorList = ['#f5a623', '#1d9bf0', '#10a070', '#c9c9c9'];
-const levelLabelList = ['★★★', '★★☆', '★☆☆', '☆☆☆'];
-
-// 左は項目別の平均習熟度レーダーチャート、
-// 右は項目別の習熟度分布（星ごとの件数）の積み上げバー
+// 左はグループ別の平均習熟度レーダーチャート（項目名と平均を表示）、
+// 右はカテゴリ別の平均習熟度バー
 export default function SkillChart() {
-  const groupList = chartGroupList.map((group) => {
+  const groupList = radarGroupList.map((group) => {
     const skillList = skillData.filter((skill) => group.categories.includes(skill.category));
     const average =
       skillList.reduce((sum, skill) => sum + (skill.level - 1), 0) / skillList.length;
-    const levelCountList = [4, 3, 2, 1].map(
-      (level) => skillList.filter((skill) => skill.level === level).length
-    );
-    return { ...group, average, count: skillList.length, levelCountList };
+    return { ...group, average, count: skillList.length };
   });
-  const maxCount = Math.max(...groupList.map((group) => group.count));
+
+  const categoryList = Object.keys(skillCategoryColors)
+    .map((category) => {
+      const skillList = skillData.filter((skill) => skill.category === category);
+      if (skillList.length === 0) return null;
+      const average =
+        skillList.reduce((sum, skill) => sum + (skill.level - 1), 0) / skillList.length;
+      return { category, average, count: skillList.length, color: skillCategoryColors[category] };
+    })
+    .filter(Boolean)
+    .sort((a, b) => b.average - a.average);
 
   const center = 150;
   const radius = 82;
@@ -69,11 +55,11 @@ export default function SkillChart() {
     <div className={`${style.chartCard} rise`} data-anim>
       <div className={style.chartHead}>
         <span className={style.chartChip}>SKILL CHART</span>
-        <span className={style.chartNote}>5項目に集約した平均習熟度と習熟度分布</span>
+        <span className={style.chartNote}>グループ別・カテゴリ別の平均習熟度（★3満点）</span>
       </div>
       <div className={style.chartGrid}>
         <div className={style.radarWrap}>
-          <svg viewBox="-25 0 350 300" className={style.radar} role="img" aria-label="項目別スキルレーダーチャート">
+          <svg viewBox="-40 0 380 300" className={style.radar} role="img" aria-label="グループ別スキルレーダーチャート">
             {[1, 2, 3].map((level) => (
               <polygon
                 key={level}
@@ -91,54 +77,33 @@ export default function SkillChart() {
               const [labelX, labelY] = pointAt(index, 3.55);
               return (
                 <g key={group.label}>
-                  <circle cx={x} cy={y} r="4.5" fill="#fff" stroke={group.color} strokeWidth="2.5" />
+                  <circle cx={x} cy={y} r="4.5" className={style.radarDot} />
                   <text x={labelX} y={labelY - 4} textAnchor={labelAnchor(index)} className={style.radarLabel}>
-                    {group.label}
+                    {group.label.split('\n').map((line, lineIndex) => (
+                      <tspan key={line} x={labelX} dy={lineIndex === 0 ? (group.label.includes('\n') ? -13 : 0) : 15}>
+                        {line}
+                      </tspan>
+                    ))}
                   </text>
                   <text x={labelX} y={labelY + 13} textAnchor={labelAnchor(index)} className={style.radarValue}>
-                    ★{group.average.toFixed(1)}
+                    ★{group.average.toFixed(1)}・{group.count}種
                   </text>
                 </g>
               );
             })}
           </svg>
         </div>
-        <div>
-          <ul className={style.barList}>
-            {groupList.map((group) => (
-              <li key={group.label}>
-                <span className={style.barLabel} style={{ color: group.color }}>
-                  {group.label}
-                </span>
-                <span className={style.barTrack} style={{ width: `${(group.count / maxCount) * 100}%` }}>
-                  {group.levelCountList.map((count, levelIndex) =>
-                    count > 0 ? (
-                      <span
-                        key={levelIndex}
-                        className={style.barSegment}
-                        style={{
-                          width: `${(count / group.count) * 100}%`,
-                          background: levelColorList[levelIndex],
-                        }}
-                      >
-                        {count}
-                      </span>
-                    ) : null
-                  )}
-                </span>
-                <b className={style.barValue}>{group.count}種</b>
-              </li>
-            ))}
-          </ul>
-          <ul className={style.levelLegend}>
-            {levelLabelList.map((label, index) => (
-              <li key={label}>
-                <span className={style.legendSwatch} style={{ background: levelColorList[index] }} />
-                {label}
-              </li>
-            ))}
-          </ul>
-        </div>
+        <ul className={style.barList}>
+          {categoryList.map((item) => (
+            <li key={item.category} style={{ '--bc': item.color }}>
+              <span className={style.barLabel}>{item.category}</span>
+              <span className={style.barTrack}>
+                <span className={style.barFill} style={{ width: `${(item.average / 3) * 100}%` }} />
+              </span>
+              <b className={style.barValue}>★{item.average.toFixed(1)}</b>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   );

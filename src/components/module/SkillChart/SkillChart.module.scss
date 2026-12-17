@@ -5,23 +5,26 @@
 .chartNote{font-size:13px;font-weight:700;color:var(--sub)}
 .chartGrid{display:grid;grid-template-columns:minmax(320px,440px) 1fr;gap:36px;align-items:center}
 .radarWrap{display:flex;justify-content:center}
-.radar{width:min(340px,84vw);height:auto}
+.radar{width:min(360px,88vw);height:auto}
 .radarGrid{fill:none;stroke:var(--line);stroke-width:1}
 .radarAxis{stroke:var(--line);stroke-width:1}
 .radarArea{fill:color-mix(in srgb,var(--accent) 24%,transparent);stroke:var(--accent);stroke-width:2.5;stroke-linejoin:round}
+.radarDot{fill:var(--surface-solid);stroke:var(--accent);stroke-width:2.5}
 .radarLabel{font-size:13px;font-weight:900;fill:var(--ink)}
 .radarValue{font-size:12px;font-weight:900;fill:var(--amber)}
-.barList{list-style:none;display:flex;flex-direction:column;gap:18px}
-.barList li{display:flex;align-items:center;gap:14px;min-width:0}
-.barLabel{flex:0 0 104px;font-size:13.5px;font-weight:900;white-space:nowrap}
-.barTrack{display:flex;height:26px;border-radius:999px;overflow:hidden;background:var(--surface-soft);min-width:60px}
-.barSegment{display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:900;min-width:0}
-.barValue{flex:0 0 44px;font-size:13px;font-weight:900;color:var(--sub)}
-.levelLegend{list-style:none;display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;font-size:12.5px;font-weight:700;color:var(--sub)}
-.levelLegend li{display:flex;align-items:center;gap:7px}
-.legendSwatch{width:14px;height:14px;border-radius:4px}
+.barList{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px 28px}
+.barList li{display:flex;align-items:center;gap:12px;min-width:0}
+.barLabel{flex:0 0 108px;font-size:12.5px;font-weight:900;color:color-mix(in srgb,var(--bc) var(--cat-pct),var(--ink));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.barTrack{flex:1;height:12px;border-radius:999px;background:color-mix(in srgb,var(--bc) 12%,var(--surface-soft));overflow:hidden}
+.barFill{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--bc),color-mix(in srgb,var(--bc) 55%,#fff))}
+.barValue{flex:0 0 44px;font-size:13px;font-weight:900;color:var(--amber)}
 @media (max-width:860px){
-  .chartCard{padding:22px 20px}
-  .chartGrid{grid-template-columns:1fr;gap:24px}
-  .barLabel{flex-basis:92px}
+  .chartCard{padding:22px 18px}
+  .chartGrid{grid-template-columns:1fr;gap:20px}
+  /* スマホでも2列のまま詰めて、縦の高さを抑える */
+  .barList{gap:9px 12px}
+  .barList li{gap:6px}
+  .barLabel{flex:0 0 80px;font-size:10.5px}
+  .barTrack{height:10px}
+  .barValue{flex-basis:34px;font-size:11px}
 }
