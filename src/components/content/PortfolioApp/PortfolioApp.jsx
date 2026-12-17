@@ -410,25 +410,31 @@ export default function PortfolioApp({ newsList: notionNewsList }) {
         onToggleMode={handleToggleMode}
       />
       <main className={style.main} ref={mainRef}>
-        <section className={sectionClassName('works')} ref={setSectionRef('works')}>
-          <WorkList
-            isActive={currentPage === 'works'}
-            onOpenWork={handleOpenWork}
-            scrollHintRef={scrollHintRef}
-          />
-        </section>
-        <section className={sectionClassName('profile')} ref={setSectionRef('profile')}>
-          <AboutMe />
-        </section>
-        <section className={sectionClassName('skills')} ref={setSectionRef('skills')}>
-          <SkillList />
-        </section>
-        <section className={sectionClassName('numbers')} ref={setSectionRef('numbers')}>
-          <Numbers newsList={newsList} />
-        </section>
-        <section className={sectionClassName('news')} ref={setSectionRef('news')}>
-          <NewsList newsList={newsList} />
-        </section>
+        {currentPage === 'works' && (
+          <section className={sectionClassName('works')} ref={setSectionRef('works')}>
+            <WorkList isActive onOpenWork={handleOpenWork} scrollHintRef={scrollHintRef} />
+          </section>
+        )}
+        {currentPage === 'profile' && (
+          <section className={sectionClassName('profile')} ref={setSectionRef('profile')}>
+            <AboutMe />
+          </section>
+        )}
+        {currentPage === 'skills' && (
+          <section className={sectionClassName('skills')} ref={setSectionRef('skills')}>
+            <SkillList />
+          </section>
+        )}
+        {currentPage === 'numbers' && (
+          <section className={sectionClassName('numbers')} ref={setSectionRef('numbers')}>
+            <Numbers newsList={newsList} />
+          </section>
+        )}
+        {currentPage === 'news' && (
+          <section className={sectionClassName('news')} ref={setSectionRef('news')}>
+            <NewsList newsList={newsList} />
+          </section>
+        )}
       </main>
       <Footer />
       <Modal
