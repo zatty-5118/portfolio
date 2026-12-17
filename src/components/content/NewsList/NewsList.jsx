@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import style from './NewsList.module.scss';
 import PageHeading from '../../module/PageHeading/PageHeading.jsx';
 import Reveal from '../../module/Reveal/Reveal.jsx';
+import { fallbackNewsList } from './data/newsData.js';
 
 const pageSize = 10;
 
@@ -21,7 +22,8 @@ function formatDate(dateText) {
 }
 
 // newsList はサーバー側（page.jsx）で Notion から取得した配列
-export default function NewsList({ newsList = [] }) {
+export default function NewsList({ newsList: notionNewsList = [] }) {
+  const newsList = notionNewsList.length > 0 ? notionNewsList : fallbackNewsList;
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [visibleCount, setVisibleCount] = useState(pageSize);
 
@@ -94,7 +96,7 @@ export default function NewsList({ newsList = [] }) {
               className={style.moreButton}
               onClick={() => setVisibleCount((count) => count + pageSize)}
             >
-              もっと見る ＋10件
+              もっと見る
             </button>
           </div>
         )}

@@ -4,7 +4,7 @@ import gptdoc from '/public/images/workList/thumbnail/gptdoc.jpg';
 import storybook from '/public/images/workList/thumbnail/storybook.jpg';
 import sentchat from '/public/images/workList/thumbnail/sentchat.jpg';
 
-// 作品データ。説明文・期間・技術は既存の WorkList の記載を引き継いでいる
+// 作品データ。文言は本体デザインの記載どおり
 export const workData = [
   {
     id: 'portfolio',
@@ -17,10 +17,8 @@ export const workData = [
     image: portfolio,
     color: '#2b3a55',
     subColor: '#1d9bf0',
-    description:
-      'このサイトの原点です。制作物・スキル・ニュースをまとめた、Next.jsベースのポートフォリオとして2024年4月に開設しました。業務では使っていないNext.jsをアウトプットするために使用しました。シンプル且つ素早く目的の情報にたどり着けるよう作成しました。SSGでビルドしているため、next/imageの代わりにsquooshを使ってwebpに変換してます。「News List」はNotion APIを使い、表示させています。',
-    period: '2024/4/3～2024/4/10',
-    stackList: ['HTML', 'Sass(SCSS)', 'Next.js', 'Swiper', 'notion'],
+    description: 'このサイトの原点です。制作物・スキル・ニュースをまとめた、Next.jsベースのポートフォリオとして2024年4月に開設しました。',
+    stackList: ['Next.js', 'SSG', 'GitHub'],
     url: 'https://zatty-5118.github.io/portfolio/',
     status: 'open',
     stepList: [
@@ -29,16 +27,15 @@ export const workData = [
         text: 'Next.jsの環境構築から、SSGで静的ページを生成する構成で開設しました。',
       },
       {
-        title: 'コンテンツの実装',
-        text: '制作物・スキル・ニュースの各セクションをコンポーネント分割して実装し、ニュースはNotion APIから取得する形にしました。',
+        title: '情報の整理',
+        text: 'Work Listに制作期間を追加するなど、作品の見せ方と情報量のバランスを調整しました。',
       },
       {
-        title: '公開と継続的な更新',
-        text: 'GitHub Pagesへ公開し、その後も作品やスキルの追加に合わせて更新を続けています。',
+        title: 'リニューアルと更新',
+        text: '2024年9月と2025年3月にデザインをリニューアルし、スキルと制作物を継続して更新しています。',
       },
     ],
-    challenge:
-      'SSG構成のため画像最適化をそのまま使えず、squooshでwebpへ変換して軽量化する運用にしました。目的の情報へ素早くたどり着ける導線を意識しています。',
+    challenge: '制作物・スキル・ニュースと情報が増えるほど、一覧の見通しと更新のしやすさの両立が難しくなります。スキルは自己評価の粒度を揃え、初めて見る人にも伝わる形に整えることを意識しました。',
   },
   {
     id: 'blog',
@@ -46,33 +43,30 @@ export const workData = [
     arrowColor: '#1d9bf0',
     number: 'W.02',
     buttonLabel: 'ブログ',
-    category: 'BLOG — WEB SITE',
+    category: 'BLOG — BLOG',
     title: "zatty's Blog",
     image: blog,
     color: '#1d9bf0',
     subColor: '#10a070',
-    description:
-      '日々の出来事を気ままに発信するブログです。ブログの記事はmicroCMSで書いています。フロントエンド周りはAstro.jsを使い、API経由でブログの記事を取得して表示させています。',
-    period: '2024/4/5～2024/4/15',
-    stackList: ['HTML', 'Sass(SCSS)', 'JavaScript', 'Astro.js', 'microCMS', 'notion'],
+    description: 'Astro.jsとNotion APIを活用したブログです。2024年4月に開設し、旅行記や技術記事を投稿しています。',
+    stackList: ['Astro.js', 'Notion API', '記事検索'],
     url: 'https://zatty-5118.github.io/blog/',
     status: 'open',
     stepList: [
       {
-        title: '技術選定',
-        text: '記事管理はmicroCMS、フロントエンドはAstro.jsという組み合わせで構成を決めました。',
+        title: 'Notionを記事管理に',
+        text: '記事はNotionで書き、Notion API経由で取得してAstro.jsで静的ページを生成する構成にしました。',
       },
       {
-        title: '記事取得と表示の実装',
-        text: 'API経由で記事を取得し、一覧と記事ページを静的生成する形で実装しました。',
+        title: 'デザインリニューアル',
+        text: '2024年9月と2025年3月にデザインを刷新し、写真の多い旅行記でも読みやすいレイアウトにしました。',
       },
       {
-        title: '公開と運用',
-        text: '公開後は記事の追加に合わせて、表示や導線の調整を続けています。',
+        title: '記事検索の追加',
+        text: '記事が増えてきた2025年8月に検索機能を追加し、過去記事を探しやすくしました。',
       },
     ],
-    challenge:
-      'CMSとフロントエンドを分離した構成のため、APIレスポンスの形に合わせたデータ整形と、記事が増えても破綻しない一覧の作りに気を配りました。',
+    challenge: 'Notionのデータ構造をブログ表示用に整える変換と、写真の多い旅行記でも表示が重くならない工夫に苦労しました。更新が面倒にならない仕組みにすることが、続けるための一番の設計でした。',
   },
   {
     id: 'gptdoc',
@@ -80,33 +74,29 @@ export const workData = [
     arrowColor: '#10a070',
     number: 'W.03',
     buttonLabel: 'GPT出力制御プロジェクト',
-    category: 'DOCUMENT — WEB SITE',
-    title: 'GPT出力制御プロジェクト',
+    category: 'GPT CONTROL — AI PROJECT',
+    title: "GPT出力制御プロジェクト",
     image: gptdoc,
     color: '#10a070',
     subColor: '#0ea5b7',
-    description:
-      '本ページは、ChatGPTを用いた創作出力の制御構造を設計・検証した記録をまとめたものです。出力内容の再現性を高めるため、独自のテンプレート制御・照合ルール・ループ構造を設計し、実際のプロンプト例や比較結果を通じて、構造設計の効果を可視化しています。',
-    period: '2025/4/1～2025/4/20',
-    stackList: ['HTML', 'CSS', 'Javascript'],
-    url: 'https://zatty-5118.github.io/gpt-doc/',
-    status: 'open',
+    description: 'GPTの出力制御に取り組んだプロジェクトです。再現性の高いプロンプト設計や、出力特性を理解した制御手法を扱っています。',
+    stackList: ['ChatGPT', 'プロンプト設計', 'AI'],
+    status: 'closed',
     stepList: [
       {
-        title: '制御構造の設計',
-        text: '出力の再現性を高めるため、テンプレート制御・照合ルール・ループ構造を設計しました。',
+        title: '出力特性の把握',
+        text: '同じ指示でも出力が揺れる条件を洗い出し、どこが不安定なのかを切り分けました。',
       },
       {
-        title: '検証と比較',
-        text: '実際のプロンプト例を用いて、構造を入れた場合と入れない場合の出力を比較しました。',
+        title: 'プロンプト設計',
+        text: '条件を言語化し、意図した形式で返ってくるようプロンプトの構造を組み立てました。',
       },
       {
-        title: '記録の公開',
-        text: '設計と検証結果を読み物としてまとめ、ページとして公開しました。',
+        title: '再現性の検証',
+        text: '繰り返し実行して結果のばらつきを確認し、安定するまで調整を重ねました。',
       },
     ],
-    challenge:
-      '抽象的な制御の考え方を、プロンプト例と比較結果で具体的に伝える構成にすることが難所でした。',
+    challenge: '相手が確率的に動くぶん、「たまたま上手くいった」と「再現できる」の区別が難しく、検証の回し方そのものを設計する必要がありました。出力特性を理解したうえで制御する姿勢が、業務効率化にも活きています。',
   },
   {
     id: 'storybook',
@@ -114,33 +104,30 @@ export const workData = [
     arrowColor: '#ff4785',
     number: 'W.04',
     buttonLabel: 'Storybook',
-    category: 'UI CATALOG — WEB SITE',
+    category: 'STORYBOOK — UI CATALOG',
     title: "zatty's Storybook",
     image: storybook,
     color: '#ff4785',
     subColor: '#f5a623',
-    description:
-      'Vite×React×Storybookで作成したUIコンポーネントのカタログ集です。開発やデザインの効率化を目的として、ViteとReact、Storybookを活用して開発された再利用可能なUIコンポーネントを一覧で紹介しています。各コンポーネントは用途や動作が視覚的に確認できます。',
-    period: '2025/7/11～2025/7/30',
-    stackList: ['HTML', 'Sass(SCSS)', 'JavaScript', 'React', 'Vite', 'Storybook'],
+    description: 'Vite × React × Storybookで作成したUIカタログ集です。2025年7月に公開しました。',
+    stackList: ['Vite', 'React', 'Storybook'],
     url: 'https://zatty-5118.github.io/storybook/',
     status: 'open',
     stepList: [
       {
-        title: '環境構築',
-        text: 'ViteとReact、Storybookを組み合わせた開発環境を構築しました。',
+        title: 'コンポーネントの切り出し',
+        text: 'UIを再利用できる単位に切り分け、Reactコンポーネントとして整理しました。',
       },
       {
-        title: 'コンポーネントの実装',
-        text: '再利用可能なUIコンポーネントを実装し、Storybook上で用途や動作を確認できる形にしました。',
+        title: 'カタログ化',
+        text: 'Storybookに状態のバリエーションを並べ、見た目を確認しながら開発できる形にしました。',
       },
       {
-        title: 'カタログとして公開',
-        text: 'コンポーネントの一覧として公開し、開発やデザインの効率化に使える形にまとめました。',
+        title: '公開と振り返り',
+        text: '2025年7月に公開し、整備の過程はブログ記事「個人開発でUIカタログを整備した話」にもまとめました。',
       },
     ],
-    challenge:
-      'コンポーネント単体で完結する設計と、状態の違いを視覚的に確認できるストーリーの用意に気を配りました。',
+    challenge: '切り分ける粒度が細かすぎると管理が煩雑になり、粗すぎると再利用できません。実装とカタログの内容がずれないよう、コンポーネントの責務を意識して設計しました。',
   },
   {
     id: 'sentchat',
@@ -148,32 +135,28 @@ export const workData = [
     arrowColor: '#7050f0',
     number: 'W.05',
     buttonLabel: 'SentChat',
-    category: 'CHAT APP — WEB APP',
-    title: 'SentChat',
+    category: 'SENTCHAT — WEB APP',
+    title: "SentChat",
     image: sentchat,
     color: '#7050f0',
     subColor: '#1d9bf0',
-    description:
-      'LINE風UIで選択式のやり取りができるチャットアプリです。Firebase認証（Google/GitHub対応）とFirestoreを活用し、Cloudflareでデプロイしています。マイページでは回答履歴をグラフ化し、自分の傾向を直感的に把握できます。',
-    period: '2025/8/10～2025/9/12',
-    stackList: ['HTML', 'Sass(SCSS)', 'JavaScript', 'Next.js', 'Firebase', 'Firestore', 'Cloudflare'],
-    url: 'https://sentchat-app.pages.dev/login',
-    status: 'open',
+    description: 'チャットをテーマにしたWebアプリケーションです。会話の流れを中心に据えたUIづくりに取り組みました。',
+    stackList: ['Webアプリ', 'UI設計', 'JavaScript'],
+    status: 'closed',
     stepList: [
       {
-        title: '認証とデータ基盤',
-        text: 'Firebase認証（Google/GitHub対応）とFirestoreで、ログインとデータ保存の土台を作りました。',
+        title: 'チャットUIの設計',
+        text: 'メッセージの流れが一目で追えるレイアウトと、入力まわりの導線を設計しました。',
       },
       {
-        title: 'チャットUIの実装',
-        text: 'LINE風UIで選択式のやり取りができる画面を実装しました。',
+        title: '送受信の実装',
+        text: '送信から表示までの流れを実装し、会話が途切れない操作感を目指しました。',
       },
       {
-        title: 'グラフ化とデプロイ',
-        text: 'マイページで回答履歴をグラフ化し、Cloudflareへデプロイして公開しました。',
+        title: '表示の調整',
+        text: '長い文章や連続した投稿でも崩れないよう、吹き出しと余白のバランスを整えました。',
       },
     ],
-    challenge:
-      '認証・データ保存・画面遷移が絡むアプリのため、ログイン状態に応じた表示の切り替えと、回答履歴の集計方法に気を配りました。',
+    challenge: 'チャットは単純に見えて、入力・表示・スクロール位置の連携が少しずれるだけで使いにくくなります。会話のリズムを邪魔しない細部——余白や行間、送信直後の見え方——の調整に時間をかけました。',
   },
 ];

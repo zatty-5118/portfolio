@@ -5,7 +5,7 @@ export const profileSummary =
 export const profileCardList = [
   {
     number: 'P.01',
-    label: 'NICKNAME',
+    label: 'NAME',
     title: 'ニックネーム',
     color: '#1d9bf0',
     subColor: '#7050f0',
@@ -13,7 +13,7 @@ export const profileCardList = [
   },
   {
     number: 'P.02',
-    label: 'HOMETOWN',
+    label: 'ORIGIN',
     title: '出身地',
     color: '#10a070',
     subColor: '#0ea5b7',
@@ -45,7 +45,7 @@ export const profileCardList = [
   },
   {
     number: 'P.06',
-    label: 'DEV TOOLS',
+    label: 'TOOLS',
     title: '開発ツール',
     color: '#f08a1d',
     subColor: '#e05252',
@@ -53,7 +53,7 @@ export const profileCardList = [
   },
   {
     number: 'P.07',
-    label: 'DESIGN TOOLS',
+    label: 'DESIGN',
     title: 'デザインツール',
     color: '#d6336c',
     subColor: '#7050f0',
@@ -81,7 +81,7 @@ export const hobbyList = [
     color: '#0ea5a4',
     subColor: '#0a6e8c',
     rotation: 1.1,
-    keyword: 'ハワイと宮古島',
+    keyword: 'ハワイ × 宮古島',
     description: '好きな旅先はハワイと宮古島です！好きなビーチは「カイルアビーチ」と「与那覇前浜ビーチ」です！',
   },
   {
@@ -92,7 +92,7 @@ export const hobbyList = [
     color: '#65a30d',
     subColor: '#2e7d32',
     rotation: 1.3,
-    keyword: '小学校1年生',
+    keyword: '小学1年生から',
     description: '小学校1年生の頃から続けている大好きなスポーツです。',
   },
   {
@@ -103,7 +103,7 @@ export const hobbyList = [
     color: '#3b82c4',
     subColor: '#274b9f',
     rotation: -1,
-    keyword: '中級レベル',
+    keyword: '中級コース',
     description: '中級レベルのコースまでなら転ばずに滑れます。',
   },
   {
@@ -114,7 +114,7 @@ export const hobbyList = [
     color: '#f08a1d',
     subColor: '#b23c17',
     rotation: -1.2,
-    keyword: 'エアブラシ',
+    keyword: 'エアブラシ塗装',
     description: 'エアブラシで塗装も行います。',
   },
   {
@@ -125,7 +125,7 @@ export const hobbyList = [
     color: '#7050f0',
     subColor: '#33156e',
     rotation: 1.5,
-    keyword: 'アクションゲームとRPG',
+    keyword: 'アクション × RPG',
     description: '好きなジャンルはアクションゲームとRPGです。',
   },
 ];

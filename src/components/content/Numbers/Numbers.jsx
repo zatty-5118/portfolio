@@ -46,19 +46,19 @@ function CountUpNumber({ targetNumber }) {
 }
 
 const processList = [
-  { title: 'デザインカンプ', text: 'ページのデザインカンプを作成するところから担当します。' },
-  { title: 'コーディング', text: 'HTML・CSS・JavaScriptやフレームワークで実装します。' },
-  { title: 'テスト', text: '表示や動作を確認し、公開前の品質を担保します。' },
-  { title: '公開・運用', text: '公開まで一貫して担当し、その後の更新にも対応します。' },
+  { title: 'デザインカンプ', text: 'Adobe XDやFigmaでレイアウトを組み、Illustrator・Photoshopで素材を整えるところから始めます。' },
+  { title: 'コーディング', text: 'HTML・CSS・Sass・JavaScriptを土台に、ReactやAstro.js、Next.jsでページを組み立てます。' },
+  { title: 'テスト', text: 'レスポンシブ表示や動作を確認し、見た目と使い勝手のずれを潰してから公開に進みます。' },
+  { title: '公開・運用', text: 'GitHub PagesやCloudflare Pagesで公開し、更新履歴を残しながら少しずつ育てていきます。' },
 ];
 
 const milestoneList = [
-  { date: '2024/04', title: "zatty's Portfolio 開設", text: 'Next.jsベースのポートフォリオを公開しました。' },
-  { date: '2024/04', title: "zatty's Blog 開設", text: 'Astro.jsとmicroCMSでブログを公開しました。' },
-  { date: '2025/04', title: 'GPT出力制御プロジェクト', text: 'ChatGPTの出力制御構造を設計・検証して公開しました。' },
-  { date: '2025/07', title: "zatty's Storybook", text: 'UIコンポーネントのカタログ集を公開しました。' },
-  { date: '2025/08', title: 'SentChat', text: 'Firebaseを使ったチャットアプリを公開しました。' },
-  { date: '—', title: 'デザインリニューアル 4回', text: 'ポートフォリオのデザインを繰り返し見直してきました。' },
+  { date: '2024.04', title: 'ポートフォリオとブログを開設', text: 'ポートフォリオは2024年4月10日、ブログは2024年4月15日に開設しました。' },
+  { date: '2024.09', title: '両サイトのデザインをリニューアル', text: 'ブログは9月27日、ポートフォリオは9月30日にデザインを刷新しました。' },
+  { date: '2025.03', title: '両サイトのデザインを再びリニューアル', text: 'ブログは3月16日、ポートフォリオは3月18日に刷新。デザインリニューアルは合計4回です。' },
+  { date: '2025.07', title: 'Storybookを公開', text: 'Vite × React × StorybookのUIカタログを2025年7月31日に公開しました。' },
+  { date: '2025.08', title: 'ブログに記事検索機能を追加', text: '記事が増えてきたタイミングで、過去記事を探せる検索機能を2025年8月7日に追加しました。' },
+  { date: '2026.12.03', title: '最新の更新', text: 'Newsページに記録された最新の更新は、Blogの「ANAフライングホヌでハワイへ！ワイキキを満喫した初日を投稿しました。」です。' },
 ];
 
 // ニュースが取得できない時の内訳（記録済みの32件分）
@@ -84,9 +84,16 @@ export default function Numbers({ newsList = [] }) {
   const hasNewsData = newsList.length > 0;
   const newsCount = hasNewsData ? newsList.length : 32;
 
+  const rateLabelMap = {
+    3: '★★★ 設計意識＋自走できる',
+    2: '★★☆ 実務・制作で使える',
+    1: '★☆☆ 基礎理解＋既存改修中心',
+    0: '☆☆☆ 学習予定 / 学習中',
+  };
   const rateCountList = useMemo(() => {
     return [3, 2, 1, 0].map((rate) => ({
       rate,
+      label: rateLabelMap[rate],
       count: skillItemList.filter((item) => Number(item.rate) === rate).length,
     }));
   }, [skillItemList]);
@@ -135,8 +142,9 @@ export default function Numbers({ newsList = [] }) {
       number: 'N.01',
       value: 5,
       unit: '件',
+      english: 'WORKS',
       label: '制作物',
-      note: '公開中の作品',
+      note: 'Worksページに掲載している制作物です。うち3件（ポートフォリオ／ブログ／Storybook）は公開中で、リンクから実際に見られます。',
       color: '#2b3a55',
       subColor: '#1d9bf0',
       rotation: -1.1,
@@ -147,8 +155,9 @@ export default function Numbers({ newsList = [] }) {
       number: 'N.02',
       value: skillItemList.length,
       unit: '種',
+      english: 'SKILLS',
       label: 'スキル',
-      note: `${skillData.length}カテゴリ／星3つ ${rateCountList[0].count}種`,
+      note: '17カテゴリに分類して掲載しています。自己評価が最も高い★★★（設計意識＋自走できる）は12種です。',
       color: '#7050f0',
       subColor: '#1d9bf0',
       rotation: 0.8,
@@ -159,8 +168,9 @@ export default function Numbers({ newsList = [] }) {
       number: 'N.03',
       value: newsCount,
       unit: '件',
+      english: 'UPDATES',
       label: '更新履歴',
-      note: 'ニュースとして記録した更新の数',
+      note: '2024年4月10日のポートフォリオ開設から、2026年12月3日の最新更新までをNewsページに記録しています。',
       color: '#ff4785',
       subColor: '#f5a623',
       rotation: -0.7,
@@ -171,8 +181,9 @@ export default function Numbers({ newsList = [] }) {
       number: 'N.04',
       value: 300,
       unit: 'ページ規模',
-      label: 'Astro.jsでの構築',
-      note: 'ブログの静的ページ生成の規模',
+      english: 'PAGES',
+      label: '静的サイト構築',
+      note: 'Astro.jsで0から構築した静的サイトの規模です。SkillsページのAstro.jsの説明に記載しています。',
       color: '#10a070',
       subColor: '#0ea5b7',
       rotation: 1,
@@ -192,7 +203,7 @@ export default function Numbers({ newsList = [] }) {
 
         <Reveal>
           <p className={style.intro}>
-            このサイトに載っている実績を、数字でまとめました。制作物・スキル・更新履歴の件数は、サイト内のデータから集計しています。
+            制作物・スキル・更新履歴など、このサイトに掲載している情報から数えられる数字だけをまとめました。
           </p>
         </Reveal>
 
@@ -210,6 +221,7 @@ export default function Numbers({ newsList = [] }) {
                 >
                   <span className={style.statGhost} aria-hidden="true">{item.ghost}</span>
                   <span className={style.numberChip}>{item.number}</span>
+                  <p className={style.statEnglish}>{item.english}</p>
                   <p className={style.statNumber}>
                     <CountUpNumber targetNumber={item.value} />
                     <span className={style.statUnit}>{item.unit}</span>
@@ -222,21 +234,26 @@ export default function Numbers({ newsList = [] }) {
           ))}
         </ul>
 
+        <Reveal>
+          <div className={style.blockHeading}>
+            <p className={style.blockNumber}>N.05 — SKILLS</p>
+            <h3>スキルの内訳</h3>
+            <p className={style.blockRight}>全38種・17カテゴリ</p>
+          </div>
+        </Reveal>
         <div className={style.barGrid}>
           <Reveal>
             <article className={style.barCard}>
-              <h3>スキルの習熟度別</h3>
+              <h3>習熟度別</h3>
+              <p className={style.barDescription}>Skillsページの自己評価（★の数）で分けた内訳です。</p>
               <ul>
                 {rateCountList.map((item) => (
                   <li key={item.rate}>
-                    <span className={`${style.barLabel} ${style.starLabel}`}>
-                      {'★'.repeat(item.rate)}
-                      <span className={style.emptyStars}>{'★'.repeat(3 - item.rate)}</span>
-                    </span>
+                    <span className={style.barLabel}>{item.label}</span>
                     <span className={style.barTrack}>
                       <span className={style.barFill} style={{ width: `${(item.count / maxRateCount) * 100}%` }} />
                     </span>
-                    <span className={style.barCount}>{item.count}種</span>
+                    <span className={style.barCount}>{item.count}種・{Math.round((item.count / skillItemList.length) * 100)}%</span>
                   </li>
                 ))}
               </ul>
@@ -245,7 +262,8 @@ export default function Numbers({ newsList = [] }) {
 
           <Reveal delay={100}>
             <article className={style.barCard}>
-              <h3>スキルの分野別</h3>
+              <h3>分野別</h3>
+              <p className={style.barDescription}>Skillsページの絞り込みと同じ5分野で分けた内訳です。</p>
               <ul>
                 {groupCountList.map((item) => (
                   <li key={item.label}>
@@ -262,7 +280,8 @@ export default function Numbers({ newsList = [] }) {
 
           <Reveal>
             <article className={style.barCard}>
-              <h3>更新履歴の対象サイト別</h3>
+              <h3>更新履歴の内訳</h3>
+              <p className={style.barDescription}>Newsページに記録された更新を、対象サイト別に分けた内訳です。</p>
               <div className={style.stackedBar} aria-hidden="true">
                 {categoryCountList.map((item) => (
                   <span
@@ -289,7 +308,8 @@ export default function Numbers({ newsList = [] }) {
 
           <Reveal delay={100}>
             <article className={style.barCard}>
-              <h3>更新履歴の年別</h3>
+              <h3>年別の更新件数</h3>
+              <p className={style.barDescription}>Newsページの記録を年ごとに数えた件数です。</p>
               <ul>
                 {yearCountList.map((item) => (
                   <li key={item.year}>
@@ -306,7 +326,11 @@ export default function Numbers({ newsList = [] }) {
         </div>
 
         <Reveal>
-          <h3 className={style.sectionHeading}>これまでの歩み</h3>
+          <div className={style.blockHeading}>
+            <p className={style.blockNumber}>N.06 — UPDATES</p>
+            <h3>更新の記録</h3>
+            <p className={style.blockRight}>全32件（2024.04.10 — 2026.12.03）</p>
+          </div>
         </Reveal>
         <ol className={style.milestoneList}>
           {milestoneList.map((milestone, index) => (
@@ -323,7 +347,11 @@ export default function Numbers({ newsList = [] }) {
         </ol>
 
         <Reveal>
-          <h3 className={style.sectionHeading}>一貫して担当する4工程</h3>
+          <div className={style.blockHeading}>
+            <p className={style.blockNumber}>N.07 — PROCESS</p>
+            <h3>一貫して担当する4工程</h3>
+            <p className={style.blockRight}>デザインから公開まで</p>
+          </div>
         </Reveal>
         <ol className={style.processList}>
           {processList.map((process, index) => (

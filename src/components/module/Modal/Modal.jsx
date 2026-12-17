@@ -79,19 +79,16 @@ export default function Modal({ work, onClose }) {
               <li key={stack}>{stack}</li>
             ))}
           </ul>
-          <p className={style.period}>制作期間：{work.period}</p>
 
           <h4 className={style.sectionTitle}>苦労した点・工夫した点</h4>
           <div className={style.challenge}>
             <p>{work.challenge}</p>
           </div>
 
-          {work.status === 'open' ? (
+          {work.url && (
             <a className={style.siteLink} href={work.url} target="_blank" rel="noreferrer">
               サイトを見る →
             </a>
-          ) : (
-            <span className={style.siteLinkDisabled}>Coming Soon</span>
           )}
         </div>
       </div>

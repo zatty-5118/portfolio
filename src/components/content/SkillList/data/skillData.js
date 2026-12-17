@@ -64,7 +64,7 @@ export const skillData = [
                 key: "sass",
                 icon: sass,
                 alt: "sass アイコン",
-                title: "Sass(SCSS)",
+                title: "Sass (SCSS)",
                 rate: "3",
                 description: "@mixin・@function・変数管理を活用し、再利用性と可読性の高いスタイル設計が可能",
             },

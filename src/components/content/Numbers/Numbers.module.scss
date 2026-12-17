@@ -364,3 +364,43 @@
     width: 104px;
   }
 }
+
+.statEnglish {
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.3em;
+  margin-top: 14px;
+}
+
+.barDescription {
+  font-size: 13.5px;
+  line-height: 1.85;
+  margin-bottom: 18px;
+  opacity: 0.75;
+}
+
+.blockHeading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin: 72px 0 28px;
+
+  h3 {
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 900;
+  }
+}
+
+.blockNumber {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+}
+
+.blockRight {
+  margin-left: auto;
+  font-size: 14px;
+  font-weight: 700;
+  opacity: 0.7;
+}

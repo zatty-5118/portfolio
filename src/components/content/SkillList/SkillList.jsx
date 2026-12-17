@@ -20,10 +20,10 @@ export const skillGroupList = [
 ];
 
 const rateLabelList = [
-  '学習予定/学習中（実装は限定的）',
-  '基礎理解＋既存改修中心',
-  '実務 or 制作で使える、調べつつでも実装できる',
-  '設計意識＋自走（0→1）＋安定して再現できる',
+  { stars: '☆☆☆', label: '学習予定 / 学習中' },
+  { stars: '★☆☆', label: '基礎理解＋既存改修中心' },
+  { stars: '★★☆', label: '実務・制作で使える' },
+  { stars: '★★★', label: '設計意識＋自走できる' },
 ];
 
 function StarRating({ rateNumber }) {
@@ -71,10 +71,10 @@ export default function SkillList() {
 
         <Reveal>
           <ul className={style.rateGuide}>
-            {rateLabelList.map((label, rate) => (
-              <li key={label}>
-                <StarRating rateNumber={rate} />
-                <span>{label}</span>
+            {rateLabelList.map((rateItem) => (
+              <li key={rateItem.label}>
+                <span className={style.stars}>{rateItem.stars}</span>
+                <span>{rateItem.label}</span>
               </li>
             ))}
           </ul>
