@@ -4,6 +4,7 @@ import gptdoc from '/public/images/workList/thumbnail/gptdoc.jpg';
 import storybook from '/public/images/workList/thumbnail/storybook.jpg';
 import sentchat from '/public/images/workList/thumbnail/sentchat.jpg';
 import genshin from '/public/images/workList/thumbnail/genshin.jpg';
+import genshinCardDuel from '/public/images/workList/thumbnail/genshin-card-duel.jpg';
 
 // 制作物データ。文言・色は本体デザインの記載どおり
 // detail はモーダル（制作過程・使った技術・苦労した点）の内容
@@ -140,6 +141,29 @@ export const workData = [
       struggle: "キャラ・武器・聖遺物とデータ量が多いため、登録と検索のしやすさ、データ構造の設計に苦労しました。優先度ティアで一覧を区切ることで、育成の進捗を一目で把握できる形を目指しました。",
     },
   },
+  {
+    name: "原神 カードデュエル",
+    image: genshinCardDuel,
+    categoryLabel: "Web game, Next.js",
+    color: "#c9a227",
+    url: "https://genshin-card-duel.pages.dev/",
+    detail: {
+      title: "原神 カードデュエル",
+      english: "CARD DUEL",
+      category: "WEB GAME",
+      color: "#151a2e",
+      subColor: "#d8b45a",
+      url: "https://genshin-card-duel.pages.dev/",
+      lead: "原神の七聖召喚をモチーフにした、ブラウザで遊べるカードゲームです。キャラカード3枚とアクションカード20枚でデッキを組み、CPUと対戦できます。",
+      processList: [
+        { title: "デッキ構築", text: "本家に実装されているキャラ110人と、使えるアクションカード452種からデッキを組めるようにしました。" },
+        { title: "対戦ルールの実装", text: "元素ダイス、元素反応、交代、スキルと爆発、CPUの行動まで、ターン制バトルの流れを実装しました。" },
+        { title: "公開と調整", text: "Next.js版をCloudflare Pagesへ公開し、スマホとPCの両方でカードの大きさや進行の分かりやすさを調整しました。" },
+      ],
+      techList: ["Next.js", "React", "Sass", "Cloudflare Pages"],
+      struggle: "カードと効果の種類が多いため、状態管理とルール判定の整合性を保つことに苦労しました。地脈異常や反応連鎖のような独自要素も、元の読み合いを複雑にしすぎない形で取り入れています。",
+    },
+  },
 ];
 
 // 作品行の装飾写真（位置・大きさ・浮遊の位相）
@@ -164,5 +188,9 @@ export const workRowOrbs = [
   ],
   [
     { src: "images/decoration/photo_3.webp", alt: "ハロウィンのカボチャ", size: 180, floatPhase: 1.6, style: { right: "6%", top: "6%" } },
+  ],
+  [
+    { src: "images/decoration/photo_4.webp", alt: "地球儀と船のオブジェ", size: 220, floatPhase: 0.5, style: { right: "6%", top: "5%" } },
+    { src: "images/decoration/photo_9.webp", alt: "青空とビーチ、ホテル群", size: 130, floatPhase: 1.1, style: { left: "2%", bottom: "10%" } },
   ],
 ];
