@@ -125,7 +125,7 @@ export default function WorkList({ isActive, onOpenWork, scrollHintRef }) {
         <PageHeading
           numberLabel="01 — WORKS"
           title="Works"
-          description="制作物・全6件（タップで詳細）"
+          description="制作物・全7件（タップで詳細）"
         />
         <div>
           {workData.map((work, index) => {
